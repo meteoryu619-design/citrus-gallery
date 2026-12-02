@@ -103,23 +103,6 @@
     "date": "2026-09-13"
   },
   {
-    "id": "wedding-gallery",
-    "title": "结婚合集",
-    "description": "收录 citrus 结婚主题图片，方便集中预览与单张保存。",
-    "coverImage": "images/结婚合集/01weding.png",
-    "images": [
-      "images/结婚合集/01weding.png"
-    ],
-    "downloads": [
-      "images/结婚合集/01weding.png"
-    ],
-    "tags": [
-      "Citrus",
-      "结婚"
-    ],
-    "date": "2026-08-23"
-  },
-  {
     "id": "nene-gallery",
     "title": "宁音图集",
     "description": "整理宁音相关角色图与 citrus 插图，方便集中预览与单张保存。",
