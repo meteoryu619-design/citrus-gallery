@@ -1,5 +1,51 @@
 [
   {
+    "id": "official-artbook-wedding",
+    "title": "官方艺术集——婚礼",
+    "description": "收录柚子与芽衣的婚礼跨页、捧花婚纱插图，以及 8 张亲友祝福贺卡。贺卡采用 AI 高清修复版。",
+    "coverImage": "images/婚礼/02_蓝天捧花婚纱.png",
+    "images": [
+      "images/婚礼/01_婚礼跨页_整张.png",
+      "images/婚礼/01a_婚礼跨页_掀头纱与吻.png",
+      "images/婚礼/01b_婚礼跨页_吃蛋糕.png",
+      "images/婚礼/02_蓝天捧花婚纱.png",
+      "images/婚礼/02c_蓝天捧花婚纱_芽衣单人.png",
+      "images/婚礼/02d_蓝天捧花婚纱_柚子单人.png",
+      "images/婚礼/03_粉彩捧花婚纱_官方画集.png",
+      "images/婚礼/04_婚礼贺卡/07-1_aihara家祝福_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-2_班长柚子_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-3_店长祝福_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-4_举杯祝福_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-5_爷爷支持_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-6_捧花祝福_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-7_银发邀约_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-8_含泪祝福_AI高清.png"
+    ],
+    "downloads": [
+      "images/婚礼/01_婚礼跨页_整张.png",
+      "images/婚礼/01a_婚礼跨页_掀头纱与吻.png",
+      "images/婚礼/01b_婚礼跨页_吃蛋糕.png",
+      "images/婚礼/02_蓝天捧花婚纱.png",
+      "images/婚礼/02c_蓝天捧花婚纱_芽衣单人.png",
+      "images/婚礼/02d_蓝天捧花婚纱_柚子单人.png",
+      "images/婚礼/03_粉彩捧花婚纱_官方画集.png",
+      "images/婚礼/04_婚礼贺卡/07-1_aihara家祝福_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-2_班长柚子_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-3_店长祝福_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-4_举杯祝福_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-5_爷爷支持_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-6_捧花祝福_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-7_银发邀约_AI高清.png",
+      "images/婚礼/04_婚礼贺卡/07-8_含泪祝福_AI高清.png"
+    ],
+    "tags": [
+      "Citrus",
+      "官方插图",
+      "婚礼"
+    ],
+    "date": "2026-12-02"
+  },
+  {
     "id": "meteoryu-gallery",
     "title": "meteoryu 图集",
     "description": "收录 meteoryu 的 citrus 主题图片，方便集中预览与单张保存。",
