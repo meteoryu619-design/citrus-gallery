@@ -1,5 +1,6 @@
 :root {
   --orange: #ff8c00;
+  --orange-dark: #a54b00;
   --orange-soft: #f6a04d;
   --cream: #fff8ee;
   --paper: #fffdf8;
@@ -305,8 +306,8 @@ h1::after {
 
 .subtag-button:hover,
 .subtag-button.is-active {
-  border-color: rgba(255, 140, 0, 0.55);
-  background: var(--orange);
+  border-color: var(--orange-dark);
+  background: var(--orange-dark);
   color: #fff;
 }
 
@@ -507,9 +508,9 @@ h1::after {
 .collection-card-footer button {
   min-height: 36px;
   padding: 8px 12px;
-  border: 1px solid var(--orange);
+  border: 1px solid var(--orange-dark);
   border-radius: var(--radius);
-  background: var(--orange);
+  background: var(--orange-dark);
   color: #fff;
   cursor: pointer;
   font-weight: 800;
@@ -517,7 +518,7 @@ h1::after {
 
 .collection-card-footer .secondary-action {
   background: #fff7e8;
-  color: var(--orange);
+  color: var(--orange-dark);
 }
 
 .collection-card-footer button:disabled,
@@ -687,7 +688,7 @@ h1::after {
 }
 
 .lightbox-media {
-  min-height: 420px;
+  min-height: min(420px, calc(100vh - 48px));
   background: #2f2419;
 }
 
