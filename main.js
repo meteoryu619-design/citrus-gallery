@@ -480,7 +480,10 @@ async function downloadCollection(collection, triggerButton) {
       }
     }
 
-    const blob = await zip.generateAsync({ type: "blob" });
+    if (triggerButton) triggerButton.textContent = "正在生成 ZIP 0%...";
+    const blob = await zip.generateAsync({ type: "blob" }, (metadata) => {
+      if (triggerButton) triggerButton.textContent = `正在生成 ZIP ${Math.floor(metadata.percent)}%...`;
+    });
     await triggerBlobDownload(blob, `${safeFileName(collection.title)}.zip`);
   } catch (error) {
     alert("下载失败，请重试");
@@ -515,8 +518,18 @@ function updateCollectionDownloadButtons() {
 async function loadJSZip() {
   if (window.JSZip) return window.JSZip;
 
-  const jszipModule = await import("./vendor/jszip.min.js");
-  return window.JSZip || jszipModule.default || jszipModule.JSZip;
+  let timeout;
+  try {
+    const jszipModule = await Promise.race([
+      import("./vendor/jszip.min.js"),
+      new Promise((_, reject) => {
+        timeout = window.setTimeout(() => reject(new Error("打包组件加载超时，请重试")), 30000);
+      }),
+    ]);
+    return window.JSZip || jszipModule.default || jszipModule.JSZip;
+  } finally {
+    window.clearTimeout(timeout);
+  }
 }
 
 function getImageThumb(image) {
@@ -546,6 +559,20 @@ function getDownloadSrc(collection, index) {
 }
 
 async function downloadUrlAsFile(url, fileName) {
+  const downloadUrl = new URL(url, document.baseURI);
+  if (downloadUrl.origin === window.location.origin) {
+    // 同源原图直接交给浏览器下载，避免等待整个文件读入内存，并保留点击的用户手势。
+    const link = document.createElement("a");
+    link.href = downloadUrl.href;
+    link.download = fileName;
+    link.target = "_blank";
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    return;
+  }
+
   if (pendingImageDownloads.has(url)) return pendingImageDownloads.get(url);
 
   const download = (async () => {
