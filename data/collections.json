@@ -1,5 +1,44 @@
 [
   {
+    "id": "citrus-birthdays",
+    "title": "Citrus 生日合集",
+    "description": "收录柚子、芽衣、茉莉和晴美的生日贺图，另附情人节、白色情人节和母亲节贺图。",
+    "category": "Collection",
+    "coverImage": "images/生日合集/Yuzu-Bday-2022.webp",
+    "images": [
+      "images/生日合集/Yuzu-Bday-2022.webp",
+      "images/生日合集/Happy_birthday_Yuzu-%25282020%2529.webp",
+      "images/生日合集/Mei-Bday-2022.webp",
+      "images/生日合集/Happy-birthday-Matsuri-2022.webp",
+      "images/生日合集/MatsuriMizusawaBirthday.webp",
+      "images/生日合集/Harumi_Taniguchi-birthday-2022.webp",
+      "images/生日合集/Harumi_Taniguchi-birthday-2020.webp",
+      "images/生日合集/Harumi_Taniguchi-Birthday.webp",
+      "images/生日合集/Citrus_Valentine-2022.webp",
+      "images/生日合集/White-Day-Citrus.webp",
+      "images/生日合集/Happy_Mother%2527s_Day.webp"
+    ],
+    "downloads": [
+      "images/生日合集/Yuzu-Bday-2022.webp",
+      "images/生日合集/Happy_birthday_Yuzu-%25282020%2529.webp",
+      "images/生日合集/Mei-Bday-2022.webp",
+      "images/生日合集/Happy-birthday-Matsuri-2022.webp",
+      "images/生日合集/MatsuriMizusawaBirthday.webp",
+      "images/生日合集/Harumi_Taniguchi-birthday-2022.webp",
+      "images/生日合集/Harumi_Taniguchi-birthday-2020.webp",
+      "images/生日合集/Harumi_Taniguchi-Birthday.webp",
+      "images/生日合集/Citrus_Valentine-2022.webp",
+      "images/生日合集/White-Day-Citrus.webp",
+      "images/生日合集/Happy_Mother%2527s_Day.webp"
+    ],
+    "tags": [
+      "Citrus",
+      "生日",
+      "节日"
+    ],
+    "date": "2026-12-19"
+  },
+  {
     "id": "citrus-afterword",
     "title": "Citrus Afterword（后记）",
     "description": "收录《Citrus》第 1 至 9 卷的后记，另附第 9 卷竖版插图和两周年贺图。",
