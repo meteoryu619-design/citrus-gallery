@@ -128,6 +128,79 @@
     "date": "2026-12-19"
   },
   {
+    "id": "daily-sugar-06",
+    "title": "日常糖 06 · 第 22 话 · Love notes",
+    "description": "雨天一起做晴天娃娃的彩色扉页，另附约会前一天和回家路上的两张第 22 话宣传短漫。",
+    "category": "Daily",
+    "coverImage": "images/日常糖/06 第22话・Love notes/03 心跳加速的归途.webp",
+    "images": [
+      "images/日常糖/06 第22话・Love notes/01 扉页・一起做晴天娃娃.png",
+      "images/日常糖/06 第22话・Love notes/02 约会前一天.webp",
+      "images/日常糖/06 第22话・Love notes/03 心跳加速的归途.webp"
+    ],
+    "downloads": [
+      "images/日常糖/06 第22话・Love notes/01 扉页・一起做晴天娃娃.png",
+      "images/日常糖/06 第22话・Love notes/02 约会前一天.webp",
+      "images/日常糖/06 第22话・Love notes/03 心跳加速的归途.webp"
+    ],
+    "tags": [
+      "Citrus",
+      "日常",
+      "约会",
+      "宣传图"
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "daily-sugar-07",
+    "title": "日常糖 07 · Citrus+ 番外",
+    "description": "收录标有 ②、③、⑤、⑥ 的四张番外，依次是游乐园、藏书、偷玩游戏和《预兆》。",
+    "category": "Daily",
+    "coverImage": "images/日常糖/07 Citrus+ 编号番外/01 ② 游乐园里也有熊.webp",
+    "images": [
+      "images/日常糖/07 Citrus+ 编号番外/01 ② 游乐园里也有熊.webp",
+      "images/日常糖/07 Citrus+ 编号番外/02 ③ 姐姐藏不住秘密.webp",
+      "images/日常糖/07 Citrus+ 编号番外/03 ⑤ 偷玩游戏也会露馅.webp",
+      "images/日常糖/07 Citrus+ 编号番外/04 ⑥ 预兆.webp"
+    ],
+    "downloads": [
+      "images/日常糖/07 Citrus+ 编号番外/01 ② 游乐园里也有熊.webp",
+      "images/日常糖/07 Citrus+ 编号番外/02 ③ 姐姐藏不住秘密.webp",
+      "images/日常糖/07 Citrus+ 编号番外/03 ⑤ 偷玩游戏也会露馅.webp",
+      "images/日常糖/07 Citrus+ 编号番外/04 ⑥ 预兆.webp"
+    ],
+    "tags": [
+      "Citrus+",
+      "番外",
+      "日常"
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "daily-sugar-08",
+    "title": "日常糖 08 · Citrus+ 第 3 至 5 卷后记",
+    "description": "收录三页英文版卷末后记，小剧场里有柚子为芽衣戴戒指、收到礼物后的拥抱，还有茉莉送的书。",
+    "category": "Daily",
+    "coverImage": "images/日常糖/08 Citrus+ 第3至5卷后记/01 第3卷・帮芽衣戴上戒指.webp",
+    "images": [
+      "images/日常糖/08 Citrus+ 第3至5卷后记/01 第3卷・帮芽衣戴上戒指.webp",
+      "images/日常糖/08 Citrus+ 第3至5卷后记/02 第4卷・礼物和拥抱.webp",
+      "images/日常糖/08 Citrus+ 第3至5卷后记/03 第5卷・茉莉送的生日礼物.webp"
+    ],
+    "downloads": [
+      "images/日常糖/08 Citrus+ 第3至5卷后记/01 第3卷・帮芽衣戴上戒指.webp",
+      "images/日常糖/08 Citrus+ 第3至5卷后记/02 第4卷・礼物和拥抱.webp",
+      "images/日常糖/08 Citrus+ 第3至5卷后记/03 第5卷・茉莉送的生日礼物.webp"
+    ],
+    "tags": [
+      "Citrus+",
+      "日常",
+      "后记",
+      "番外"
+    ],
+    "date": "2026-12-19"
+  },
+  {
     "id": "saburouta-twitter-originals",
     "title": "三郎特推特原图",
     "description": "收录从推特保存的《Citrus》与《Citrus+》插画、短篇漫画、节日贺图和活动照片。",

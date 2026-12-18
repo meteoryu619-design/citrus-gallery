@@ -446,6 +446,23 @@ h1::after {
   object-position: center top;
 }
 
+.collection-cover[data-cover-id="daily-sugar-06"] img {
+  object-position: center 10%;
+  transform: scale(1.5);
+}
+
+.collection-cover[data-cover-id="daily-sugar-07"] img {
+  object-position: center top;
+  transform: scale(2.18);
+  transform-origin: 15% 10%;
+}
+
+.collection-cover[data-cover-id="daily-sugar-08"] img {
+  object-position: center 76%;
+  transform: scale(1.66);
+  transform-origin: 64% 50%;
+}
+
 .cover-fallback {
   min-height: 220px;
   display: grid;
