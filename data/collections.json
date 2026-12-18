@@ -1,5 +1,30 @@
 [
   {
+    "id": "citrus-serialization-art",
+    "title": "Citrus 连载小画集",
+    "description": "收录三郎特为《Citrus》第 4、19、20 话绘制的宣传图，另附一张猫耳芽柚的连载一周年贺图。",
+    "category": "Collection",
+    "coverImage": "images/连载小画集/4d14fece53141bfe83254e6a921c7355.png",
+    "images": [
+      "images/连载小画集/46be0cec00be8cf6f242ee63184e0018.png",
+      "images/连载小画集/65a376452fa8e1e1068c5593ff631b5d.png",
+      "images/连载小画集/4d14fece53141bfe83254e6a921c7355.png",
+      "images/连载小画集/e3479d7f50ca72e1a6d6b6bd2f736296.png"
+    ],
+    "downloads": [
+      "images/连载小画集/46be0cec00be8cf6f242ee63184e0018.png",
+      "images/连载小画集/65a376452fa8e1e1068c5593ff631b5d.png",
+      "images/连载小画集/4d14fece53141bfe83254e6a921c7355.png",
+      "images/连载小画集/e3479d7f50ca72e1a6d6b6bd2f736296.png"
+    ],
+    "tags": [
+      "Citrus",
+      "宣传图",
+      "周年纪念"
+    ],
+    "date": "2026-12-19"
+  },
+  {
     "id": "daily-sugar-01",
     "title": "日常糖 01 · 两个人的小日常",
     "description": "柚子和芽衣分一份可丽饼、一起打游戏，还和大熊拍了张牵手合照。",
