@@ -1,5 +1,82 @@
 [
   {
+    "id": "citrus-afterword",
+    "title": "Citrus Afterword（后记）",
+    "description": "收录《Citrus》第 1 至 9 卷的后记，另附第 9 卷竖版插图和两周年贺图。",
+    "category": "Daily",
+    "coverImage": "images/后记/Citrus_afterword_Vol.9-2.webp",
+    "images": [
+      "images/后记/Citrus_afterword_Vol.1.webp",
+      "images/后记/Citrus_afterword_Vol.2.webp",
+      "images/后记/Citrus_afterword_Vol.3.webp",
+      "images/后记/Citrus_afterword_Vol.4.webp",
+      "images/后记/Citrus_afterword_Vol.5.webp",
+      "images/后记/Citrus_afterword_Vol.6.webp",
+      "images/后记/Citrus_afterword_Vol.7.webp",
+      "images/后记/Citrus_afterword_Vol.8.PNG.webp",
+      "images/后记/Citrus_afterword_Vol.9-2.webp",
+      "images/后记/Citrus_afterword_Vol.9-2_竖版留白_定稿.png",
+      "images/后记/B5Z-oFmCUAAXNOx.jpeg"
+    ],
+    "downloads": [
+      "images/后记/Citrus_afterword_Vol.1.webp",
+      "images/后记/Citrus_afterword_Vol.2.webp",
+      "images/后记/Citrus_afterword_Vol.3.webp",
+      "images/后记/Citrus_afterword_Vol.4.webp",
+      "images/后记/Citrus_afterword_Vol.5.webp",
+      "images/后记/Citrus_afterword_Vol.6.webp",
+      "images/后记/Citrus_afterword_Vol.7.webp",
+      "images/后记/Citrus_afterword_Vol.8.PNG.webp",
+      "images/后记/Citrus_afterword_Vol.9-2.webp",
+      "images/后记/Citrus_afterword_Vol.9-2_竖版留白_定稿.png",
+      "images/后记/B5Z-oFmCUAAXNOx.jpeg"
+    ],
+    "tags": [
+      "Citrus",
+      "日常",
+      "后记"
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "citrus-afterword-clean",
+    "title": "Citrus 后记插画（净图版）",
+    "description": "收录《Citrus》第 1 至 9 卷后记的黑白插画，由 Meteoryu 去字整理。第 9 卷含横、竖两版。",
+    "category": "Daily",
+    "coverImage": "images/后记净图版/Citrus_Vol.06.png",
+    "images": [
+      "images/后记净图版/Citrus_Vol.01_客厅.png",
+      "images/后记净图版/Citrus_Vol.02.png",
+      "images/后记净图版/Citrus_Vol.03.png",
+      "images/后记净图版/Citrus_Vol.04_校服牵手_原画发顶.png",
+      "images/后记净图版/Citrus_Vol.05.png",
+      "images/后记净图版/Citrus_Vol.06.png",
+      "images/后记净图版/Citrus_Vol.07_枕边夜话.png",
+      "images/后记净图版/Citrus_Vol.08.png",
+      "images/后记净图版/Citrus_Vol.09_横版.png",
+      "images/后记净图版/Citrus_Vol.09_竖版留白_定稿.png"
+    ],
+    "downloads": [
+      "images/后记净图版/Citrus_Vol.01_客厅.png",
+      "images/后记净图版/Citrus_Vol.02.png",
+      "images/后记净图版/Citrus_Vol.03.png",
+      "images/后记净图版/Citrus_Vol.04_校服牵手_原画发顶.png",
+      "images/后记净图版/Citrus_Vol.05.png",
+      "images/后记净图版/Citrus_Vol.06.png",
+      "images/后记净图版/Citrus_Vol.07_枕边夜话.png",
+      "images/后记净图版/Citrus_Vol.08.png",
+      "images/后记净图版/Citrus_Vol.09_横版.png",
+      "images/后记净图版/Citrus_Vol.09_竖版留白_定稿.png"
+    ],
+    "tags": [
+      "Citrus",
+      "日常",
+      "后记",
+      "净图版"
+    ],
+    "date": "2026-12-19"
+  },
+  {
     "id": "meteoryu-colorized",
     "title": "上色版",
     "description": "由 Meteoryu 上色的《Citrus》与《Citrus+》单行本插图、章节扉页和后记插画。",
