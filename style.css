@@ -430,6 +430,22 @@ h1::after {
   transform-origin: 16% 11%;
 }
 
+.collection-cover[data-cover-id="daily-sugar-03"] img {
+  object-position: center bottom;
+  transform: scale(1.95);
+  transform-origin: 44% 50%;
+}
+
+.collection-cover[data-cover-id="daily-sugar-04"] img {
+  object-position: center bottom;
+  transform: scale(2.32);
+  transform-origin: 93% 25%;
+}
+
+.collection-cover[data-cover-id="daily-sugar-05"] img {
+  object-position: center top;
+}
+
 .cover-fallback {
   min-height: 220px;
   display: grid;
