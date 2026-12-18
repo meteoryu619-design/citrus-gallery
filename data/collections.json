@@ -1,5 +1,35 @@
 [
   {
+    "id": "citrus-anime-backgrounds",
+    "title": "Citrus 动画背景图",
+    "description": "收录《Citrus》动画片尾背景图 3 张、片尾插画 1 张，另附《Citrus+》连载预告图。图片均按原比例放大至 2000 像素宽。",
+    "category": "Wallpaper",
+    "coverImage": "images/动画背景图/Ending_2.webp",
+    "images": [
+      "images/动画背景图/Ending_1.webp",
+      "images/动画背景图/Ending_2.webp",
+      "images/动画背景图/Ending_3.webp",
+      "images/动画背景图/Ending_art_work.webp",
+      "images/动画背景图/Spin-off.webp"
+    ],
+    "downloads": [
+      "images/动画背景图/Ending_1.webp",
+      "images/动画背景图/Ending_2.webp",
+      "images/动画背景图/Ending_3.webp",
+      "images/动画背景图/Ending_art_work.webp",
+      "images/动画背景图/Spin-off.webp"
+    ],
+    "tags": [
+      "Citrus",
+      "Citrus+",
+      "动画",
+      "壁纸",
+      "横屏",
+      "高清"
+    ],
+    "date": "2026-12-19"
+  },
+  {
     "id": "citrus-birthdays",
     "title": "Citrus 生日合集",
     "description": "收录柚子、芽衣、茉莉和晴美的生日贺图，另附情人节、白色情人节和母亲节贺图。",
