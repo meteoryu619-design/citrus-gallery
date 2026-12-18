@@ -647,6 +647,21 @@ h1::after {
   object-fit: cover;
 }
 
+.collection-image-button[data-thumbnail-attempt="failed"] img {
+  visibility: hidden;
+}
+
+.collection-image-button[data-thumbnail-attempt="failed"]::after {
+  content: "点击重试";
+  position: absolute;
+  inset: 0 0 32px;
+  display: grid;
+  place-items: center;
+  color: var(--orange-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .image-download-button {
   position: absolute;
   right: 10px;

@@ -335,7 +335,7 @@ function renderCollectionImages(reset = true) {
         return `
         <div class="collection-image-item">
           <button class="collection-image-button" type="button" data-image-index="${index}" aria-label="查看第 ${index + 1} 张图片">
-            <img src="${escapeAttribute(getImageThumb(image))}" alt="${escapeAttribute(`${activeCollection.title} ${index + 1}`)}" loading="lazy" decoding="async" fetchpriority="low" data-original="${escapeAttribute(getImageSrc(image))}" onerror="if (!this.dataset.originalTried) { this.dataset.originalTried = 'true'; this.src = this.dataset.original; }">
+            <img src="${escapeAttribute(getImageThumb(image))}" alt="${escapeAttribute(`${activeCollection.title} ${index + 1}`)}" loading="lazy" decoding="async" fetchpriority="low">
           </button>
           <button class="image-download-button" type="button" data-download-image-index="${index}">下载</button>
         </div>
@@ -354,6 +354,35 @@ function renderCollectionImages(reset = true) {
     collectionImages.insertAdjacentHTML("beforeend", markup);
   }
 }
+
+function retryThumbnail(button) {
+  const image = activeCollection.images[Number(button.dataset.imageIndex)];
+  const url = new URL(getImageThumb(image), document.baseURI);
+  url.searchParams.set("retry", Date.now());
+  button.querySelector("img").src = url.href;
+}
+
+// 图片的 error 事件不冒泡，捕获阶段也能处理「加载更多」追加的图片。
+collectionImages.addEventListener("error", (event) => {
+  const button = event.target.closest("[data-image-index]");
+  if (!button) return;
+  const index = Number(button.dataset.imageIndex);
+
+  if (!button.dataset.thumbnailAttempt) {
+    button.dataset.thumbnailAttempt = "retry";
+    window.setTimeout(() => {
+      if (button.isConnected && collectionModal.classList.contains("is-open")) {
+        retryThumbnail(button);
+      }
+    }, 1000);
+  } else if (button.dataset.thumbnailAttempt === "retry") {
+    button.dataset.thumbnailAttempt = "original";
+    event.target.src = getImageSrc(activeCollection.images[index]);
+  } else {
+    button.dataset.thumbnailAttempt = "failed";
+    button.setAttribute("aria-label", `重新加载第 ${index + 1} 张图片`);
+  }
+}, true);
 
 function closeCollection() {
   if (lightbox.classList.contains("is-open")) closeLightbox();
@@ -710,6 +739,12 @@ collectionModal.addEventListener("click", (event) => {
   }
 
   const imageButton = event.target.closest("[data-image-index]");
+  if (imageButton?.dataset.thumbnailAttempt === "failed") {
+    delete imageButton.dataset.thumbnailAttempt;
+    imageButton.setAttribute("aria-label", `查看第 ${Number(imageButton.dataset.imageIndex) + 1} 张图片`);
+    retryThumbnail(imageButton);
+    return;
+  }
   if (imageButton) openImage(Number(imageButton.dataset.imageIndex));
 
   const downloadButton = event.target.closest("[data-download-image-index]");
