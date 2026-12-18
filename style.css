@@ -490,6 +490,20 @@ h1::after {
   overflow: hidden;
 }
 
+.collection-cover[data-cover-id="citrus-afterword-clean"] {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #fff;
+}
+
+.collection-cover[data-cover-id="citrus-afterword-clean"] img {
+  position: absolute;
+  top: 4%;
+  left: -12%;
+  width: 120%;
+  aspect-ratio: auto;
+}
+
 .collection-cover[data-cover-id="meteoryu-gallery"] img,
 .collection-cover[data-cover-id="meteoryu-colorized"] img {
   object-position: center 5%;
