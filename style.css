@@ -414,6 +414,22 @@ h1::after {
   object-position: center top;
 }
 
+/* 日常糖的封面按各页人物位置取景，原图保留整页。 */
+.collection-cover[data-cover-id^="daily-sugar-"] {
+  overflow: hidden;
+}
+
+.collection-cover[data-cover-id="daily-sugar-01"] img {
+  transform: scale(1.95);
+  transform-origin: 44% 10%;
+}
+
+.collection-cover[data-cover-id="daily-sugar-02"] img {
+  object-position: center top;
+  transform: scale(1.65);
+  transform-origin: 16% 11%;
+}
+
 .cover-fallback {
   min-height: 220px;
   display: grid;

@@ -1,5 +1,57 @@
 [
   {
+    "id": "daily-sugar-01",
+    "title": "日常糖 01 · 两个人的小日常",
+    "description": "柚子和芽衣分一份可丽饼、一起打游戏，还和大熊拍了张牵手合照。",
+    "category": "Daily",
+    "coverImage": "images/日常糖/01 两个人的小日常/02 芽衣第一次打赢游戏首领.webp",
+    "images": [
+      "images/日常糖/01 两个人的小日常/01 可丽饼分你一口.webp",
+      "images/日常糖/01 两个人的小日常/02 芽衣第一次打赢游戏首领.webp",
+      "images/日常糖/01 两个人的小日常/03 芽衣，笑一个.webp",
+      "images/日常糖/01 两个人的小日常/04 Hime Café 的草莓芭菲.webp",
+      "images/日常糖/01 两个人的小日常/05 小熊坐中间.webp"
+    ],
+    "downloads": [
+      "images/日常糖/01 两个人的小日常/01 可丽饼分你一口.webp",
+      "images/日常糖/01 两个人的小日常/02 芽衣第一次打赢游戏首领.webp",
+      "images/日常糖/01 两个人的小日常/03 芽衣，笑一个.webp",
+      "images/日常糖/01 两个人的小日常/04 Hime Café 的草莓芭菲.webp",
+      "images/日常糖/01 两个人的小日常/05 小熊坐中间.webp"
+    ],
+    "tags": [
+      "Citrus",
+      "日常",
+      "柚子",
+      "芽衣"
+    ],
+    "date": "2026-12-19"
+  },
+  {
+    "id": "daily-sugar-02",
+    "title": "日常糖 02 · 单页小剧场",
+    "description": "收录柚子逗芽衣笑、妹妹吃醋和宁音在窗外偷看晴美与柚子的三篇单页番外。",
+    "category": "Daily",
+    "coverImage": "images/宁音/image.png",
+    "images": [
+      "images/日常糖/02 单页番外/01 想看看芽衣的其他表情.webp",
+      "images/日常糖/02 单页番外/02 妹妹吃醋了.webp",
+      "images/宁音/image.png"
+    ],
+    "downloads": [
+      "images/日常糖/02 单页番外/01 想看看芽衣的其他表情.webp",
+      "images/日常糖/02 单页番外/02 妹妹吃醋了.webp",
+      "images/宁音/image.png"
+    ],
+    "tags": [
+      "Citrus",
+      "番外",
+      "日常",
+      "宁音"
+    ],
+    "date": "2026-12-19"
+  },
+  {
     "id": "saburouta-twitter-originals",
     "title": "三郎特推特原图",
     "description": "收录从推特保存的《Citrus》与《Citrus+》插画、短篇漫画、节日贺图和活动照片。",
