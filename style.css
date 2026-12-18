@@ -2,6 +2,7 @@
   --orange: #ff8c00;
   --orange-dark: #a54b00;
   --orange-soft: #f6a04d;
+  --leaf-green: #216748;
   --cream: #fff8ee;
   --paper: #fffdf8;
   --ink: #2f2419;
@@ -76,8 +77,13 @@ a {
 }
 
 .support-toggle {
-  color: var(--orange-dark);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--leaf-green);
+  color: #fff;
   font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
 }
 
 .support-toggle::after {
