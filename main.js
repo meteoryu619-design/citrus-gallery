@@ -24,6 +24,22 @@ const prevButton = document.querySelector("#prevWork");
 const nextButton = document.querySelector("#nextWork");
 const IMAGE_BATCH_SIZE = window.matchMedia("(max-width: 720px)").matches ? 12 : 20;
 
+const pinnedCollectionIds = ["official-artbook-wedding", "citrus-afterword-clean", "meteoryu-colorized"];
+
+// 首页按原图清晰度和系列完整度手动编排，桌面端每行三组。
+const recommendedCollectionIds = [
+  "citrus-1-10", "citrus-plus-1-6", "citrus-pinjie",
+  "citrus-serialization-art", "leaflet-covers", "anime-limited-cover-promo",
+  "citrus-anime-backgrounds", "vertical-wallpaper-01", "vertical-wallpaper-02",
+  "citrus-afterword", "daily-afterword-01", "daily-afterword-02",
+  "saburouta-twitter-originals", "citrus-birthdays", "mei-birthday-0913",
+  "daily-sugar-01", "daily-sugar-02", "daily-sugar-03",
+  "daily-sugar-04", "daily-sugar-05", "daily-sugar-06",
+  "daily-sugar-07", "daily-sugar-08", "bonus-booklet-01",
+  "mei-yuzu-daily", "meimei", "nene-gallery",
+  "line-manga-promo",
+];
+
 const categories = [
   { id: "All", label: "全部", english: "All", icon: "▦" },
   { id: "Cover", label: "封面", english: "Cover", icon: "▰" },
@@ -130,14 +146,25 @@ function renderGallery() {
   resultCount.textContent = `${visibleCollections.length} 个图集`;
   galleryMode.textContent =
     activeCategory === "All"
-      ? "精选图集 · 最新更新 · 推荐收藏"
+      ? "精选图集 · 主题推荐"
       : `${getCategoryLabel(activeCategory)} · ${activeSubtag === "全部" ? "全部标签" : activeSubtag}`;
   emptyState.hidden = visibleCollections.length > 0;
 }
 
+function getHomeRank(collection) {
+  const pinnedIndex = pinnedCollectionIds.indexOf(collection.id);
+  if (pinnedIndex !== -1) return pinnedIndex - pinnedCollectionIds.length;
+  if (collection.featured) return 0;
+  if (collection.id === "past-gallery-master") return Infinity;
+
+  const index = recommendedCollectionIds.indexOf(collection.id);
+  return index === -1 ? recommendedCollectionIds.length + 1 : index + 1;
+}
+
 function sortCollections(a, b) {
-  if (activeCategory === "All" && a.featured !== b.featured) {
-    return a.featured ? -1 : 1;
+  if (activeCategory === "All") {
+    const rankDifference = getHomeRank(a) - getHomeRank(b);
+    if (rankDifference) return rankDifference;
   }
 
   return new Date(b.updatedAt) - new Date(a.updatedAt);
