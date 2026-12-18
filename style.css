@@ -51,17 +51,91 @@ a {
 }
 
 .museum-notice {
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 20px;
   border-bottom: 1px solid rgba(241, 222, 197, 0.75);
   background: rgba(255, 253, 248, 0.88);
   color: #9b5d05;
   font-size: 14px;
+}
+
+.museum-notice summary {
+  min-height: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 18px;
+  padding: 8px 20px;
   font-weight: 700;
   text-align: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.museum-notice summary::-webkit-details-marker {
+  display: none;
+}
+
+.support-toggle {
+  color: var(--orange-dark);
+  font-size: 14px;
+}
+
+.support-toggle::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px 3px 9px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.museum-notice[open] .support-toggle::after {
+  transform: translateY(3px) rotate(225deg);
+}
+
+.support-links {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px 40px;
+  width: min(860px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--line);
+  color: var(--brown);
+}
+
+.support-links h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.support-links dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  margin: 0;
+  line-height: 2.2;
+}
+
+.support-links dd {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  margin: 0;
+}
+
+.support-links a {
+  color: var(--orange-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--orange-soft);
+  text-underline-offset: 4px;
+}
+
+.support-links a:hover {
+  text-decoration-color: currentColor;
 }
 
 .site-header {
@@ -860,6 +934,11 @@ body.has-lightbox {
 }
 
 @media (max-width: 900px) {
+  .support-links {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+
   .site-header {
     top: 18px;
     right: 18px;
@@ -903,10 +982,10 @@ body.has-lightbox {
 }
 
 @media (max-width: 600px) {
-  .museum-notice {
-    justify-content: flex-start;
-    overflow-x: auto;
-    white-space: nowrap;
+  .museum-notice summary {
+    padding-inline: 10px;
+    font-size: 12px;
+    text-wrap: balance;
   }
 
   .account-badge,
