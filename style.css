@@ -432,14 +432,14 @@ h1::after {
 
 .collection-cover[data-cover-id="daily-sugar-03"] img {
   object-position: center bottom;
-  transform: scale(1.95);
-  transform-origin: 44% 50%;
+  transform: scale(1.85);
+  transform-origin: 43% 42%;
 }
 
 .collection-cover[data-cover-id="daily-sugar-04"] img {
   object-position: center bottom;
-  transform: scale(2.32);
-  transform-origin: 93% 25%;
+  transform: scale(2.16);
+  transform-origin: 94% 23%;
 }
 
 .collection-cover[data-cover-id="daily-sugar-05"] img {
