@@ -42,25 +42,33 @@ const recommendedCollectionIds = [
 
 const categories = [
   { id: "All", label: "全部", english: "All", icon: "▦" },
-  { id: "Cover", label: "封面", english: "Cover", icon: "▰" },
-  { id: "Collage", label: "拼接图", english: "Collage", icon: "▧" },
-  { id: "Wallpaper", label: "壁纸", english: "Wallpaper", icon: "▱" },
-  { id: "Daily", label: "日常番外", english: "Daily", icon: "✿" },
-  { id: "Collection", label: "收集图集", english: "Collection", icon: "▣" },
+  { id: "Official", label: "官方作品", english: "Official", icon: "✦", tags: ["官方", "官方插图"] },
+  { id: "Daily", label: "日常后记", english: "Daily", icon: "✿", tags: ["日常", "后记", "番外"] },
+  { id: "Leaflet", label: "特典小册子", english: "Leaflet", icon: "▤", tags: ["Leaflet", "特典小册子"] },
+  { id: "Cute", label: "萌系 Q 版", english: "Chibi", icon: "♡", tags: ["萌系", "Q版"] },
+  { id: "Colorized", label: "个人上色", english: "Meteoryu", icon: "✎", tags: ["上色版", "个人上色"] },
 ];
 
-const subtags = {
-  Cover: ["Citrus", "Citrus+", "单面封面", "单画封面", "特装版", "特典封面", "杂志封面", "周年纪念"],
-  Collage: ["对视", "拥抱", "亲吻", "牵手", "依靠", "背影", "并肩"],
-  Wallpaper: ["竖屏", "横屏", "锁屏", "桌面", "高清", "4K"],
-  Daily: ["校园", "日常", "番外", "约会", "家庭", "夏天", "节日"],
-  Collection: ["官方插图", "杂志图", "宣传图", "稀有图", "网络整理"],
+// 保留原有图集类型作为二级筛选。新标签直接取自图集数据。
+const formatLabels = { Cover: "封面", Collage: "拼接图", Wallpaper: "壁纸", Collection: "综合图集" };
+const parentTags = new Map([
+  ["官方插图", "官方"], ["Q版", "萌系"], ["购书特典", "特典"], ["Leaflet", "特典"],
+  ["特典封面", "特典"], ["限定封面", "封面"], ["单面封面", "封面"],
+]);
+const popularTags = ["Citrus", "Citrus+", "封面", "拼接图", "壁纸", "后记", "番外", "生日", "净图版", "综合图集"];
+const tagGroups = {
+  来源: ["官方", "官方插图", "推特原图", "Meteoryu", "网络整理", "过往图集", "总合集"],
+  出版与特典: ["单行本", "单面封面", "限定封面", "特典封面", "Leaflet", "内页", "特典", "购书特典", "Blu-ray/DVD"],
+  图片类型: ["萌系", "Q版", "四格", "插画", "上色版", "扉页", "宣传图", "动画", "竖屏", "横屏", "高清"],
+  角色与互动: ["柚子", "芽衣", "宁音", "角色图", "牵手", "拥抱", "约会"],
+  主题与节日: ["日常", "婚礼", "周年纪念", "节日", "情人节", "万圣节"],
 };
 
 let collections = [];
 let visibleCollections = [];
 let activeCategory = "All";
 let activeSubtag = "全部";
+let tagsExpanded = false;
 let activeCollection = null;
 let activeImageIndex = 0;
 let visibleCollectionImageCount = IMAGE_BATCH_SIZE;
@@ -101,7 +109,7 @@ function renderCategories() {
   categoryTabs.innerHTML = categories
     .map(
       (category) => `
-        <button class="category-button${category.id === activeCategory ? " is-active" : ""}" type="button" data-category="${category.id}">
+        <button class="category-button${category.id === activeCategory ? " is-active" : ""}" type="button" data-category="${category.id}" aria-pressed="${category.id === activeCategory}">
           <span class="category-icon" aria-hidden="true">${escapeHtml(category.icon)}</span>
           <span class="category-copy">
             <strong>${escapeHtml(category.label)}</strong>
@@ -113,39 +121,67 @@ function renderCategories() {
     .join("");
 }
 
-function renderSubtags() {
-  const tags =
-    activeCategory === "All"
-      ? [...new Set(Object.values(subtags).flat())]
-      : subtags[activeCategory] || [];
+function renderTagButton(tag) {
+  const selected = tag === activeSubtag;
+  return `<button class="subtag-button${selected ? " is-active" : ""}" type="button" data-subtag="${escapeAttribute(tag)}" aria-pressed="${selected}">
+    ${escapeHtml(tag)}
+  </button>`;
+}
 
-  subtagTabs.innerHTML = ["全部", ...tags]
-    .map(
-      (tag) => `
-        <button class="subtag-button${tag === activeSubtag ? " is-active" : ""}" type="button" data-subtag="${escapeHtml(tag)}">
-          ${escapeHtml(tag)}
-        </button>
-      `,
-    )
-    .join("");
+function renderTagGroups(tags) {
+  const remaining = new Set(tags);
+  const groups = Object.entries(tagGroups).map(([name, list]) => {
+    const items = list.filter((tag) => remaining.has(tag));
+    for (const tag of items) remaining.delete(tag);
+    return [name, items];
+  });
+  if (remaining.size) groups.push(["其他", [...remaining]]);
+
+  return groups.filter(([, items]) => items.length).map(([name, items]) => `
+    <div class="tag-group" role="group" aria-label="${name}">
+      <strong>${name}</strong>
+      <div>${items.map(renderTagButton).join("")}</div>
+    </div>
+  `).join("");
+}
+
+function renderSubtags() {
+  const matches = collections.filter(matchesActiveCategory);
+  const counts = new Map();
+  for (const collection of matches) {
+    for (const tag of collection.filterTags) counts.set(tag, (counts.get(tag) || 0) + 1);
+  }
+  const tags = [...new Set([...popularTags, ...counts.keys()])]
+    .filter((tag) => counts.has(tag) && counts.get(tag) < matches.length);
+  const shown = tags.slice(0, popularTags.length);
+  const extra = tags.slice(popularTags.length);
+  if (!tagsExpanded && extra.includes(activeSubtag)) shown.push(activeSubtag);
+
+  subtagTabs.hidden = tags.length === 0;
+  let html = ["全部", ...shown].map(renderTagButton).join("");
+  if (extra.length) {
+    html += `
+      <button class="subtag-button" type="button" data-toggle-tags aria-expanded="${tagsExpanded}">
+        ${tagsExpanded ? "收起标签" : "更多标签"}
+      </button>
+    `;
+    if (tagsExpanded) html += renderTagGroups(extra);
+  }
+  subtagTabs.innerHTML = html;
 }
 
 function renderGallery() {
   if (!galleryLoaded) return;
   visibleCollections = collections
-    .filter((collection) => {
-      const categoryMatch = matchesActiveCategory(collection);
-      const tagMatch =
-        activeSubtag === "全部" || matchesCollectionText(collection, activeSubtag);
-      return categoryMatch && tagMatch;
-    })
+    .filter(matchesActiveCategory)
+    .filter((collection) => activeSubtag === "全部" || collection.filterTags.has(activeSubtag))
     .sort(sortCollections);
 
   gallery.innerHTML = visibleCollections.map(renderCollectionCard).join("");
   updateCollectionDownloadButtons();
   resultCount.textContent = `${visibleCollections.length} 个图集`;
   galleryMode.textContent =
-    activeCategory === "All"
+    activeCategory === "All" && activeSubtag === "全部"
       ? "精选图集 · 主题推荐"
       : `${getCategoryLabel(activeCategory)} · ${activeSubtag === "全部" ? "全部标签" : activeSubtag}`;
   emptyState.hidden = visibleCollections.length > 0;
@@ -175,7 +211,7 @@ function renderCollectionCard(collection, index) {
   const coverThumb = getImageThumb(cover);
   if (!cover) console.warn("封面加载失败", collection.id, cover);
   const tags = (collection.tags || [])
-    .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
+    .map((tag) => `<button type="button" class="tag-chip" data-filter-tag="${escapeAttribute(tag)}" aria-label="查看全部${escapeAttribute(tag)}图集">${escapeHtml(tag)}</button>`)
     .join("");
 
   return `
@@ -212,31 +248,23 @@ function renderCollectionCard(collection, index) {
 function normalizeCollection(collection) {
   const images = (collection.images || []).map(normalizeImage);
   const cover = collection.cover || collection.coverImage || images[0]?.thumb || images[0]?.src || "";
-  const searchableText = [
-    collection.title,
-    collection.id,
-    cover,
-    ...images.flatMap((image) => [image.thumb, image.src]),
-  ]
-    .join(" ")
-    .toLowerCase();
-  const tags = [...(collection.tags || [])];
-
-  appendTagIfMatched(tags, searchableText, "citrus+", "Citrus+");
-  appendTagIfMatched(tags, searchableText, "citrus", "Citrus");
-  appendTagIfMatched(tags, searchableText, "拼接", "拼接图");
-  appendTagIfMatched(tags, searchableText, "封面", "单面封面");
-  appendTagIfMatched(tags, searchableText, "特典", "特典封面");
-  appendTagIfMatched(tags, searchableText, "壁纸", "壁纸");
-  appendTagIfMatched(tags, searchableText, "竖屏", "竖屏");
-  appendTagIfMatched(tags, searchableText, "横屏", "横屏");
+  const tags = [...new Set(collection.tags || [])];
+  const filterTags = new Set(tags);
+  for (const tag of tags) {
+    if (parentTags.has(tag)) filterTags.add(parentTags.get(tag));
+  }
+  const category = collection.category
+    || categories.find((item) => item.tags?.some((tag) => filterTags.has(tag)))?.id
+    || "Collection";
+  if (formatLabels[category]) filterTags.add(formatLabels[category]);
 
   return {
     ...collection,
     cover,
     images,
-    category: collection.category || inferCategory(searchableText),
-    tags: [...new Set(tags)],
+    category,
+    tags,
+    filterTags,
     count: collection.count || images.length || 0,
     updatedAt: collection.updatedAt || collection.date || "",
   };
@@ -255,76 +283,11 @@ function normalizeImage(image) {
   };
 }
 
-function appendTagIfMatched(tags, text, keyword, tag) {
-  if (text.includes(keyword) && !tags.includes(tag)) tags.push(tag);
-}
-
-function inferCategory(text) {
-  if (text.includes("拼接")) return "Collage";
-  if (text.includes("封面")) return "Cover";
-  if (text.includes("壁纸")) return "Wallpaper";
-  if (text.includes("番外") || text.includes("日常")) return "Daily";
-  return "Collection";
-}
-
-function getSearchableText(collection) {
-  return [
-    collection.title,
-    collection.id,
-    collection.cover,
-    collection.coverImage,
-    ...(collection.tags || []),
-    ...(collection.images || []).flatMap((image) => [image.thumb, image.src]),
-  ]
-    .join(" ")
-    .toLowerCase();
-}
-
-function matchesCollectionText(collection, keyword) {
-  if (!keyword || keyword === "全部") return true;
-  const tags = collection.tags || [];
-  if (tags.includes(keyword)) return true;
-
-  const text = getSearchableText(collection);
-  const normalizedKeyword = keyword.toLowerCase();
-  if (text.includes(normalizedKeyword)) return true;
-
-  const aliases = {
-    拼接图: ["拼接"],
-    特典封面: ["特典"],
-    单行本封面: ["单行本"],
-    单面封面: ["单行本", "封面"],
-    封面: ["封面"],
-  };
-
-  return (aliases[keyword] || []).some((alias) => text.includes(alias.toLowerCase()));
-}
-
+// 按明确的标签交叉归类，避免从文件路径把 Citrus+ 误算进 Citrus。
 function matchesActiveCategory(collection) {
-  if (activeCategory === "All") return true;
-  if (collection.category === activeCategory) return true;
-
-  const text = getSearchableText(collection);
-  const tags = collection.tags || [];
-
-  const categoryMatchers = {
-    Cover: () =>
-      tags.some((tag) => ["单行本封面", "单面封面", "单画封面", "特典封面", "杂志封面"].includes(tag)) ||
-      text.includes("封面") ||
-      text.includes("单行本") ||
-      text.includes("特典"),
-    Collage: () => tags.includes("拼接图") || text.includes("拼接"),
-    Wallpaper: () => tags.includes("壁纸") || text.includes("壁纸") || text.includes("竖屏") || text.includes("横屏"),
-    Daily: () => tags.some((tag) => ["日常", "番外", "校园", "约会"].includes(tag)) || text.includes("日常") || text.includes("番外"),
-    Collection: () =>
-      tags.some((tag) => ["官方插图", "杂志图", "宣传图", "稀有图", "网络整理"].includes(tag)) ||
-      text.includes("官方") ||
-      text.includes("杂志") ||
-      text.includes("宣传") ||
-      text.includes("稀有"),
-  };
-
-  return categoryMatchers[activeCategory]?.() || false;
+  if (activeCategory === "All" || collection.category === activeCategory) return true;
+  const category = categories.find((item) => item.id === activeCategory);
+  return category?.tags.some((tag) => collection.filterTags.has(tag)) || false;
 }
 
 function openCollection(index) {
@@ -677,7 +640,7 @@ function triggerBlobDownload(blob, fileName) {
 }
 
 function getCategoryLabel(categoryId) {
-  return categories.find((category) => category.id === categoryId)?.label || categoryId;
+  return formatLabels[categoryId] || categories.find((category) => category.id === categoryId)?.label || categoryId;
 }
 
 function formatDate(dateValue) {
@@ -717,25 +680,47 @@ function escapeAttribute(value) {
   return escapeHtml(value).replace(/`/g, "&#096;");
 }
 
-categoryTabs.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-category]");
-  if (!button) return;
-  activeCategory = button.dataset.category;
-  activeSubtag = "全部";
+function selectCategory(category, tag = "全部") {
+  activeCategory = category;
+  activeSubtag = tag;
+  tagsExpanded = false;
   renderCategories();
   renderSubtags();
   renderGallery();
+}
+
+categoryTabs.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+  selectCategory(button.dataset.category);
+  categoryTabs.querySelector(".is-active")?.focus({ preventScroll: true });
 });
 
 subtagTabs.addEventListener("click", (event) => {
+  if (event.target.closest("[data-toggle-tags]")) {
+    tagsExpanded = !tagsExpanded;
+    renderSubtags();
+    subtagTabs.querySelector("[data-toggle-tags]")?.focus({ preventScroll: true });
+    return;
+  }
   const button = event.target.closest("[data-subtag]");
   if (!button) return;
   activeSubtag = button.dataset.subtag;
+  tagsExpanded = false;
   renderSubtags();
   renderGallery();
+  subtagTabs.querySelector(".is-active")?.focus();
 });
 
 gallery.addEventListener("click", (event) => {
+  const tagButton = event.target.closest("[data-filter-tag]");
+  if (tagButton) {
+    selectCategory("All", tagButton.dataset.filterTag);
+    subtagTabs.querySelector(".is-active")?.focus({ preventScroll: true });
+    categoryTabs.scrollIntoView({ block: "start" });
+    return;
+  }
+
   const retryButton = event.target.closest("[data-retry-gallery]");
   if (retryButton) {
     retryButton.disabled = true;

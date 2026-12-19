@@ -3,7 +3,7 @@
     "id": "gift-and-hug",
     "title": "礼物与拥抱",
     "description": "芽衣递上礼物，柚子一把抱住她，芽衣也悄悄回抱。收录四张单格、一张四格合图和《Citrus+》第 4 卷后记原页。",
-    "category": "Daily",
+    "category": "Cute",
     "coverImage": "images/礼物与拥抱/11_礼物与拥抱_四格.png",
     "images": [
       "images/礼物与拥抱/11_礼物与拥抱_1相对.png",
@@ -25,7 +25,9 @@
       "Citrus+",
       "日常",
       "后记",
-      "四格"
+      "Q版",
+      "四格",
+      "拥抱"
     ],
     "date": "2026-12-19"
   },
@@ -49,8 +51,10 @@
     ],
     "tags": [
       "Citrus",
+      "官方插图",
       "宣传图",
-      "周年纪念"
+      "周年纪念",
+      "Q版"
     ],
     "date": "2026-12-19"
   },
@@ -77,6 +81,7 @@
     "tags": [
       "Citrus",
       "日常",
+      "Q版",
       "柚子",
       "芽衣"
     ],
@@ -126,7 +131,9 @@
       "Citrus",
       "日常",
       "生日",
-      "节日"
+      "节日",
+      "柚子",
+      "芽衣"
     ],
     "date": "2026-12-19"
   },
@@ -152,6 +159,7 @@
     ],
     "tags": [
       "Citrus",
+      "番外",
       "节日",
       "情人节",
       "万圣节"
@@ -200,9 +208,11 @@
     ],
     "tags": [
       "Citrus",
+      "官方",
       "日常",
       "约会",
-      "宣传图"
+      "宣传图",
+      "扉页"
     ],
     "date": "2026-12-19"
   },
@@ -226,6 +236,7 @@
     ],
     "tags": [
       "Citrus+",
+      "官方",
       "番外",
       "日常"
     ],
@@ -249,9 +260,11 @@
     ],
     "tags": [
       "Citrus+",
+      "官方",
       "日常",
       "后记",
-      "番外"
+      "番外",
+      "Q版"
     ],
     "date": "2026-12-19"
   },
@@ -432,7 +445,9 @@
     "tags": [
       "Citrus",
       "Citrus+",
+      "官方",
       "推特原图",
+      "节日",
       "网络整理"
     ],
     "date": "2026-12-19"
@@ -460,6 +475,7 @@
     "tags": [
       "Citrus",
       "Citrus+",
+      "官方",
       "动画",
       "壁纸",
       "横屏",
@@ -501,8 +517,10 @@
     ],
     "tags": [
       "Citrus",
+      "官方插图",
       "生日",
-      "节日"
+      "节日",
+      "情人节"
     ],
     "date": "2026-12-19"
   },
@@ -540,8 +558,10 @@
     ],
     "tags": [
       "Citrus",
+      "官方",
       "日常",
-      "后记"
+      "后记",
+      "周年纪念"
     ],
     "date": "2026-12-19"
   },
@@ -579,7 +599,9 @@
       "Citrus",
       "日常",
       "后记",
-      "净图版"
+      "净图版",
+      "Q版",
+      "牵手"
     ],
     "date": "2026-12-19"
   },
@@ -587,7 +609,7 @@
     "id": "meteoryu-colorized",
     "title": "上色版",
     "description": "由 Meteoryu 上色的《Citrus》与《Citrus+》单行本插图、章节扉页和后记插画。",
-    "category": "Collection",
+    "category": "Colorized",
     "coverImage": "images/上色版/Citrus_拉镜篇_芽衣与柚子_松绿条纹与黑帽_手指修正.png",
     "images": [
       "images/上色版/Citrus_Vol.01_雾蓝原稿_午后窗光.png",
@@ -626,7 +648,10 @@
     "tags": [
       "Citrus",
       "Citrus+",
-      "上色版"
+      "上色版",
+      "Meteoryu",
+      "后记",
+      "扉页"
     ],
     "date": "2026-12-18"
   },
@@ -634,6 +659,7 @@
     "id": "official-artbook-wedding",
     "title": "官方艺术集——婚礼",
     "description": "收录柚子与芽衣的婚礼跨页、捧花婚纱插图，以及 8 张亲友祝福贺卡。贺卡采用 AI 高清修复版。",
+    "category": "Collection",
     "coverImage": "images/婚礼/02_蓝天捧花婚纱.png",
     "images": [
       "images/婚礼/01_婚礼跨页_整张.png",
@@ -672,7 +698,9 @@
     "tags": [
       "Citrus",
       "官方插图",
-      "婚礼"
+      "婚礼",
+      "柚子",
+      "芽衣"
     ],
     "date": "2026-12-02"
   },
@@ -680,6 +708,7 @@
     "id": "mei-birthday-0913",
     "title": "芽衣生日图0913",
     "description": "收录芽衣生日主题图片，方便集中预览与单张保存。",
+    "category": "Collection",
     "coverImage": "images/芽衣生日图0913/2025-09-13 222155.png",
     "images": [
       "images/芽衣生日图0913/2025-09-13 222155.png",
@@ -714,6 +743,7 @@
     "id": "nene-gallery",
     "title": "宁音图集",
     "description": "整理宁音相关角色图与 citrus 插图，方便集中预览与单张保存。",
+    "category": "Collection",
     "coverImage": "images/宁音/Citrus-Christmas-2020.webp",
     "images": [
       "images/宁音/Citrus-Christmas-2020.webp",
@@ -744,6 +774,7 @@
     "id": "past-gallery-master",
     "title": "过往图集总合集",
     "description": "整理过往发布的 citrus 图文图片，方便集中预览、查找与单张保存。",
+    "category": "Collection",
     "coverImage": "images/过往图集总合集/image_001.jpg",
     "images": [
       "images/过往图集总合集/image_001.jpg",
@@ -1074,6 +1105,7 @@
     "id": "line-manga-promo",
     "title": "LINE Manga 平台宣传图",
     "description": "整理 LINE Manga 平台发布的 citrus 角色与节日宣传图，方便预览与单张保存。",
+    "category": "Collection",
     "coverImage": "images/LINE Manga 平台宣传图/Yuzu_x_Mei_X-mas.webp",
     "images": [
       "images/LINE Manga 平台宣传图/Yuzu_x_Mei_X-mas.webp",
@@ -1098,7 +1130,9 @@
     "tags": [
       "Citrus",
       "宣传图",
-      "官方插图"
+      "官方插图",
+      "角色图",
+      "节日"
     ],
     "date": "2026-07-27"
   },
@@ -1106,6 +1140,7 @@
     "id": "leaflet-covers",
     "title": "特典小册子封面",
     "description": "收录《citrus》第 4～9 卷和《citrus+》第 5、6 卷的特典小册子（Leaflet）与广播剧 CD 封面，含《citrus》第 8 卷虎之穴购书特典。",
+    "category": "Leaflet",
     "coverImage": "images/leaflet/leaflet_01.webp",
     "images": [
       "images/leaflet/leaflet_01.webp",
@@ -1136,7 +1171,11 @@
     "tags": [
       "Citrus",
       "Citrus+",
-      "特典封面"
+      "官方",
+      "Leaflet",
+      "封面",
+      "特典封面",
+      "Q版"
     ],
     "date": "2026-12-19"
   },
@@ -1144,6 +1183,7 @@
     "id": "mei-yuzu-daily",
     "title": "小芽柚",
     "description": "整理芽衣与柚子的日常主题图片，方便预览与单张保存。",
+    "category": "Daily",
     "coverImage": "images/小芽柚/Citrus_Plus_vol.1_Toranoana.webp",
     "images": [
       "images/小芽柚/Citrus_Plus_vol.1_Toranoana.webp",
@@ -1160,9 +1200,13 @@
       "images/小芽柚/Thanks_from_saburo_Uta.webp"
     ],
     "tags": [
+      "Citrus",
+      "Citrus+",
+      "日常",
+      "萌系",
+      "购书特典",
       "芽衣",
-      "柚子",
-      "日常"
+      "柚子"
     ],
     "date": "2026-07-13"
   },
@@ -1170,6 +1214,7 @@
     "id": "meimei",
     "title": "MEIMEI",
     "description": "整理 citrus+ 芽衣主题特典图，方便预览与单张保存。",
+    "category": "Cover",
     "coverImage": "images/MEIMEI/Citrus_Plus_vol.2_Animate_extra-2.webp",
     "images": [
       "images/MEIMEI/Citrus_Plus_vol.2_Animate_extra-2.webp",
@@ -1182,6 +1227,10 @@
       "images/MEIMEI/Citrus_Plus_vol.4_Animate_extra.webp"
     ],
     "tags": [
+      "Citrus+",
+      "官方",
+      "购书特典",
+      "特典封面",
       "芽衣"
     ],
     "date": "2026-07-11"
@@ -1190,6 +1239,7 @@
     "id": "bonus-booklet-01",
     "title": "特典小册子日常01",
     "description": "整理 citrus 特典小册子图片，方便预览与单张保存。",
+    "category": "Leaflet",
     "coverImage": "images/特典小册子日常01/image01.png",
     "images": [
       "images/特典小册子日常01/image01.png",
@@ -1204,8 +1254,14 @@
       "images/特典小册子日常01/image04.png"
     ],
     "tags": [
+      "Citrus+",
+      "官方",
+      "Leaflet",
       "日常",
-      "特典"
+      "内页",
+      "萌系",
+      "购书特典",
+      "芽衣"
     ],
     "date": "2026-07-03"
   },
@@ -1213,6 +1269,7 @@
     "id": "vertical-wallpaper-02",
     "title": "竖屏壁纸02",
     "description": "整理适合手机竖屏使用的 citrus 壁纸图，方便预览与单张保存。",
+    "category": "Wallpaper",
     "coverImage": "images/竖屏壁纸02/image.png",
     "images": [
       "images/竖屏壁纸02/image.png"
@@ -1231,6 +1288,7 @@
     "id": "daily-afterword-02",
     "title": "日常后记02",
     "description": "整理 citrus 日常后记图，方便预览与单张保存。",
+    "category": "Daily",
     "coverImage": "images/日常后记02/citrus_22_clear.png",
     "images": [
       "images/日常后记02/citrus_22_clear.png",
@@ -1251,6 +1309,7 @@
     "id": "anime-limited-cover-promo",
     "title": "动画限定封面宣传",
     "description": "整理 citrus 动画 Blu-ray & DVD 限定封面宣传图，方便预览与单张保存。",
+    "category": "Cover",
     "coverImage": "images/动画限定封面宣传/blu-ray-dvd-volume-01.webp",
     "images": [
       "images/动画限定封面宣传/blu-ray-dvd-volume-01.webp",
@@ -1266,8 +1325,10 @@
     ],
     "tags": [
       "Citrus",
+      "官方",
       "动画",
       "限定封面",
+      "宣传图",
       "Blu-ray/DVD"
     ],
     "date": "2026-06-21"
@@ -1276,6 +1337,7 @@
     "id": "daily-afterword-01",
     "title": "日常后记01",
     "description": "整理 citrus+ 后记与情人节相关日常图，方便预览与单张保存。",
+    "category": "Daily",
     "coverImage": "images/日常后记01/citrus_valentine_part1_hd.png",
     "images": [
       "images/日常后记01/citrus_valentine_part1_hd.png",
@@ -1289,8 +1351,10 @@
     ],
     "tags": [
       "Citrus+",
+      "官方",
       "日常",
       "后记",
+      "Q版",
       "情人节"
     ],
     "date": "2026-06-18"
@@ -1299,6 +1363,7 @@
     "id": "vertical-wallpaper-01",
     "title": "竖屏壁纸01",
     "description": "整理一组适合手机竖屏使用的 citrus 壁纸图，方便预览与单张保存。",
+    "category": "Wallpaper",
     "coverImage": "images/竖屏壁纸01/image01.png",
     "images": [
       "images/竖屏壁纸01/image01.png",
@@ -1319,6 +1384,7 @@
     "id": "citrus-plus-1-6",
     "title": "citrus+单行本1-6封面",
     "description": "整理 citrus+ 单行本1-6卷封面图，适合封面收藏与对照查看。",
+    "category": "Cover",
     "coverImage": "images/citrus+单行本1-6封面_web/cover_01.jpg",
     "images": [
       "images/citrus+单行本1-6封面_web/cover_01.jpg",
@@ -1364,6 +1430,8 @@
     ],
     "tags": [
       "Citrus+",
+      "官方",
+      "单行本",
       "特典封面"
     ],
     "date": "2026-06-09"
@@ -1372,6 +1440,7 @@
     "id": "citrus-1-10",
     "title": "citrus单行本1-10封面",
     "description": "收录 citrus 单行本1-10卷全封面，适合封面美学参考。",
+    "category": "Cover",
     "coverImage": "images/citrus单行本1-10封面_web/cover_01.jpg",
     "images": [
       "images/citrus单行本1-10封面_web/cover_01.jpg",
@@ -1435,6 +1504,8 @@
     ],
     "tags": [
       "Citrus",
+      "官方",
+      "单行本",
       "单面封面"
     ],
     "date": "2026-06-09"
@@ -1443,6 +1514,7 @@
     "id": "citrus-pinjie",
     "title": "citrus单行本拼接封面",
     "description": "整理单行本拼接封面成图，适合快速浏览与收藏。",
+    "category": "Collage",
     "coverImage": "images/citrus单行本拼接封面_web/merged_01.jpg",
     "images": [
       "images/citrus单行本拼接封面_web/merged_01.jpg",
@@ -1460,6 +1532,8 @@
     ],
     "tags": [
       "Citrus",
+      "单行本",
+      "封面",
       "拼接图"
     ],
     "date": "2026-06-09"
