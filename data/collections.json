@@ -1,5 +1,38 @@
 [
   {
+    "id": "citrus-stickers-01",
+    "title": "Citrus Q 版表情包",
+    "description": "柚子眨眼比耶，芽衣淡淡地说「……そうね」。收录 7 张带日文台词的 Q 版表情，原图均为 1024 × 1024 透明 PNG。",
+    "category": "Cute",
+    "coverImage": "images/Q版表情包/表情02.png",
+    "images": [
+      "images/Q版表情包/表情01.png",
+      "images/Q版表情包/表情02.png",
+      "images/Q版表情包/表情03.png",
+      "images/Q版表情包/表情04.png",
+      "images/Q版表情包/表情05.png",
+      "images/Q版表情包/表情06.png",
+      "images/Q版表情包/表情07.png"
+    ],
+    "downloads": [
+      "images/Q版表情包/表情01.png",
+      "images/Q版表情包/表情02.png",
+      "images/Q版表情包/表情03.png",
+      "images/Q版表情包/表情04.png",
+      "images/Q版表情包/表情05.png",
+      "images/Q版表情包/表情06.png",
+      "images/Q版表情包/表情07.png"
+    ],
+    "tags": [
+      "Citrus",
+      "表情包",
+      "Q版",
+      "柚子",
+      "芽衣"
+    ],
+    "date": "2026-12-19"
+  },
+  {
     "id": "gift-and-hug",
     "title": "礼物与拥抱",
     "description": "芽衣递上礼物，柚子一把抱住她，芽衣也悄悄回抱。收录四张单格、一张四格合图和《Citrus+》第 4 卷后记原页。",
