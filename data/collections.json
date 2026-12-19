@@ -1,5 +1,35 @@
 [
   {
+    "id": "gift-and-hug",
+    "title": "礼物与拥抱",
+    "description": "芽衣递上礼物，柚子一把抱住她，芽衣也悄悄回抱。收录四张单格、一张四格合图和《Citrus+》第 4 卷后记原页。",
+    "category": "Daily",
+    "coverImage": "images/礼物与拥抱/11_礼物与拥抱_四格.png",
+    "images": [
+      "images/礼物与拥抱/11_礼物与拥抱_1相对.png",
+      "images/礼物与拥抱/11_礼物与拥抱_2递上礼物.png",
+      "images/礼物与拥抱/11_礼物与拥抱_3抱住芽衣.png",
+      "images/礼物与拥抱/11_礼物与拥抱_4悄悄回抱.png",
+      "images/礼物与拥抱/11_礼物与拥抱_四格.png",
+      "images/日常后记01/citrus_plus_vol4_afterwards_hd.png"
+    ],
+    "downloads": [
+      "images/礼物与拥抱/11_礼物与拥抱_1相对.png",
+      "images/礼物与拥抱/11_礼物与拥抱_2递上礼物.png",
+      "images/礼物与拥抱/11_礼物与拥抱_3抱住芽衣.png",
+      "images/礼物与拥抱/11_礼物与拥抱_4悄悄回抱.png",
+      "images/礼物与拥抱/11_礼物与拥抱_四格.png",
+      "images/日常后记01/citrus_plus_vol4_afterwards_hd.png"
+    ],
+    "tags": [
+      "Citrus+",
+      "日常",
+      "后记",
+      "四格"
+    ],
+    "date": "2026-12-19"
+  },
+  {
     "id": "citrus-serialization-art",
     "title": "Citrus 连载小画集",
     "description": "收录三郎特为《Citrus》第 4、19、20 话绘制的宣传图，另附一张猫耳芽柚的连载一周年贺图。",
