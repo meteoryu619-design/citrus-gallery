@@ -45,7 +45,7 @@ const categories = [
   { id: "Official", label: "官方作品", english: "Official", icon: "✦", tags: ["官方", "官方插图"] },
   { id: "Daily", label: "日常后记", english: "Daily", icon: "✿", tags: ["日常", "后记", "番外"] },
   { id: "Leaflet", label: "特典小册子", english: "Leaflet", icon: "▤", tags: ["Leaflet", "特典小册子"] },
-  { id: "Cute", label: "萌系 Q 版", english: "Chibi", icon: "♡", tags: ["萌系", "Q版"] },
+  { id: "Cute", label: "萌系 Q 版", english: "Cute", icon: "♡", tags: ["萌系", "Q版"] },
   { id: "Colorized", label: "个人上色", english: "Meteoryu", icon: "✎", tags: ["上色版", "个人上色"] },
 ];
 
