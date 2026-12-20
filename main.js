@@ -64,6 +64,9 @@ const fanArtCredits = new Map([
   }],
 ]);
 
+const fanAlbums = window.citrusFanArt || [];
+const bookletIds = ["leaflet-covers", "meimei", "bonus-booklet-01"];
+
 // 每套图集只在一个板块展示。albums 同时决定该板块内的排列顺序。
 const categories = [
   {
@@ -79,7 +82,7 @@ const categories = [
   },
   {
     id: "Official", label: "官方画作", english: "Official", icon: "✦",
-    albums: ["official-artbook-wedding", "citrus-1-10", "citrus-plus-1-6", "citrus-anime-backgrounds"],
+    albums: ["official-artbook-wedding", "citrus-1-10", "citrus-plus-1-6", "citrus-anime-backgrounds", ...bookletIds],
   },
   {
     id: "Promo", label: "平台宣传", english: "Promo", icon: "⚑",
@@ -94,8 +97,8 @@ const categories = [
     ],
   },
   {
-    id: "Leaflet", label: "特典小册子", english: "Booklets", icon: "▤",
-    albums: ["leaflet-covers", "meimei", "bonus-booklet-01"],
+    id: "FanArt", label: "同人图集", english: "Fan art", icon: "▤",
+    albums: fanAlbums.map((album) => album.id),
   },
   {
     id: "Cute", label: "萌系 Q 版", english: "Chibi", icon: "♡",
@@ -120,7 +123,7 @@ const tagGroups = {
 
 let collections = [];
 let visibleCollections = [];
-let activeCategory = categories[0].id;
+let activeCategory = location.hash === "#fanart" ? "FanArt" : categories[0].id;
 let activeSubtag = "全部";
 let tagsExpanded = false;
 let activeCollection = null;
@@ -141,7 +144,7 @@ async function initGallery() {
 
   try {
     const rawCollections = await fetchResource("data/collections.json", "json");
-    collections = rawCollections.map(normalizeCollection).sort(sortCollections);
+    collections = rawCollections.concat(fanAlbums).map(normalizeCollection).sort(sortCollections);
     galleryLoaded = true;
     renderSubtags();
     renderGallery();
@@ -254,8 +257,10 @@ function renderCategories() {
 
 function renderTagButton(tag) {
   const selected = tag === activeSubtag;
+  const allArtists = activeCategory === "FanArt" && tag === "全部";
+  const name = tag === "全部" ? (allArtists ? "全部画师" : "全部标签") : tag;
   return `<button class="subtag-button${selected ? " is-active" : ""}" type="button" data-subtag="${escapeAttribute(tag)}" aria-pressed="${selected}">
-    ${tag === "全部" ? "全部标签" : escapeHtml(tag)}${englishNote(labels[tag])}
+    ${escapeHtml(name)}${englishNote(allArtists ? "All artists" : labels[tag])}
   </button>`;
 }
 
@@ -279,7 +284,7 @@ function renderTagGroups(tags) {
 function renderSubtags() {
   const matches = collections.filter(matchesActiveCategory);
   const available = new Set(matches.flatMap((collection) => [...collection.filterTags]));
-  const tags = [...new Set([...popularTags, ...available])].filter((tag) => available.has(tag));
+  const tags = [...new Set(["特典小册子", ...popularTags, ...available])].filter((tag) => available.has(tag));
   const shown = tags.slice(0, popularTags.length);
   const extra = tags.slice(popularTags.length);
   if (!tagsExpanded && extra.includes(activeSubtag)) shown.push(activeSubtag);
@@ -316,7 +321,72 @@ function sortCollections(a, b) {
   return a.albumOrder - b.albumOrder || new Date(b.updatedAt) - new Date(a.updatedAt);
 }
 
+function sourceLink(url, label) {
+  return `<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} ↗</a>`;
+}
+
+// 保留旧名用于查图，只有确认过的地址才做成链接。
+function renderAccounts(album) {
+  const accounts = album.accounts.map(([name, status, en, url]) =>
+    `<span>${url ? sourceLink(url, name) : escapeHtml(name)} · ${escapeHtml(status)}${englishNote(en)}</span>`
+  );
+  return `<span class="artist-accounts">${accounts.join("")}</span>`;
+}
+
+function renderArtistCard(album, index) {
+  const preview = album.images.filter((image) => image.preview);
+  const pictures = (preview.length ? preview : album.images.slice(0, 4)).map((image) =>
+    `<img src="${escapeAttribute(getImageThumb(image))}" alt="${escapeAttribute(withEnglish(image.title, image.en))}" loading="lazy" decoding="async">`
+  ).join("");
+  const archives = album.archives.map(([name, url]) => sourceLink(url, name)).join("　");
+  return `<article class="collection-card artist-card">
+    <button type="button" class="artist-preview" data-collection-index="${index}" aria-label="查看图集 / Open ${escapeAttribute(album.artist)}">${pictures}</button>
+    <div class="collection-body">
+      <div>
+        <h3>画师 / Artist　${sourceLink(album.profile, album.artist)}</h3>
+        <span class="artist-sources">图源 / Sources　${archives}</span>
+        ${renderAccounts(album)}
+      </div>
+      <div class="collection-card-footer">
+        <button type="button" data-collection-index="${index}">查看 ${album.images.length} 幅作品${englishNote("Open album")}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderAlbumCredit(collection) {
+  if (collection.id !== "vertical-wallpaper-01") return "";
+  const credit = collection.images.map((image) => fanArtCredits.get(image.src)).find(Boolean);
+  if (!credit) return "";
+  return `<span class="album-credit">同人原画 / Art by ${sourceLink(credit.profile, credit.artist)}
+    <span>壁纸排版 / Layout · Meteoryu</span>
+    <span>${escapeHtml(credit.source)} · 原帖已失效 / Unavailable</span></span>`;
+}
+
+function renderWorkSources(image) {
+  const links = [];
+  if (image.safebooru) {
+    links.push(sourceLink(`https://safebooru.org/index.php?page=post&s=view&id=${image.safebooru}`, `Safebooru #${image.safebooru}`));
+  }
+  for (const id of image.zerochan || []) {
+    links.push(sourceLink(`https://www.zerochan.net/${id}`, `Zerochan #${id}`));
+  }
+  if (image.lily) {
+    const file = image.lily === "17" ? "Citrus-2Bgif.png" : `citrus-2B${image.lily}.jpg`;
+    links.push(sourceLink(`https://thelilycat.com/wp-content/uploads/2018/05/${file}`, `The Lily Cat #${image.lily}`));
+  }
+  let original = "未找到首发帖 / Original not found";
+  if (image.pixiv) {
+    const label = [`Pixiv ${image.pixiv}`, image.page].filter(Boolean).join(" · ");
+    original = sourceLink(`https://www.pixiv.net/artworks/${image.pixiv}`, label) + " · 已失效 / Unavailable";
+  } else if (image.post) {
+    original = sourceLink(image.post, "X 旧帖 / Old post") + " · 未核实 / Unverified";
+  }
+  return `<span class="work-sources">${links.join("　")}<small>${original}</small></span>`;
+}
+
 function renderCollectionCard(collection, index) {
+  if (collection.artist) return renderArtistCard(collection, index);
   const cover = collection.cover || collection.coverImage || collection.images?.[0]?.thumb || collection.images?.[0]?.src || "";
   const coverThumb = getImageThumb(cover);
   if (!cover) console.warn("封面加载失败", collection.id, cover);
@@ -342,6 +412,7 @@ function renderCollectionCard(collection, index) {
         </div>
         <h3>${escapeHtml(collection.title)}${englishNote(albums[collection.id])}</h3>
         <p>${escapeHtml(collection.description)}</p>
+        ${renderAlbumCredit(collection)}
         <div class="collection-card-tags">${tags}</div>
         <div class="collection-card-footer">
           <span>${Number(collection.count || collection.images?.length || 0)} 张图片 / images</span>
@@ -358,7 +429,8 @@ function renderCollectionCard(collection, index) {
 function normalizeCollection(collection) {
   const images = (collection.images || []).map(normalizeImage);
   const cover = collection.cover || collection.coverImage || images[0]?.thumb || images[0]?.src || "";
-  const tags = [...new Set(collection.tags || [])];
+  const isBooklet = bookletIds.includes(collection.id) || collection.category === "Leaflet";
+  const tags = [...new Set([...(isBooklet ? ["特典小册子"] : []), ...(collection.tags || [])])];
   const filterTags = new Set(tags);
   for (const tag of tags) {
     if (parentTags.has(tag)) filterTags.add(parentTags.get(tag));
@@ -377,7 +449,7 @@ function normalizeCollection(collection) {
     category,
     albumOrder: section ? section.albums.indexOf(collection.id) : Number.MAX_SAFE_INTEGER,
     tags,
-    filterTags,
+    filterTags: collection.artist ? new Set([collection.artist]) : filterTags,
     count: collection.count || images.length || 0,
     updatedAt: collection.updatedAt || collection.date || "",
   };
@@ -399,9 +471,10 @@ function normalizeImage(image) {
 function inferCategory(category, tags) {
   if (categories.some((item) => item.id === category)) return category;
   if (category === "Colorized" || tags.has("Meteoryu")) return "Meteoryu";
+  if (tags.has("同人插画")) return "FanArt";
+  if (tags.has("特典小册子") || tags.has("Leaflet") || tags.has("购书特典")) return "Official";
   if (tags.has("推特原图") || tags.has("三郎太")) return "Saburouta";
   if (tags.has("宣传图")) return "Promo";
-  if (tags.has("特典小册子") || tags.has("购书特典")) return "Leaflet";
   if (category === "Daily" || tags.has("后记") || tags.has("番外")) return "Manga";
   if (tags.has("萌系")) return "Cute";
   if (tags.has("官方")) return "Official";
@@ -418,10 +491,12 @@ function openCollection(index) {
   collectionOpener = document.activeElement;
   visibleCollectionImageCount = IMAGE_BATCH_SIZE;
 
+  collectionModal.classList.toggle("artist-album", Boolean(activeCollection.artist));
   collectionTitle.innerHTML = escapeHtml(activeCollection.title) + englishNote(albums[activeCollection.id]);
-  collectionDescription.innerHTML = escapeHtml(activeCollection.description || "") + englishNote(descriptions[activeCollection.id]);
+  collectionDescription.innerHTML = escapeHtml(activeCollection.description || "") + englishNote(descriptions[activeCollection.id])
+    + (activeCollection.artist ? renderAccounts(activeCollection) : renderAlbumCredit(activeCollection));
   collectionMeta.textContent = `${getCollectionLabel(activeCollection)} · ${formatDate(activeCollection.updatedAt)} · ${activeCollection.count || activeCollection.images?.length || 0} 张图片 / images`;
-  collectionTags.innerHTML = (activeCollection.tags || [])
+  collectionTags.innerHTML = (activeCollection.artist ? [] : activeCollection.tags || [])
     .map((tag) => `<span class="tag-chip">${escapeHtml(withEnglish(tag, labels[tag]))}</span>`)
     .join("");
   renderCollectionImages();
@@ -445,20 +520,30 @@ function renderCollectionImages(reset = true) {
       (image, offset) => {
         const index = startIndex + offset;
         const credit = fanArtCredits.get(getImageSrc(image));
+        const title = activeCollection.artist ? withEnglish(image.title, image.en) : activeCollection.title;
         const item = `
         <div class="collection-image-item">
           <button class="collection-image-button" type="button" data-image-index="${index}" aria-label="查看第 ${index + 1} 张图片 / Open image ${index + 1}">
-            <img src="${escapeAttribute(getImageThumb(image))}" alt="${escapeAttribute(`${activeCollection.title} ${index + 1}`)}" loading="lazy" decoding="async" fetchpriority="low">
+            <img src="${escapeAttribute(getImageThumb(image))}" alt="${escapeAttribute(`${title} ${index + 1}`)}" loading="lazy" decoding="async" fetchpriority="low">
           </button>
-          <button class="image-download-button" type="button" data-download-image-index="${index}">下载 · Save</button>
+          ${activeCollection.artist ? "" : `<button class="image-download-button" type="button" data-download-image-index="${index}">下载 · Save</button>`}
         </div>
       `;
+        if (activeCollection.artist) {
+          return `<figure class="credited-image">${item}
+            <figcaption>
+              <strong>${index + 1}. ${escapeHtml(image.title)}</strong>${englishNote(image.en)}
+              <small>画师 / Art by ${escapeHtml(activeCollection.artist)}</small>
+              ${renderWorkSources(image)}
+            </figcaption>
+          </figure>`;
+        }
         if (!credit) return item;
         return `<figure class="credited-image">
           ${item}
           <figcaption>
             <a href="${escapeAttribute(credit.profile)}" target="_blank" rel="noopener noreferrer">原画 / Art by ${escapeHtml(credit.artist)}</a>
-            <small>${escapeHtml(credit.source)}</small>
+            <small>${escapeHtml(credit.source)} · 原帖已失效 / Unavailable</small>
           </figcaption>
         </figure>`;
       },
@@ -541,6 +626,14 @@ function updateLightbox() {
 
   updateImageSource();
   lightboxImage.src = imageSrc;
+  if (activeCollection.artist) {
+    lightboxTitle.innerHTML = escapeHtml(image.title) + englishNote(image.en);
+    lightboxImage.alt = withEnglish(image.title, image.en) + " · " + activeCollection.artist;
+    lightboxDate.textContent = `${activeImageIndex + 1} / ${activeCollection.images.length}`;
+    lightboxDescription.innerHTML = `画师 / Art by ${escapeHtml(activeCollection.artist)}${renderWorkSources(image)}`;
+    lightboxTags.replaceChildren();
+    return;
+  }
   const credit = fanArtCredits.get(imageSrc);
   lightboxTitle.innerHTML = credit
     ? "同人原画" + englishNote("Fan art")
@@ -557,7 +650,7 @@ function updateLightbox() {
 
 function updateImageSource() {
   const src = getImageSrc(activeCollection.images[activeImageIndex]);
-  const credit = fanArtCredits.get(src);
+  const credit = activeCollection.artist ? activeCollection : fanArtCredits.get(src);
   if (credit) {
     lightboxSource.hidden = false;
     lightboxSource.href = credit.profile;
@@ -757,6 +850,7 @@ function updateCollectionDownloadButtons() {
     button.disabled = collectionDownloadInProgress || !collection?.downloads?.length;
   });
   if (downloadAllButton) {
+    downloadAllButton.hidden = Boolean(activeCollection?.artist);
     downloadAllButton.disabled = collectionDownloadInProgress || !activeCollection?.downloads?.length;
     downloadAllButton.textContent = collectionDownloadInProgress ? "打包中 · Packing" : "下载全部 · Save all";
   }
@@ -925,6 +1019,9 @@ function selectCategory(category, tag = "全部") {
 categoryTabs.addEventListener("click", (event) => {
   const button = event.target.closest("[data-category]");
   if (!button) return;
+  if (button.dataset.category === "FanArt" || location.hash === "#fanart") {
+    history.replaceState(null, "", button.dataset.category === "FanArt" ? "#fanart" : "#categoryTabs");
+  }
   selectCategory(button.dataset.category);
   categoryTabs.querySelector(".is-active")?.focus({ preventScroll: true });
 });

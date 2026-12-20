@@ -47,6 +47,7 @@ window.citrusEnglish = {
     "单行本": "Volumes",
     "单面封面": "Front covers",
     "特典": "Bonuses",
+    "特典小册子": "Booklets",
     "来源": "Sources",
     "出版与特典": "Editions & bonuses",
     "图片类型": "Formats",
@@ -70,6 +71,7 @@ window.citrusEnglish = {
     "LINE 宣传": "LINE promos",
   },
   albums: {
+    "fanart-babu": "Babu · Citrus fan art",
     "citrus-stickers-01": "Citrus chibi stickers",
     "gift-and-hug": "Gifts and hugs",
     "citrus-serialization-art": "Citrus serialization art",
@@ -105,6 +107,7 @@ window.citrusEnglish = {
     "citrus-pinjie": "Citrus cover spreads",
   },
   descriptions: {
+    "fanart-babu": "Everyday scenes, wedding illustrations and short comics. Captions by the gallery.",
     "citrus-stickers-01": "Seven transparent 1024 × 1024 PNGs with Japanese dialogue from the Citrus Vol. 9 drama CD bonus.",
     "gift-and-hug": "Four panels and a composite from the Citrus+ Vol. 4 afterword. Meteoryu isolated the panels and restored strands of hair.",
     "citrus-serialization-art": "Saburouta’s promo art for Chapters 4, 19 and 20, plus Yuzu and Mei in cat ears for the first anniversary.",
