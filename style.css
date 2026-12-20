@@ -52,6 +52,40 @@ a {
   white-space: nowrap;
 }
 
+/* English annotations sit directly below the corresponding Chinese label. */
+.en-note {
+  display: block;
+  font-size: max(12px, 0.84em);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+.badge-label,
+.support-toggle [lang="en"] {
+  color: var(--orange-dark);
+  font-size: 12px;
+  letter-spacing: normal;
+}
+
+.account-badge .badge-label {
+  display: inline;
+}
+
+.support-links dt {
+  max-width: 7em;
+}
+
+.support-links small,
+.support-links dt .en-note {
+  display: block;
+  color: #775d48;
+}
+
+.support-links small {
+  margin-top: 12px;
+}
+
 .museum-notice {
   border-bottom: 1px solid rgba(241, 222, 197, 0.75);
   background: rgba(255, 253, 248, 0.88);
@@ -114,7 +148,7 @@ a {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 20px 40px;
-  width: min(860px, calc(100% - 36px));
+  width: min(1000px, calc(100% - 36px));
   margin: 0 auto;
   padding: 20px 0 24px;
   border-top: 1px solid var(--line);
@@ -129,15 +163,15 @@ a {
 .support-links dl {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 4px 16px;
+  gap: 14px 16px;
   margin: 0;
-  line-height: 2.2;
+  line-height: 1.55;
 }
 
 .support-links dd {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 12px;
+  gap: 8px 12px;
   margin: 0;
 }
 
@@ -485,11 +519,11 @@ h1::after {
 }
 
 .index-action::before {
-  content: "查找原帖";
+  content: "查找原帖 / Find posts";
 }
 
 .post-index[open] .index-action::before {
-  content: "收起索引";
+  content: "收起索引 / Close";
 }
 
 .index-action::after {
@@ -580,6 +614,16 @@ h1::after {
 
 .post-list span {
   color: var(--muted);
+}
+
+.post-list .en-note {
+  white-space: normal;
+  color: inherit;
+}
+
+.post-list li > div,
+.collection-header h2 {
+  overflow-wrap: anywhere;
 }
 
 .post-list a {
@@ -857,7 +901,14 @@ button.tag-chip:focus-visible {
   color: white;
 }
 
+.collection-body h3 .en-note,
+#collectionDescription .en-note {
+  margin-top: 4px;
+  color: #76553c;
+}
+
 .collection-card-footer {
+  flex-wrap: wrap;
   margin-top: 16px;
   color: var(--muted);
   font-size: 13px;
@@ -869,6 +920,8 @@ button.tag-chip:focus-visible {
 }
 
 .collection-card-footer button {
+  white-space: pre-line;
+  line-height: 1.35;
   min-height: 36px;
   padding: 8px 12px;
   border: 1px solid var(--orange-dark);
@@ -972,6 +1025,20 @@ button.tag-chip:focus-visible {
   font-family: "DM Serif Display", Georgia, serif;
   font-size: clamp(28px, 4vw, 44px);
   font-weight: 400;
+}
+
+.collection-header h2 .en-note,
+.lightbox-content h2 .en-note,
+.zip-dialog h2 .en-note {
+  color: #76553c;
+  margin-top: 4px;
+  font-family: system-ui, sans-serif;
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.3;
+}
+
+.collection-header .section-kicker {
+  padding-right: 32px;
 }
 
 .collection-header p {
@@ -1265,6 +1332,24 @@ body.has-lightbox {
 }
 
 /* 同人画师与图源 */
+.fan-guide :is(h1, h2, h3) .en-note {
+  font-size: max(12px, 0.68em);
+  font-weight: 600;
+}
+
+.fan-guide :is(p, dd, dt) .en-note {
+  margin-top: 4px;
+  font-size: max(13px, 0.92em);
+  line-height: 1.55;
+  color: #76553c;
+}
+
+.fan-guide .fan-channels h2 {
+  padding: 4px 6px 7px;
+  width: 9em;
+  line-height: 1.5;
+}
+
 .fan-guide main {
   width: min(100% - 36px, 960px);
   margin: 0 auto;
@@ -1481,7 +1566,7 @@ body.has-lightbox {
 }
 
 .fan-works .access-direct {
-  margin-left: 4px;
+  display: block;
   font-size: 13px;
 }
 
@@ -1529,7 +1614,6 @@ body.has-lightbox {
   }
 
   .fan-works .access-direct {
-    margin-left: 0;
     font-size: 12px;
   }
 
@@ -1539,8 +1623,7 @@ body.has-lightbox {
   }
 
   .fan-works li > div:first-child small {
-    display: inline;
-    margin-left: 8px;
+    display: block;
     white-space: nowrap;
   }
 }
@@ -1578,6 +1661,28 @@ body.has-lightbox {
 }
 
 @media (max-width: 900px) {
+  .post-index summary {
+    flex-wrap: wrap;
+  }
+
+  .post-index summary small {
+    order: 1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .post-index .index-tools {
+    flex-wrap: wrap;
+  }
+
+  .post-index .index-tools input {
+    flex-basis: 100%;
+  }
+
+  .post-index .index-tools select {
+    flex: 1 1 auto;
+  }
+
   .support-links {
     grid-template-columns: 1fr;
     max-width: 460px;
@@ -1634,9 +1739,35 @@ body.has-lightbox {
     text-wrap: balance;
   }
 
+  .site-header {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
   .account-badge,
   .fan-badge {
     min-width: 0;
+    padding: 5px 12px 5px 6px;
+    gap: 6px;
+  }
+
+  .account-badge img,
+  .fan-badge-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .site-header strong {
+    font-size: 13px;
+  }
+
+  .site-header .badge-label {
+    display: block;
+    margin-top: 2px;
   }
 
   .account-badge small,
@@ -1657,6 +1788,7 @@ body.has-lightbox {
     width: auto;
     font-size: 16px;
     white-space: normal;
+    text-wrap: balance;
   }
 
   .page-shell {
@@ -1694,6 +1826,29 @@ body.has-lightbox {
     font-size: 12px;
   }
 
+  .index-action::before {
+    content: "查找原帖\A Find posts";
+    display: inline-block;
+    white-space: pre;
+    vertical-align: middle;
+  }
+
+  .post-index[open] .index-action::before {
+    content: "收起索引\A Close";
+  }
+
+  .support-links dl {
+    grid-template-columns: 26% minmax(0, 1fr);
+    gap: 14px 10px;
+    font-size: 14px;
+  }
+
+  .gallery-heading :is(.fan-guide-link, .result-count) {
+    padding: 8px 10px;
+    font-size: 13px;
+    min-width: 0;
+  }
+
   .post-index {
     margin-inline: 0;
   }
@@ -1709,11 +1864,6 @@ body.has-lightbox {
     font-size: 15px;
   }
 
-  .post-index summary small {
-    display: block;
-    margin: 3px 0 0;
-  }
-
   .index-tools {
     flex-wrap: wrap;
   }
@@ -1725,6 +1875,10 @@ body.has-lightbox {
   .index-tools select {
     flex: 1;
     font-size: 14px;
+  }
+
+  .post-index .index-tools select {
+    flex-basis: 100%;
   }
 
   .post-list {
@@ -1781,8 +1935,7 @@ body.has-lightbox {
     padding: 15px 15px 17px;
   }
 
-  .collection-card-top,
-  .collection-card-footer {
+  .collection-card-top {
     flex-wrap: wrap;
   }
 
@@ -1806,6 +1959,21 @@ body.has-lightbox {
   .collection-panel,
   .lightbox-panel {
     max-height: calc(100vh - 20px);
+  }
+
+  .lightbox-content h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  .lightbox-content {
+    padding: 18px 20px;
+  }
+
+  .lightbox-content p,
+  .image-source {
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .collection-panel {

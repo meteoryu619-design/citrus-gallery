@@ -1,3 +1,13 @@
+const { labels = {}, albums = {}, descriptions = {}, posts: postTitles = {} } = window.citrusEnglish || {};
+
+function englishNote(text) {
+  return text ? `<span class="en-note" lang="en">${escapeHtml(text)}</span>` : "";
+}
+
+function withEnglish(text, translation) {
+  return translation ? `${text} · ${translation}` : text;
+}
+
 const categoryTabs = document.querySelector("#categoryTabs");
 const subtagTabs = document.querySelector("#subtagTabs");
 const gallery = document.querySelector("#gallery");
@@ -48,8 +58,8 @@ const meteoryuEdits = {
 // 署名跟随原图文件，封面和原图换序时也不会标错。
 const fanArtCredits = new Map([
   ["images/竖屏壁纸01/image10.jpg", {
-    artist: "ばぶ（glidesloe）",
-    source: "Pixiv 组图 79166081",
+    artist: "ばぶ（Babu / glidesloe）",
+    source: "Pixiv 组图 / Set 79166081",
     profile: "fanart.html#artist",
   }],
 ]);
@@ -64,7 +74,7 @@ const categories = [
     ],
   },
   {
-    id: "Meteoryu", label: "Meteoryu 作品", english: "Works", icon: "✎",
+    id: "Meteoryu", label: "Meteoryu 作品", english: "My work", icon: "✎",
     albums: Object.keys(meteoryuEdits),
   },
   {
@@ -84,11 +94,11 @@ const categories = [
     ],
   },
   {
-    id: "Leaflet", label: "特典小册子", english: "Leaflet", icon: "▤",
+    id: "Leaflet", label: "特典小册子", english: "Booklets", icon: "▤",
     albums: ["leaflet-covers", "meimei", "bonus-booklet-01"],
   },
   {
-    id: "Cute", label: "萌系 Q 版", english: "Cute", icon: "♡",
+    id: "Cute", label: "萌系 Q 版", english: "Chibi", icon: "♡",
     albums: ["mei-yuzu-daily"],
   },
 ];
@@ -138,8 +148,8 @@ async function initGallery() {
   } catch (error) {
     gallery.innerHTML = `
       <p class="load-error">
-        图集暂时无法加载，请检查网络连接后重试。
-        <button type="button" data-retry-gallery>重新加载</button>
+        图集暂时无法加载，请检查网络连接后重试。 Gallery unavailable. Check your connection.
+        <button type="button" data-retry-gallery>重新加载 · Retry</button>
       </p>
     `;
     emptyState.hidden = true;
@@ -160,50 +170,58 @@ async function initPostIndex() {
       for (const path of entry.images || []) postsByImage.set(path, entry);
     }
     postEntries = entries;
-    postIndex.querySelector("small").textContent = `${entries.length} 条记录 · ${posts.size} 条 X 原帖`;
+    postIndex.querySelector("small").textContent = `${entries.length} 条记录 / records · ${posts.size} 条 X 原帖 / posts`;
     for (const topic of new Set(entries.map((entry) => entry.topic))) {
-      postTopic.add(new Option(topic, topic));
+      postTopic.add(new Option(withEnglish(topic, labels[topic]), topic));
     }
     if (postIndex.open) renderPostIndex();
     if (lightbox.classList.contains("is-open")) updateImageSource();
   } catch (error) {
-    postCount.textContent = "索引暂时无法加载，请刷新页面重试。";
+    postCount.textContent = "索引暂时无法加载，请刷新页面重试。 Refresh to reload the index.";
     console.error(error);
   }
 }
 
 function renderPostIndex() {
   if (!postEntries.length) return;
-  const query = postSearch.value.toLowerCase().replace(/\s+/g, "");
+  const query = postSearch.value.trim().toLowerCase();
+  const words = query.split(/\s+/);
+  const compactQuery = words.join("");
   const matches = postEntries.filter((entry) => {
     const group = postGroup.value;
     if (group === "linked" && !entry.post) return false;
     if (group === "unlinked" && entry.post) return false;
     if (group && group !== "linked" && group !== "unlinked" && group !== entry.group) return false;
     if (postTopic.value && postTopic.value !== entry.topic) return false;
-    const fields = [entry.id, entry.title, entry.alias, entry.issue, entry.topic, entry.artist, entry.date, entry.post];
-    return fields.join(" ").toLowerCase().replace(/\s+/g, "").includes(query);
+    const text = [
+      entry.id, entry.title, entry.alias, entry.issue, entry.topic, entry.artist,
+      entry.date, entry.post, postTitles[entry.id], labels[entry.topic],
+    ].join(" ").toLowerCase();
+    return text.replace(/\s+/g, "").includes(compactQuery) ||
+      words.every((word) => text.includes(word));
   });
 
   postCount.textContent = matches.length
-    ? `${matches.length} 条记录 · 原帖日期以日本时间为准`
-    : "没有找到匹配记录，请更换关键词或筛选条件。";
+    ? `${matches.length} 条记录 / results · JST`
+    : "没有找到匹配记录，请更换关键词或筛选条件。 No matches. Try another word or filter.";
   postList.innerHTML = matches.map((entry) => {
     const thumb = entry.images?.[0];
-    const meta = thumb ? [entry.id, entry.topic] : [entry.topic];
+    const topic = withEnglish(entry.topic, labels[entry.topic]);
+    const meta = thumb ? [entry.id, topic] : [topic];
     if (entry.date) meta.push(entry.post ? entry.date : `${entry.basis} ${entry.date}`);
-    if (entry.seq) meta.push(`同帖 ${entry.seq}`);
-    if (entry.group === "百合姬封面（其他画师）") meta.push(`封面画师 ${entry.artist}`);
+    if (entry.seq) meta.push(`同帖 / Image ${entry.seq}`);
+    if (entry.group === "百合姬封面（其他画师）") meta.push(`封面画师 / Cover art · ${entry.artist}`);
     const url = entry.post || entry.pub;
     const label = entry.post ? "X 原帖" : entry.basis === "公开报道" ? "报道" : "出版资料";
+    const action = entry.post ? "View on X" : entry.basis === "公开报道" ? "Article" : "Publisher";
     return `<li>
       ${thumb
         ? `<img src="${escapeAttribute(getImageThumb(thumb))}" alt="" loading="lazy" decoding="async">`
         : `<span class="post-code">${escapeHtml(entry.id)}</span>`}
-      <div><strong>${escapeHtml(entry.title)}</strong><small>${escapeHtml(meta.join(" · "))}</small></div>
+      <div><strong>${escapeHtml(entry.title)}</strong>${englishNote(postTitles[entry.id])}<small>${escapeHtml(meta.join(" · "))}</small></div>
       ${url
-        ? `<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(entry.title)} · ${label}">${label} ↗</a>`
-        : `<span>${entry.group === "出处待核" ? "出处待核" : "原帖待核"}</span>`}
+        ? `<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(withEnglish(entry.title, postTitles[entry.id]))} · ${label} / ${action}">${label} ↗${englishNote(action)}</a>`
+        : `<span>${entry.group === "出处待核" ? "出处待核" : "原帖待核"}${englishNote("Unverified")}</span>`}
     </li>`;
   }).join("");
   postList.scrollTop = 0;
@@ -226,7 +244,7 @@ function renderCategories() {
           <span class="category-icon" aria-hidden="true">${escapeHtml(category.icon)}</span>
           <span class="category-copy">
             <strong>${escapeHtml(category.label)}</strong>
-            <small>${escapeHtml(category.english)}</small>
+            <small lang="en">${escapeHtml(category.english)}</small>
           </span>
         </button>
       `,
@@ -237,7 +255,7 @@ function renderCategories() {
 function renderTagButton(tag) {
   const selected = tag === activeSubtag;
   return `<button class="subtag-button${selected ? " is-active" : ""}" type="button" data-subtag="${escapeAttribute(tag)}" aria-pressed="${selected}">
-    ${tag === "全部" ? "全部标签" : escapeHtml(tag)}
+    ${tag === "全部" ? "全部标签" : escapeHtml(tag)}${englishNote(labels[tag])}
   </button>`;
 }
 
@@ -252,7 +270,7 @@ function renderTagGroups(tags) {
 
   return groups.filter(([, items]) => items.length).map(([name, items]) => `
     <div class="tag-group" role="group" aria-label="${name}">
-      <strong>${name}</strong>
+      <strong>${name}${englishNote(labels[name])}</strong>
       <div>${items.map(renderTagButton).join("")}</div>
     </div>
   `).join("");
@@ -271,7 +289,7 @@ function renderSubtags() {
   if (extra.length) {
     html += `
       <button class="subtag-button" type="button" data-toggle-tags aria-expanded="${tagsExpanded}">
-        ${tagsExpanded ? "收起标签" : "更多标签"}
+        ${tagsExpanded ? "收起标签" : "更多标签"}${englishNote(tagsExpanded ? "Show less" : "More tags")}
       </button>
     `;
     if (tagsExpanded) html += renderTagGroups(extra);
@@ -287,10 +305,10 @@ function renderGallery() {
 
   gallery.innerHTML = visibleCollections.map(renderCollectionCard).join("");
   updateCollectionDownloadButtons();
-  resultCount.textContent = `${visibleCollections.length} 个图集`;
-  galleryMode.textContent = activeSubtag === "全部"
-    ? getCategoryLabel(activeCategory)
-    : `${getCategoryLabel(activeCategory)} · ${activeSubtag}`;
+  resultCount.textContent = `${visibleCollections.length} 个图集 / ${visibleCollections.length === 1 ? "album" : "albums"}`;
+  const category = categories.find((item) => item.id === activeCategory);
+  galleryMode.textContent = withEnglish(getCategoryLabel(activeCategory), category?.english);
+  if (activeSubtag !== "全部") galleryMode.textContent += " · " + withEnglish(activeSubtag, labels[activeSubtag]);
   emptyState.hidden = visibleCollections.length > 0;
 }
 
@@ -303,33 +321,33 @@ function renderCollectionCard(collection, index) {
   const coverThumb = getImageThumb(cover);
   if (!cover) console.warn("封面加载失败", collection.id, cover);
   const tags = (collection.tags || [])
-    .map((tag) => `<button type="button" class="tag-chip" data-filter-tag="${escapeAttribute(tag)}" aria-label="在当前板块筛选${escapeAttribute(tag)}">${escapeHtml(tag)}</button>`)
+    .map((tag) => `<button type="button" class="tag-chip" data-filter-tag="${escapeAttribute(tag)}" aria-label="在当前板块筛选 / Filter by ${escapeAttribute(withEnglish(tag, labels[tag]))}">${escapeHtml(withEnglish(tag, labels[tag]))}</button>`)
     .join("");
 
   return `
     <article class="collection-card">
-      <button class="collection-cover" type="button" data-cover-id="${escapeAttribute(collection.id)}" data-collection-index="${index}" aria-label="查看 ${escapeHtml(collection.title)}">
+      <button class="collection-cover" type="button" data-cover-id="${escapeAttribute(collection.id)}" data-collection-index="${index}" aria-label="查看 / Open ${escapeAttribute(withEnglish(collection.title, albums[collection.id]))}">
         ${
           cover
-            ? `<img src="${escapeAttribute(coverThumb)}" alt="${escapeAttribute(collection.title)}" loading="lazy" decoding="async" fetchpriority="low" data-cover-id="${escapeAttribute(collection.id)}" data-cover-path="${escapeAttribute(coverThumb)}" data-cover-original="${escapeAttribute(cover)}" onerror="if (!this.dataset.originalTried && this.dataset.coverOriginal !== this.src) { this.dataset.originalTried = 'true'; this.src = this.dataset.coverOriginal; } else { this.hidden = true; this.nextElementSibling.hidden = false; console.warn('封面加载失败：路径错误', this.dataset.coverId, this.dataset.coverPath); }">`
+            ? `<img src="${escapeAttribute(coverThumb)}" alt="${escapeAttribute(withEnglish(collection.title, albums[collection.id]))}" loading="lazy" decoding="async" fetchpriority="low" data-cover-id="${escapeAttribute(collection.id)}" data-cover-path="${escapeAttribute(coverThumb)}" data-cover-original="${escapeAttribute(cover)}" onerror="if (!this.dataset.originalTried && this.dataset.coverOriginal !== this.src) { this.dataset.originalTried = 'true'; this.src = this.dataset.coverOriginal; } else { this.hidden = true; this.nextElementSibling.hidden = false; console.warn('封面加载失败：路径错误', this.dataset.coverId, this.dataset.coverPath); }">`
             : ""
         }
-        <span class="cover-fallback"${cover ? " hidden" : ""}>封面加载失败：路径错误</span>
-        ${collection.featured ? '<span class="featured-badge">精选</span>' : ""}
+        <span class="cover-fallback"${cover ? " hidden" : ""}>封面加载失败：路径错误 · Cover unavailable</span>
+        ${collection.featured ? '<span class="featured-badge">精选 · Featured</span>' : ""}
       </button>
       <div class="collection-body">
         <div class="collection-card-top">
           <span>${escapeHtml(getCollectionLabel(collection))}</span>
           <time datetime="${escapeAttribute(collection.updatedAt)}">${escapeHtml(formatDate(collection.updatedAt))}</time>
         </div>
-        <h3>${escapeHtml(collection.title)}</h3>
+        <h3>${escapeHtml(collection.title)}${englishNote(albums[collection.id])}</h3>
         <p>${escapeHtml(collection.description)}</p>
         <div class="collection-card-tags">${tags}</div>
         <div class="collection-card-footer">
-          <span>${Number(collection.count || collection.images?.length || 0)} 张图片</span>
+          <span>${Number(collection.count || collection.images?.length || 0)} 张图片 / images</span>
           <div class="card-actions">
-            <button type="button" data-collection-index="${index}">查看图集</button>
-            <button class="secondary-action" type="button" data-download-collection-index="${index}">下载图集</button>
+            <button type="button" data-collection-index="${index}">查看图集\nOpen</button>
+            <button class="secondary-action" type="button" data-download-collection-index="${index}">下载图集\nDownload</button>
           </div>
         </div>
       </div>
@@ -400,11 +418,11 @@ function openCollection(index) {
   collectionOpener = document.activeElement;
   visibleCollectionImageCount = IMAGE_BATCH_SIZE;
 
-  collectionTitle.textContent = activeCollection.title;
-  collectionDescription.textContent = activeCollection.description || "";
-  collectionMeta.textContent = `${getCollectionLabel(activeCollection)} · ${formatDate(activeCollection.updatedAt)} · ${activeCollection.count || activeCollection.images?.length || 0} 张图片`;
+  collectionTitle.innerHTML = escapeHtml(activeCollection.title) + englishNote(albums[activeCollection.id]);
+  collectionDescription.innerHTML = escapeHtml(activeCollection.description || "") + englishNote(descriptions[activeCollection.id]);
+  collectionMeta.textContent = `${getCollectionLabel(activeCollection)} · ${formatDate(activeCollection.updatedAt)} · ${activeCollection.count || activeCollection.images?.length || 0} 张图片 / images`;
   collectionTags.innerHTML = (activeCollection.tags || [])
-    .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
+    .map((tag) => `<span class="tag-chip">${escapeHtml(withEnglish(tag, labels[tag]))}</span>`)
     .join("");
   renderCollectionImages();
 
@@ -429,17 +447,17 @@ function renderCollectionImages(reset = true) {
         const credit = fanArtCredits.get(getImageSrc(image));
         const item = `
         <div class="collection-image-item">
-          <button class="collection-image-button" type="button" data-image-index="${index}" aria-label="查看第 ${index + 1} 张图片">
+          <button class="collection-image-button" type="button" data-image-index="${index}" aria-label="查看第 ${index + 1} 张图片 / Open image ${index + 1}">
             <img src="${escapeAttribute(getImageThumb(image))}" alt="${escapeAttribute(`${activeCollection.title} ${index + 1}`)}" loading="lazy" decoding="async" fetchpriority="low">
           </button>
-          <button class="image-download-button" type="button" data-download-image-index="${index}">下载</button>
+          <button class="image-download-button" type="button" data-download-image-index="${index}">下载 · Save</button>
         </div>
       `;
         if (!credit) return item;
         return `<figure class="credited-image">
           ${item}
           <figcaption>
-            <a href="${escapeAttribute(credit.profile)}" target="_blank" rel="noopener noreferrer">原画 ${escapeHtml(credit.artist)}</a>
+            <a href="${escapeAttribute(credit.profile)}" target="_blank" rel="noopener noreferrer">原画 / Art by ${escapeHtml(credit.artist)}</a>
             <small>${escapeHtml(credit.source)}</small>
           </figcaption>
         </figure>`;
@@ -447,7 +465,7 @@ function renderCollectionImages(reset = true) {
     )
     .join("") +
     (hasMore
-      ? `<button class="load-more-images" type="button" data-load-more-images>加载更多</button>`
+      ? `<button class="load-more-images" type="button" data-load-more-images>加载更多 · Load more</button>`
       : "");
 
   if (reset) {
@@ -483,7 +501,7 @@ collectionImages.addEventListener("error", (event) => {
     event.target.src = getImageSrc(activeCollection.images[index]);
   } else {
     button.dataset.thumbnailAttempt = "failed";
-    button.setAttribute("aria-label", `重新加载第 ${index + 1} 张图片`);
+    button.setAttribute("aria-label", `重新加载第 ${index + 1} 张图片 / Retry image`);
   }
 }, true);
 
@@ -524,14 +542,16 @@ function updateLightbox() {
   updateImageSource();
   lightboxImage.src = imageSrc;
   const credit = fanArtCredits.get(imageSrc);
-  lightboxTitle.textContent = credit ? "同人原画" : activeCollection.title;
-  lightboxImage.alt = `${lightboxTitle.textContent} ${activeImageIndex + 1}`;
+  lightboxTitle.innerHTML = credit
+    ? "同人原画" + englishNote("Fan art")
+    : escapeHtml(activeCollection.title) + englishNote(albums[activeCollection.id]);
+  lightboxImage.alt = `${credit ? "同人原画 · Fan art" : withEnglish(activeCollection.title, albums[activeCollection.id])} ${activeImageIndex + 1}`;
   lightboxDate.textContent = `${activeImageIndex + 1} / ${activeCollection.images.length}`;
   lightboxDescription.textContent = credit
-    ? `画师署名　${credit.artist}\n${credit.source}（原帖暂不可见）`
-    : "手机端可长按图片保存。";
+    ? `画师署名 / Artist · ${credit.artist}\n${credit.source}（原帖暂不可见 / Original unavailable）`
+    : "手机端可长按图片保存。 Press and hold to save.";
   lightboxTags.innerHTML = (activeCollection.tags || [])
-    .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
+    .map((tag) => `<span class="tag-chip">${escapeHtml(withEnglish(tag, labels[tag]))}</span>`)
     .join("");
 }
 
@@ -541,14 +561,14 @@ function updateImageSource() {
   if (credit) {
     lightboxSource.hidden = false;
     lightboxSource.href = credit.profile;
-    lightboxSource.textContent = "查看画师资料 ↗";
+    lightboxSource.textContent = "查看画师资料 · Artist profile ↗";
     return;
   }
   const entry = postsByImage.get(src);
   lightboxSource.hidden = !entry;
   if (entry) {
     lightboxSource.href = entry.post;
-    lightboxSource.textContent = `${entry.id} · ${entry.title}　查看 X 原帖 ↗`;
+    lightboxSource.textContent = `${entry.id} · ${withEnglish(entry.title, postTitles[entry.id])}　查看 X 原帖 · View on X ↗`;
   } else {
     lightboxSource.removeAttribute("href");
     lightboxSource.textContent = "";
@@ -571,11 +591,11 @@ async function downloadSingle() {
   const fileName = `${safeFileName(activeCollection.title)}-${activeImageIndex + 1}${getFileExtension(downloadSrc)}`;
   const originalText = downloadSingleButton.textContent;
   downloadSingleButton.disabled = true;
-  downloadSingleButton.textContent = "下载中";
+  downloadSingleButton.textContent = "下载中 · Saving";
   try {
     await downloadUrlAsFile(downloadSrc, fileName);
   } catch (error) {
-    alert("下载失败，请长按图片保存。");
+    alert("下载失败，请长按图片保存。 Download failed. Press and hold to save.");
     console.error(error);
   } finally {
     downloadSingleButton.disabled = false;
@@ -591,19 +611,19 @@ async function downloadCollectionImage(index, triggerButton) {
   const originalText = triggerButton?.textContent;
   if (triggerButton) {
     triggerButton.disabled = true;
-    triggerButton.textContent = "下载中";
+    triggerButton.textContent = "下载中 · Saving";
   }
 
   try {
     const fileName = `${safeFileName(activeCollection.title)}-${index + 1}${getFileExtension(downloadSrc)}`;
     await downloadUrlAsFile(downloadSrc, fileName);
   } catch (error) {
-    alert("下载失败，请右键或长按图片保存。");
+    alert("下载失败，请右键或长按图片保存。 Download failed. Right-click or hold to save.");
     console.error(error);
   } finally {
     if (triggerButton) {
       triggerButton.disabled = false;
-      triggerButton.textContent = originalText || "下载";
+      triggerButton.textContent = originalText || "下载 · Save";
     }
   }
 }
@@ -617,7 +637,7 @@ async function downloadCollection(collection, triggerButton) {
   const originalText = triggerButton?.textContent;
   if (triggerButton) {
     triggerButton.disabled = true;
-    triggerButton.textContent = `打包中 0/${downloads.length}...`;
+    triggerButton.textContent = `打包中 / Packing\n0/${downloads.length}...`;
   }
 
   try {
@@ -632,7 +652,7 @@ async function downloadCollection(collection, triggerButton) {
       zip.file(fileName, await fetchResource(downloadSrc));
 
       if (triggerButton) {
-        triggerButton.textContent = `打包中 ${index + 1}/${downloads.length}...`;
+        triggerButton.textContent = `打包中 / Packing\n${index + 1}/${downloads.length}...`;
       }
     }
 
@@ -641,7 +661,7 @@ async function downloadCollection(collection, triggerButton) {
       const value = Math.floor(percent);
       if (!triggerButton || value === lastPercent) return;
       lastPercent = value;
-      triggerButton.textContent = `正在生成 ZIP ${value}%...`;
+      triggerButton.textContent = `正在生成 / ZIP\n${value}%...`;
     };
     const fileName = `${safeFileName(collection.title)}.zip`;
     const appleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
@@ -655,13 +675,13 @@ async function downloadCollection(collection, triggerButton) {
       await triggerBlobDownload(blob, fileName);
     }
   } catch (error) {
-    alert("图集打包失败，请重试。大图集建议用电脑下载。");
+    alert("图集打包失败，请重试。大图集建议用电脑下载。 Could not create the ZIP. Try a computer for large albums.");
     console.error(error);
   } finally {
     collectionDownloadInProgress = false;
     if (triggerButton) {
       triggerButton.disabled = false;
-      triggerButton.textContent = originalText || "下载图集";
+      triggerButton.textContent = originalText || "下载图集\nDownload";
     }
     updateCollectionDownloadButtons();
   }
@@ -690,13 +710,13 @@ function showZipDialog(file, collection, appleMobile) {
   const hint = zipDialog.querySelector("#zipHint");
   const url = URL.createObjectURL(file);
   let requested = false;
-  zipDialog.querySelector("#zipTitle").textContent = collection.title;
+  zipDialog.querySelector("#zipTitle").innerHTML = escapeHtml(collection.title) + englishNote(albums[collection.id]);
   zipDialog.querySelector("#zipDetails").textContent =
-    `${collection.downloads.length} 张图片 · ${(file.size / 1048576).toFixed(1)} MB`;
+    `${collection.downloads.length} 张图片 / images · ${(file.size / 1048576).toFixed(1)} MB`;
   save.href = url;
   save.download = file.name;
   save.onclick = () => { requested = true; };
-  hint.textContent = "下载后可在浏览器的下载列表里找到 ZIP 文件。";
+  hint.textContent = "下载后可在浏览器的下载列表里找到 ZIP 文件。 Find the ZIP in your browser’s downloads.";
 
   const payload = { files: [file] };
   share.hidden = true;
@@ -706,12 +726,12 @@ function showZipDialog(file, collection, appleMobile) {
     // 部分浏览器会拒绝检查 ZIP 分享能力，保留直接下载。
   }
   if (!share.hidden) {
-    if (appleMobile) hint.textContent = "也可点「系统分享」，选择「存储到文件」。";
+    if (appleMobile) hint.textContent = "也可点「系统分享」，选择「存储到文件」。 Choose Share, then Save to Files.";
     share.onclick = async () => {
       try {
         await navigator.share(payload);
       } catch (error) {
-        if (error.name !== "AbortError") hint.textContent = "系统分享暂不可用，请点「下载 ZIP」。";
+        if (error.name !== "AbortError") hint.textContent = "系统分享暂不可用，请点「下载 ZIP」。 Use Download ZIP instead.";
       }
     };
   }
@@ -738,7 +758,7 @@ function updateCollectionDownloadButtons() {
   });
   if (downloadAllButton) {
     downloadAllButton.disabled = collectionDownloadInProgress || !activeCollection?.downloads?.length;
-    downloadAllButton.textContent = collectionDownloadInProgress ? "正在打包图集" : "下载全部";
+    downloadAllButton.textContent = collectionDownloadInProgress ? "打包中 · Packing" : "下载全部 · Save all";
   }
 }
 
@@ -937,7 +957,7 @@ gallery.addEventListener("click", (event) => {
   const retryButton = event.target.closest("[data-retry-gallery]");
   if (retryButton) {
     retryButton.disabled = true;
-    retryButton.textContent = "加载中";
+    retryButton.textContent = "加载中 · Loading";
     initGallery();
     return;
   }
@@ -966,7 +986,7 @@ collectionModal.addEventListener("click", (event) => {
   const imageButton = event.target.closest("[data-image-index]");
   if (imageButton?.dataset.thumbnailAttempt === "failed") {
     delete imageButton.dataset.thumbnailAttempt;
-    imageButton.setAttribute("aria-label", `查看第 ${Number(imageButton.dataset.imageIndex) + 1} 张图片`);
+    imageButton.setAttribute("aria-label", `查看第 ${Number(imageButton.dataset.imageIndex) + 1} 张图片 / Open image`);
     retryThumbnail(imageButton);
     return;
   }
