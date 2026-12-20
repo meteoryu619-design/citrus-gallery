@@ -29,6 +29,7 @@ const lightboxDescription = document.querySelector("#lightboxDescription");
 const lightboxTags = document.querySelector("#lightboxTags");
 const downloadSingleButton = document.querySelector("#downloadSingle");
 const downloadAllButton = document.querySelector(".download-actions .download-button.primary");
+const zipDialog = document.querySelector("#zipDialog");
 const prevButton = document.querySelector("#prevWork");
 const nextButton = document.querySelector("#nextWork");
 const IMAGE_BATCH_SIZE = window.matchMedia("(max-width: 720px)").matches ? 12 : 20;
@@ -625,7 +626,7 @@ async function downloadCollection(collection, triggerButton) {
 
     for (let index = 0; index < downloads.length; index += 1) {
       const downloadSrc = getDownloadSrc(collection, index);
-      if (!downloadSrc) continue;
+      if (!downloadSrc) throw new Error(`缺少第 ${index + 1} 张图片的下载地址`);
 
       const fileName = `${safeFileName(collection.title)}-${index + 1}${getFileExtension(downloadSrc)}`;
       zip.file(fileName, await fetchResource(downloadSrc));
@@ -635,13 +636,26 @@ async function downloadCollection(collection, triggerButton) {
       }
     }
 
-    if (triggerButton) triggerButton.textContent = "正在生成 ZIP 0%...";
-    const blob = await zip.generateAsync({ type: "blob" }, (metadata) => {
-      if (triggerButton) triggerButton.textContent = `正在生成 ZIP ${Math.floor(metadata.percent)}%...`;
-    });
-    await triggerBlobDownload(blob, `${safeFileName(collection.title)}.zip`);
+    let lastPercent = -1;
+    const progress = ({ percent }) => {
+      const value = Math.floor(percent);
+      if (!triggerButton || value === lastPercent) return;
+      lastPercent = value;
+      triggerButton.textContent = `正在生成 ZIP ${value}%...`;
+    };
+    const fileName = `${safeFileName(collection.title)}.zip`;
+    const appleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const mobile = appleMobile || /Android|Mobile/i.test(navigator.userAgent) || navigator.userAgentData?.mobile;
+    if (mobile && typeof zipDialog.showModal === "function") {
+      const file = await buildMobileZip(zip, fileName, progress);
+      showZipDialog(file, collection, appleMobile);
+    } else {
+      const blob = await zip.generateAsync({ type: "blob" }, progress);
+      await triggerBlobDownload(blob, fileName);
+    }
   } catch (error) {
-    alert("下载失败，请重试");
+    alert("图集打包失败，请重试。大图集建议用电脑下载。");
     console.error(error);
   } finally {
     collectionDownloadInProgress = false;
@@ -651,6 +665,64 @@ async function downloadCollection(collection, triggerButton) {
     }
     updateCollectionDownloadButtons();
   }
+}
+
+async function buildMobileZip(zip, name, progress) {
+  // 直接用 ZIP 分块构造文件，避免再拼接一份完整的大数组。
+  const chunks = [];
+  await new Promise((resolve, reject) => {
+    zip.generateInternalStream({ type: "uint8array" })
+      .on("data", (chunk, metadata) => {
+        chunks.push(chunk);
+        progress(metadata);
+      })
+      .on("error", reject)
+      .on("end", resolve)
+      .resume();
+  });
+  return new File(chunks, name, { type: "application/zip" });
+}
+
+function showZipDialog(file, collection, appleMobile) {
+  // 打包可能耗时较长。让用户直接点击下载链接，避免 Safari 跳转到临时地址。
+  const save = zipDialog.querySelector("#zipSave");
+  const share = zipDialog.querySelector("#zipShare");
+  const hint = zipDialog.querySelector("#zipHint");
+  const url = URL.createObjectURL(file);
+  let requested = false;
+  zipDialog.querySelector("#zipTitle").textContent = collection.title;
+  zipDialog.querySelector("#zipDetails").textContent =
+    `${collection.downloads.length} 张图片 · ${(file.size / 1048576).toFixed(1)} MB`;
+  save.href = url;
+  save.download = file.name;
+  save.onclick = () => { requested = true; };
+  hint.textContent = "下载后可在浏览器的下载列表里找到 ZIP 文件。";
+
+  const payload = { files: [file] };
+  share.hidden = true;
+  try {
+    if (navigator.share && navigator.canShare?.(payload)) share.hidden = false;
+  } catch {
+    // 部分浏览器会拒绝检查 ZIP 分享能力，保留直接下载。
+  }
+  if (!share.hidden) {
+    if (appleMobile) hint.textContent = "也可点「系统分享」，选择「存储到文件」。";
+    share.onclick = async () => {
+      try {
+        await navigator.share(payload);
+      } catch (error) {
+        if (error.name !== "AbortError") hint.textContent = "系统分享暂不可用，请点「下载 ZIP」。";
+      }
+    };
+  }
+
+  zipDialog.onclose = () => {
+    save.removeAttribute("href");
+    save.onclick = share.onclick = zipDialog.onclose = null;
+    if (requested) window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+    else URL.revokeObjectURL(url);
+  };
+  zipDialog.showModal();
 }
 
 function prepareDownloadAllButton() {
@@ -913,6 +985,7 @@ nextButton.addEventListener("click", () => showRelativeImage(1));
 downloadSingleButton.addEventListener("click", downloadSingle);
 
 document.addEventListener("keydown", (event) => {
+  if (zipDialog.open) return;
   const activeModal = lightbox.classList.contains("is-open")
     ? lightbox
     : collectionModal.classList.contains("is-open") ? collectionModal : null;
