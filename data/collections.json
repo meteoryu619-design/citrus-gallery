@@ -2,7 +2,7 @@
   {
     "id": "citrus-stickers-01",
     "title": "Citrus Q 版表情包",
-    "description": "柚子眨眼比耶，芽衣淡淡地说「……そうね」。收录 7 张带日文台词的 Q 版表情，原图均为 1024 × 1024 透明 PNG。",
+    "description": "七张表情取自《Citrus》第 9 卷广播剧特典，保留日文台词，均为 1024 × 1024 透明 PNG。",
     "category": "Cute",
     "coverImage": "images/Q版表情包/表情02.png",
     "images": [
@@ -35,7 +35,7 @@
   {
     "id": "gift-and-hug",
     "title": "礼物与拥抱",
-    "description": "芽衣递上礼物，柚子一把抱住她，芽衣也悄悄回抱。收录四张单格、一张四格合图和《Citrus+》第 4 卷后记原页。",
+    "description": "取自三郎太《Citrus+》第 4 卷后记。Meteoryu 逐格抠图、补全发丝，做成四张单格和一张合图。",
     "category": "Cute",
     "coverImage": "images/礼物与拥抱/11_礼物与拥抱_四格.png",
     "images": [
@@ -43,16 +43,14 @@
       "images/礼物与拥抱/11_礼物与拥抱_2递上礼物.png",
       "images/礼物与拥抱/11_礼物与拥抱_3抱住芽衣.png",
       "images/礼物与拥抱/11_礼物与拥抱_4悄悄回抱.png",
-      "images/礼物与拥抱/11_礼物与拥抱_四格.png",
-      "images/日常后记01/citrus_plus_vol4_afterwards_hd.png"
+      "images/礼物与拥抱/11_礼物与拥抱_四格.png"
     ],
     "downloads": [
       "images/礼物与拥抱/11_礼物与拥抱_1相对.png",
       "images/礼物与拥抱/11_礼物与拥抱_2递上礼物.png",
       "images/礼物与拥抱/11_礼物与拥抱_3抱住芽衣.png",
       "images/礼物与拥抱/11_礼物与拥抱_4悄悄回抱.png",
-      "images/礼物与拥抱/11_礼物与拥抱_四格.png",
-      "images/日常后记01/citrus_plus_vol4_afterwards_hd.png"
+      "images/礼物与拥抱/11_礼物与拥抱_四格.png"
     ],
     "tags": [
       "Citrus+",
@@ -969,8 +967,8 @@
   },
   {
     "id": "vertical-wallpaper-02",
-    "title": "竖屏壁纸02",
-    "description": "整理适合手机竖屏使用的 citrus 壁纸图，方便预览与单张保存。",
+    "title": "银杏大道 · 柚子与芽衣",
+    "description": "《Citrus》官方插画。Meteoryu 移除了背景中的其他人物，留下走在金色银杏树下的柚子和芽衣。",
     "category": "Wallpaper",
     "coverImage": "images/竖屏壁纸02/image.png",
     "images": [
@@ -982,7 +980,8 @@
     "tags": [
       "Citrus",
       "壁纸",
-      "竖屏"
+      "竖屏",
+      "官方插图"
     ],
     "date": "2026-06-30"
   },
@@ -1063,8 +1062,8 @@
   },
   {
     "id": "vertical-wallpaper-01",
-    "title": "竖屏壁纸01",
-    "description": "整理一组适合手机竖屏使用的 citrus 壁纸图，方便预览与单张保存。",
+    "title": "Love Letter · 夏日情书",
+    "description": "柚子和芽衣躲进同一件毛衣里。先看《Love Letter》竖屏封面，再看未排版的同人原图。",
     "category": "Wallpaper",
     "coverImage": "images/竖屏壁纸01/image01.png",
     "images": [
@@ -1078,7 +1077,9 @@
     "tags": [
       "Citrus",
       "壁纸",
-      "竖屏"
+      "竖屏",
+      "同人插画",
+      "封面"
     ],
     "date": "2026-06-15"
   },
@@ -1215,7 +1216,7 @@
   {
     "id": "citrus-pinjie",
     "title": "citrus单行本拼接封面",
-    "description": "整理单行本拼接封面成图，适合快速浏览与收藏。",
+    "description": "Meteoryu 将《Citrus》单行本封面两两拼接，组成五张柚子与芽衣的双人插画。",
     "category": "Collage",
     "coverImage": "images/citrus单行本拼接封面_web/merged_01.jpg",
     "images": [

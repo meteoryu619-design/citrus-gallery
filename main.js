@@ -33,6 +33,26 @@ const prevButton = document.querySelector("#prevWork");
 const nextButton = document.querySelector("#nextWork");
 const IMAGE_BATCH_SIZE = window.matchMedia("(max-width: 720px)").matches ? 12 : 20;
 
+// 作品区按实际加工内容署名，原画出处见各图集说明。
+const meteoryuEdits = {
+  "meteoryu-colorized": "上色",
+  "gift-and-hug": "分格修复",
+  "citrus-stickers-01": "抠图精修",
+  "citrus-afterword-clean": "去字修图",
+  "citrus-pinjie": "封面拼接",
+  "vertical-wallpaper-01": "封面排版",
+  "vertical-wallpaper-02": "背景修图",
+};
+
+// 署名跟随原图文件，封面和原图换序时也不会标错。
+const fanArtCredits = new Map([
+  ["images/竖屏壁纸01/image10.jpg", {
+    artist: "ばぶ（glidesloe）",
+    source: "Pixiv 组图 79166081",
+    profile: "fanart.html#artist",
+  }],
+]);
+
 // 每套图集只在一个板块展示。albums 同时决定该板块内的排列顺序。
 const categories = [
   {
@@ -44,10 +64,7 @@ const categories = [
   },
   {
     id: "Meteoryu", label: "Meteoryu 作品", english: "Works", icon: "✎",
-    albums: [
-      "meteoryu-colorized", "citrus-afterword-clean", "citrus-pinjie",
-      "vertical-wallpaper-01", "vertical-wallpaper-02",
-    ],
+    albums: Object.keys(meteoryuEdits),
   },
   {
     id: "Official", label: "官方画作", english: "Official", icon: "✦",
@@ -71,7 +88,7 @@ const categories = [
   },
   {
     id: "Cute", label: "萌系 Q 版", english: "Cute", icon: "♡",
-    albums: ["citrus-stickers-01", "gift-and-hug", "mei-yuzu-daily"],
+    albums: ["mei-yuzu-daily"],
   },
 ];
 
@@ -83,7 +100,7 @@ const parentTags = new Map([
 ]);
 const popularTags = ["Citrus", "Citrus+", "封面", "拼接图", "壁纸", "后记", "番外", "生日", "净图版", "综合图集"];
 const tagGroups = {
-  来源: ["官方", "官方插图", "推特原图", "Meteoryu", "网络整理", "过往图集", "总合集"],
+  来源: ["官方", "官方插图", "同人插画", "推特原图", "Meteoryu", "网络整理", "过往图集", "总合集"],
   出版与特典: ["单行本", "单面封面", "限定封面", "特典封面", "Leaflet", "内页", "特典", "购书特典", "Blu-ray/DVD"],
   图片类型: ["萌系", "Q版", "四格", "插画", "上色版", "扉页", "宣传图", "动画", "竖屏", "横屏", "高清"],
   角色与互动: ["柚子", "芽衣", "宁音", "角色图", "牵手", "拥抱", "约会"],
@@ -301,7 +318,7 @@ function renderCollectionCard(collection, index) {
       </button>
       <div class="collection-body">
         <div class="collection-card-top">
-          <span>${escapeHtml(getCategoryLabel(collection.category))}</span>
+          <span>${escapeHtml(getCollectionLabel(collection))}</span>
           <time datetime="${escapeAttribute(collection.updatedAt)}">${escapeHtml(formatDate(collection.updatedAt))}</time>
         </div>
         <h3>${escapeHtml(collection.title)}</h3>
@@ -332,6 +349,7 @@ function normalizeCollection(collection) {
   // 未手动排序的新图集按原分类或明确的来源标签归入板块。
   const section = categories.find((item) => item.albums.includes(collection.id));
   const category = section?.id || inferCategory(collection.category, filterTags);
+  if (category === "Meteoryu") filterTags.add("Meteoryu");
 
   return {
     ...collection,
@@ -383,7 +401,7 @@ function openCollection(index) {
 
   collectionTitle.textContent = activeCollection.title;
   collectionDescription.textContent = activeCollection.description || "";
-  collectionMeta.textContent = `${getCategoryLabel(activeCollection.category)} · ${formatDate(activeCollection.updatedAt)} · ${activeCollection.count || activeCollection.images?.length || 0} 张图片`;
+  collectionMeta.textContent = `${getCollectionLabel(activeCollection)} · ${formatDate(activeCollection.updatedAt)} · ${activeCollection.count || activeCollection.images?.length || 0} 张图片`;
   collectionTags.innerHTML = (activeCollection.tags || [])
     .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
     .join("");
@@ -407,7 +425,8 @@ function renderCollectionImages(reset = true) {
     .map(
       (image, offset) => {
         const index = startIndex + offset;
-        return `
+        const credit = fanArtCredits.get(getImageSrc(image));
+        const item = `
         <div class="collection-image-item">
           <button class="collection-image-button" type="button" data-image-index="${index}" aria-label="查看第 ${index + 1} 张图片">
             <img src="${escapeAttribute(getImageThumb(image))}" alt="${escapeAttribute(`${activeCollection.title} ${index + 1}`)}" loading="lazy" decoding="async" fetchpriority="low">
@@ -415,6 +434,14 @@ function renderCollectionImages(reset = true) {
           <button class="image-download-button" type="button" data-download-image-index="${index}">下载</button>
         </div>
       `;
+        if (!credit) return item;
+        return `<figure class="credited-image">
+          ${item}
+          <figcaption>
+            <a href="${escapeAttribute(credit.profile)}" target="_blank" rel="noopener noreferrer">原画 ${escapeHtml(credit.artist)}</a>
+            <small>${escapeHtml(credit.source)}</small>
+          </figcaption>
+        </figure>`;
       },
     )
     .join("") +
@@ -495,17 +522,28 @@ function updateLightbox() {
 
   updateImageSource();
   lightboxImage.src = imageSrc;
-  lightboxImage.alt = `${activeCollection.title} ${activeImageIndex + 1}`;
-  lightboxTitle.textContent = activeCollection.title;
+  const credit = fanArtCredits.get(imageSrc);
+  lightboxTitle.textContent = credit ? "同人原画" : activeCollection.title;
+  lightboxImage.alt = `${lightboxTitle.textContent} ${activeImageIndex + 1}`;
   lightboxDate.textContent = `${activeImageIndex + 1} / ${activeCollection.images.length}`;
-  lightboxDescription.textContent = "手机端可长按图片保存。";
+  lightboxDescription.textContent = credit
+    ? `画师署名　${credit.artist}\n${credit.source}（原帖暂不可见）`
+    : "手机端可长按图片保存。";
   lightboxTags.innerHTML = (activeCollection.tags || [])
     .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
     .join("");
 }
 
 function updateImageSource() {
-  const entry = postsByImage.get(getImageSrc(activeCollection.images[activeImageIndex]));
+  const src = getImageSrc(activeCollection.images[activeImageIndex]);
+  const credit = fanArtCredits.get(src);
+  if (credit) {
+    lightboxSource.hidden = false;
+    lightboxSource.href = credit.profile;
+    lightboxSource.textContent = "查看画师资料 ↗";
+    return;
+  }
+  const entry = postsByImage.get(src);
   lightboxSource.hidden = !entry;
   if (entry) {
     lightboxSource.href = entry.post;
@@ -735,6 +773,11 @@ function triggerBlobDownload(blob, fileName) {
       resolve();
     }, 100);
   });
+}
+
+function getCollectionLabel(collection) {
+  const edit = meteoryuEdits[collection.id];
+  return edit ? `Meteoryu · ${edit}` : getCategoryLabel(collection.category);
 }
 
 function getCategoryLabel(categoryId) {

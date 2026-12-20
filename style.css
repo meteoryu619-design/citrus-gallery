@@ -986,7 +986,41 @@ button.tag-chip:focus-visible {
   gap: 8px;
 }
 
+/* 封面与原画并排时，完整展示排版和构图。 */
+.collection-images:has(.credited-image) .collection-image-button {
+  display: block;
+}
+
+.collection-images:has(.credited-image) .collection-image-button img {
+  aspect-ratio: auto;
+}
+
+.credited-image {
+  margin: 0;
+  min-width: 0;
+}
+
+.credited-image figcaption {
+  margin-top: 6px;
+  color: var(--orange-dark);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.credited-image a:hover {
+  text-decoration: underline;
+}
+
+.credited-image small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
 .collection-image-item {
+  align-self: start;
   position: relative;
   overflow: hidden;
   border-radius: var(--radius);
