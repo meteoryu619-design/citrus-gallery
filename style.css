@@ -1256,9 +1256,8 @@ body.has-lightbox {
 }
 
 .fan-channels {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 22px 0;
+  margin-bottom: 10px;
+  padding: 0 22px;
   border: 1px solid var(--apricot-border);
   border-radius: 16px;
   background: var(--paper);
@@ -1266,19 +1265,73 @@ body.has-lightbox {
 }
 
 .fan-channels div {
-  padding: 0 22px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 8px 22px;
+  padding: 16px 0;
 }
 
 .fan-channels div + div {
-  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 
 .fan-channels h2 {
-  font-size: 18px;
+  width: 7.5em;
+  margin: 0;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 2;
+  text-align: center;
+}
+
+.fan-guide .access-direct {
+  color: #236346;
+}
+
+.fan-guide .access-timeout {
+  color: #885011;
+}
+
+.fan-guide .access-proxy {
+  color: #475387;
+}
+
+.fan-guide .access-gone {
+  color: #a03932;
+}
+
+.fan-channels h2.access-direct {
+  background: #e6f4e9;
+}
+
+.fan-channels h2.access-timeout {
+  background: var(--apricot);
+}
+
+.fan-channels h2.access-proxy {
+  background: #eceefb;
+}
+
+.fan-channels h2.access-gone {
+  background: #fceae3;
+}
+
+.fan-channels ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .fan-channels p {
   margin: 0;
+}
+
+.fan-channels li p {
+  font-size: 14px;
 }
 
 .fan-guide details {
@@ -1336,7 +1389,7 @@ body.has-lightbox {
 
 .fan-works li {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 156px;
+  grid-template-columns: 1.1fr 0.9fr 1fr;
   align-items: center;
   gap: 16px;
   padding: 14px 8px;
@@ -1353,23 +1406,28 @@ body.has-lightbox {
   font-size: 13px;
 }
 
+.fan-works .access-direct {
+  margin-left: 4px;
+  font-size: 13px;
+}
+
+.fan-works [data-platform="Pixiv"] div:last-child a {
+  color: #755845;
+  font-weight: 400;
+}
+
 .fan-works li:last-child {
   border-bottom: 1px solid var(--line);
 }
 
 @media (max-width: 760px) {
   .fan-channels {
-    grid-template-columns: 1fr;
     padding: 0 16px;
   }
 
-  .fan-channels div {
-    padding: 14px 0;
-  }
-
-  .fan-channels div + div {
-    border-left: none;
-    border-top: 1px solid var(--line);
+  .fan-channels div,
+  .fan-channels ul {
+    grid-template-columns: 1fr;
   }
 
   .fan-guide dl {
@@ -1390,10 +1448,15 @@ body.has-lightbox {
   }
 
   .fan-works li {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(130px, 0.9fr) 1.1fr;
     padding-inline: 0;
     gap: 6px 12px;
     font-size: 14px;
+  }
+
+  .fan-works .access-direct {
+    margin-left: 0;
+    font-size: 12px;
   }
 
   .fan-works li > div:first-child {
@@ -1405,6 +1468,17 @@ body.has-lightbox {
     display: inline;
     margin-left: 8px;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .fan-works li {
+    grid-template-columns: 1fr;
+  }
+
+  .fan-works li > div:nth-child(2) small {
+    display: inline;
+    margin-left: 6px;
   }
 }
 
