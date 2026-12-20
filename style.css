@@ -295,7 +295,7 @@ h1::after {
 
 .category-tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: 1.22fr 1.22fr repeat(5, minmax(0, 1fr));
   overflow: hidden;
   scroll-margin-top: 12px;
   border: 1px solid rgba(242, 204, 169, 0.66);
@@ -312,8 +312,8 @@ h1::after {
   grid-template-columns: auto auto;
   align-items: center;
   justify-content: center;
-  column-gap: 12px;
-  padding: 16px 8px;
+  column-gap: clamp(6px, 0.7vw, 10px);
+  padding: 16px 4px;
   border: 0;
   border-right: 1px solid rgba(242, 204, 169, 0.62);
   background: transparent;
@@ -331,7 +331,7 @@ h1::after {
 
 .category-icon {
   color: #8b6c52;
-  font-size: 31px;
+  font-size: clamp(24px, 2.1vw, 30px);
   line-height: 1;
 }
 
@@ -342,7 +342,8 @@ h1::after {
 }
 
 .category-copy strong {
-  font-size: 16px;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.25vw, 16px);
   font-weight: 800;
 }
 
@@ -427,6 +428,174 @@ h1::after {
   border-color: var(--orange-dark);
   background: var(--orange-dark);
   color: #fff;
+}
+
+.post-index {
+  margin: 16px 4px 0;
+  border: 1px solid var(--apricot-border);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.post-index summary,
+.index-tools,
+.index-status {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 20px;
+}
+
+.post-index summary {
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+  color: var(--brown);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.post-index summary::-webkit-details-marker {
+  display: none;
+}
+
+.post-index svg,
+.index-action,
+.post-index a,
+.image-source {
+  color: var(--orange-dark);
+  font-weight: 700;
+}
+
+.post-index small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.post-index summary small {
+  margin-left: 14px;
+}
+
+.index-action {
+  margin-left: auto;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.index-action::before {
+  content: "查找原帖";
+}
+
+.post-index[open] .index-action::before {
+  content: "收起索引";
+}
+
+.index-action::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 2px 3px 10px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+}
+
+.post-index[open] .index-action::after {
+  transform: translateY(4px) rotate(225deg);
+}
+
+.index-tools {
+  border-top: 1px solid var(--line);
+  padding-bottom: 0;
+}
+
+.index-tools input,
+.index-tools select {
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid var(--apricot-border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  padding: 7px 10px;
+}
+
+.index-tools input {
+  flex: 1;
+}
+
+.index-status {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.index-status a {
+  white-space: nowrap;
+}
+
+.post-list {
+  max-height: min(54vh, 520px);
+  overflow: auto;
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+}
+
+.post-list li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.post-list img,
+.post-code {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: var(--cream);
+}
+
+.post-list small {
+  display: block;
+  margin-top: 4px;
+}
+
+.post-list span,
+.post-list a {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.post-list span {
+  color: var(--muted);
+}
+
+.post-list a {
+  padding: 11px 4px;
+}
+
+.image-source:not([hidden]) {
+  display: inline-block;
+  margin-top: 14px;
+  line-height: 1.65;
+}
+
+.post-index a:hover,
+.image-source:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .gallery-heading {
@@ -1002,19 +1171,28 @@ body.has-lightbox {
   overflow: hidden;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1060px) {
   .category-tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  .category-button:nth-child(3n) {
+  .category-button {
+    grid-column: span 3;
+    min-height: 72px;
+    padding-block: 11px;
+  }
+
+  .category-button:nth-child(3) {
     border-right: 0;
   }
 
   .category-button:nth-child(-n+3) {
+    grid-column: span 4;
     border-bottom: 1px solid var(--line);
   }
+}
 
+@media (max-width: 900px) {
   .support-links {
     grid-template-columns: 1fr;
     max-width: 460px;
@@ -1117,10 +1295,70 @@ body.has-lightbox {
   }
 
   .category-copy strong {
-    font-size: 14px;
+    font-size: clamp(12px, 3.45vw, 14px);
+  }
+
+  .category-button.is-active::after {
+    right: 14%;
+    left: 14%;
   }
 
   .category-copy small {
+    font-size: 12px;
+  }
+
+  .post-index {
+    margin-inline: 0;
+  }
+
+  .post-index summary,
+  .index-status,
+  .index-tools {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+
+  .post-index summary {
+    font-size: 15px;
+  }
+
+  .post-index summary small {
+    display: block;
+    margin: 3px 0 0;
+  }
+
+  .index-tools {
+    flex-wrap: wrap;
+  }
+
+  .index-tools input {
+    flex-basis: 100%;
+  }
+
+  .index-tools select {
+    flex: 1;
+    font-size: 14px;
+  }
+
+  .post-list {
+    padding: 0 12px;
+  }
+
+  .post-list li {
+    grid-template-columns: 42px 1fr auto;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .post-list img,
+  .post-code {
+    width: 42px;
+    height: 52px;
+  }
+
+  .post-index small,
+  .index-status,
+  .index-action {
     font-size: 12px;
   }
 

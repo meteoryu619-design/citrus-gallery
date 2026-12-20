@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Serif+JP:wght@400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=20261219-9" />
+    <link rel="stylesheet" href="style.css?v=20261220-1" />
   </head>
   <body>
     <details class="museum-notice">
@@ -113,6 +113,34 @@
         <h2 id="category-title" class="sr-only">图集分类</h2>
         <div class="category-tabs" id="categoryTabs" aria-label="一级分类"></div>
         <div class="subtag-tabs" id="subtagTabs" aria-label="二级标签"></div>
+        <details class="post-index" id="postIndex">
+          <summary>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+              <path d="M6 4v7l1.5-1.5L9 11V5"/>
+            </svg>
+            <span>三郎太原帖索引<small>作品编号、刊期与出处</small></span>
+            <span class="index-action"></span>
+          </summary>
+          <div class="index-tools">
+            <input id="postSearch" type="search" placeholder="搜索标题、编号、日期或刊期" aria-label="搜索作品索引">
+            <select id="postGroup" aria-label="索引范围">
+              <option value="">所有记录</option>
+              <option value="linked">有 X 原帖</option>
+              <option value="插画与短漫">插画与短漫</option>
+              <option value="连载内页与特典资料">连载内页与特典</option>
+              <option value="百合姬封面（其他画师）">其他画师封面</option>
+              <option value="unlinked">未关联原帖</option>
+              <option value="出处待核">出处待核</option>
+            </select>
+            <select id="postTopic" aria-label="索引主题"><option value="">所有主题</option></select>
+          </div>
+          <div class="index-status">
+            <span id="postCount" role="status">正在读取索引…</span>
+            <a href="https://x.com/_saburouta" target="_blank" rel="noopener noreferrer">@_saburouta ↗</a>
+          </div>
+          <ol id="postList" class="post-list" aria-label="作品与原帖"></ol>
+        </details>
       </section>
 
       <section aria-labelledby="gallery-title">
@@ -120,7 +148,7 @@
           <div class="gallery-title-block">
             <h2 id="gallery-title">柑橘图集</h2>
             <p>CITRUS GALLERY</p>
-            <small id="galleryMode">精选图集 · 主题推荐</small>
+            <small id="galleryMode">三郎太推特作品</small>
           </div>
           <p class="result-count" id="resultCount" aria-live="polite"></p>
         </div>
@@ -184,6 +212,7 @@
           <p class="section-kicker" id="lightboxDate"></p>
           <h2 id="lightboxTitle"></h2>
           <p id="lightboxDescription"></p>
+          <a class="image-source" id="lightboxSource" target="_blank" rel="noopener noreferrer" hidden></a>
           <div class="lightbox-tags" id="lightboxTags"></div>
           <div class="download-actions">
             <button class="download-button" type="button" id="downloadSingle">下载单张</button>
@@ -193,6 +222,6 @@
       </section>
     </div>
 
-    <script src="main.js?v=20261219-3"></script>
+    <script src="main.js?v=20261220-1"></script>
   </body>
 </html>

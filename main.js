@@ -4,6 +4,15 @@ const gallery = document.querySelector("#gallery");
 const resultCount = document.querySelector("#resultCount");
 const galleryMode = document.querySelector("#galleryMode");
 const emptyState = document.querySelector("#emptyState");
+const postIndex = document.querySelector("#postIndex");
+const postSearch = document.querySelector("#postSearch");
+const postGroup = document.querySelector("#postGroup");
+const postTopic = document.querySelector("#postTopic");
+const postList = document.querySelector("#postList");
+const postCount = document.querySelector("#postCount");
+const lightboxSource = document.querySelector("#lightboxSource");
+const postsByImage = new Map();
+let postEntries = [];
 
 const collectionModal = document.querySelector("#collectionModal");
 const collectionTitle = document.querySelector("#collectionTitle");
@@ -24,29 +33,46 @@ const prevButton = document.querySelector("#prevWork");
 const nextButton = document.querySelector("#nextWork");
 const IMAGE_BATCH_SIZE = window.matchMedia("(max-width: 720px)").matches ? 12 : 20;
 
-const pinnedCollectionIds = ["official-artbook-wedding", "citrus-afterword-clean", "meteoryu-colorized"];
-
-// 首页按原图清晰度和系列完整度手动编排，桌面端每行三组。
-const recommendedCollectionIds = [
-  "citrus-1-10", "citrus-plus-1-6", "citrus-pinjie",
-  "citrus-serialization-art", "leaflet-covers", "anime-limited-cover-promo",
-  "citrus-anime-backgrounds", "vertical-wallpaper-01", "vertical-wallpaper-02",
-  "citrus-afterword", "daily-afterword-01", "daily-afterword-02",
-  "saburouta-twitter-originals", "citrus-birthdays", "mei-birthday-0913",
-  "daily-sugar-01", "daily-sugar-02", "daily-sugar-03",
-  "daily-sugar-04", "daily-sugar-05", "daily-sugar-06",
-  "daily-sugar-07", "daily-sugar-08", "bonus-booklet-01",
-  "mei-yuzu-daily", "meimei", "nene-gallery",
-  "line-manga-promo",
-];
-
+// 每套图集只在一个板块展示。albums 同时决定该板块内的排列顺序。
 const categories = [
-  { id: "All", label: "全部", english: "All", icon: "▦" },
-  { id: "Official", label: "官方作品", english: "Official", icon: "✦", tags: ["官方", "官方插图"] },
-  { id: "Daily", label: "日常后记", english: "Daily", icon: "✿", tags: ["日常", "后记", "番外"] },
-  { id: "Leaflet", label: "特典小册子", english: "Leaflet", icon: "▤", tags: ["Leaflet", "特典小册子"] },
-  { id: "Cute", label: "萌系 Q 版", english: "Cute", icon: "♡", tags: ["萌系", "Q版"] },
-  { id: "Colorized", label: "个人上色", english: "Meteoryu", icon: "✎", tags: ["上色版", "个人上色"] },
+  {
+    id: "Saburouta", label: "三郎太推特作品", english: "Saburouta", icon: "✿",
+    albums: [
+      "saburouta-twitter-originals", "citrus-serialization-art", "citrus-birthdays",
+      "mei-birthday-0913", "daily-sugar-03", "daily-sugar-04",
+    ],
+  },
+  {
+    id: "Meteoryu", label: "Meteoryu 作品", english: "Works", icon: "✎",
+    albums: [
+      "meteoryu-colorized", "citrus-afterword-clean", "citrus-pinjie",
+      "vertical-wallpaper-01", "vertical-wallpaper-02",
+    ],
+  },
+  {
+    id: "Official", label: "官方画作", english: "Official", icon: "✦",
+    albums: ["official-artbook-wedding", "citrus-1-10", "citrus-plus-1-6", "citrus-anime-backgrounds"],
+  },
+  {
+    id: "Promo", label: "平台宣传", english: "Promo", icon: "⚑",
+    albums: ["line-manga-promo", "anime-limited-cover-promo"],
+  },
+  {
+    id: "Manga", label: "原作选页", english: "Manga", icon: "▥",
+    albums: [
+      "citrus-afterword", "daily-afterword-01", "daily-afterword-02",
+      "daily-sugar-01", "daily-sugar-02", "daily-sugar-05",
+      "daily-sugar-06", "daily-sugar-07", "daily-sugar-08", "nene-gallery",
+    ],
+  },
+  {
+    id: "Leaflet", label: "特典小册子", english: "Leaflet", icon: "▤",
+    albums: ["leaflet-covers", "meimei", "bonus-booklet-01"],
+  },
+  {
+    id: "Cute", label: "萌系 Q 版", english: "Cute", icon: "♡",
+    albums: ["citrus-stickers-01", "gift-and-hug", "mei-yuzu-daily"],
+  },
 ];
 
 // 保留原有图集类型作为二级筛选。新标签直接取自图集数据。
@@ -66,7 +92,7 @@ const tagGroups = {
 
 let collections = [];
 let visibleCollections = [];
-let activeCategory = "All";
+let activeCategory = categories[0].id;
 let activeSubtag = "全部";
 let tagsExpanded = false;
 let activeCollection = null;
@@ -87,7 +113,7 @@ async function initGallery() {
 
   try {
     const rawCollections = await fetchResource("data/collections.json", "json");
-    collections = rawCollections.map(normalizeCollection);
+    collections = rawCollections.map(normalizeCollection).sort(sortCollections);
     galleryLoaded = true;
     renderSubtags();
     renderGallery();
@@ -105,7 +131,76 @@ async function initGallery() {
   }
 }
 
+// 原帖资料独立加载，索引暂时不可用时仍可浏览和下载图集。
+async function initPostIndex() {
+  try {
+    const entries = await fetchResource("data/saburouta-index.json", "json");
+    const posts = new Set();
+    for (const entry of entries) {
+      if (!entry.post) continue;
+      posts.add(entry.post);
+      for (const path of entry.images || []) postsByImage.set(path, entry);
+    }
+    postEntries = entries;
+    postIndex.querySelector("small").textContent = `${entries.length} 条记录 · ${posts.size} 条 X 原帖`;
+    for (const topic of new Set(entries.map((entry) => entry.topic))) {
+      postTopic.add(new Option(topic, topic));
+    }
+    if (postIndex.open) renderPostIndex();
+    if (lightbox.classList.contains("is-open")) updateImageSource();
+  } catch (error) {
+    postCount.textContent = "索引暂时无法加载，请刷新页面重试。";
+    console.error(error);
+  }
+}
+
+function renderPostIndex() {
+  if (!postEntries.length) return;
+  const query = postSearch.value.toLowerCase().replace(/\s+/g, "");
+  const matches = postEntries.filter((entry) => {
+    const group = postGroup.value;
+    if (group === "linked" && !entry.post) return false;
+    if (group === "unlinked" && entry.post) return false;
+    if (group && group !== "linked" && group !== "unlinked" && group !== entry.group) return false;
+    if (postTopic.value && postTopic.value !== entry.topic) return false;
+    const fields = [entry.id, entry.title, entry.alias, entry.issue, entry.topic, entry.artist, entry.date, entry.post];
+    return fields.join(" ").toLowerCase().replace(/\s+/g, "").includes(query);
+  });
+
+  postCount.textContent = matches.length
+    ? `${matches.length} 条记录 · 原帖日期以日本时间为准`
+    : "没有找到匹配记录，请更换关键词或筛选条件。";
+  postList.innerHTML = matches.map((entry) => {
+    const thumb = entry.images?.[0];
+    const meta = thumb ? [entry.id, entry.topic] : [entry.topic];
+    if (entry.date) meta.push(entry.post ? entry.date : `${entry.basis} ${entry.date}`);
+    if (entry.seq) meta.push(`同帖 ${entry.seq}`);
+    if (entry.group === "百合姬封面（其他画师）") meta.push(`封面画师 ${entry.artist}`);
+    const url = entry.post || entry.pub;
+    const label = entry.post ? "X 原帖" : entry.basis === "公开报道" ? "报道" : "出版资料";
+    return `<li>
+      ${thumb
+        ? `<img src="${escapeAttribute(getImageThumb(thumb))}" alt="" loading="lazy" decoding="async">`
+        : `<span class="post-code">${escapeHtml(entry.id)}</span>`}
+      <div><strong>${escapeHtml(entry.title)}</strong><small>${escapeHtml(meta.join(" · "))}</small></div>
+      ${url
+        ? `<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(entry.title)} · ${label}">${label} ↗</a>`
+        : `<span>${entry.group === "出处待核" ? "出处待核" : "原帖待核"}</span>`}
+    </li>`;
+  }).join("");
+  postList.scrollTop = 0;
+}
+
+if (location.hash === "#postIndex") postIndex.open = true;
+postIndex.addEventListener("toggle", () => {
+  if (postIndex.open && !postList.childElementCount) renderPostIndex();
+});
+postSearch.addEventListener("input", renderPostIndex);
+postGroup.addEventListener("change", renderPostIndex);
+postTopic.addEventListener("change", renderPostIndex);
+
 function renderCategories() {
+  postIndex.hidden = activeCategory !== "Saburouta";
   categoryTabs.innerHTML = categories
     .map(
       (category) => `
@@ -124,7 +219,7 @@ function renderCategories() {
 function renderTagButton(tag) {
   const selected = tag === activeSubtag;
   return `<button class="subtag-button${selected ? " is-active" : ""}" type="button" data-subtag="${escapeAttribute(tag)}" aria-pressed="${selected}">
-    ${escapeHtml(tag)}
+    ${tag === "全部" ? "全部标签" : escapeHtml(tag)}
   </button>`;
 }
 
@@ -147,12 +242,8 @@ function renderTagGroups(tags) {
 
 function renderSubtags() {
   const matches = collections.filter(matchesActiveCategory);
-  const counts = new Map();
-  for (const collection of matches) {
-    for (const tag of collection.filterTags) counts.set(tag, (counts.get(tag) || 0) + 1);
-  }
-  const tags = [...new Set([...popularTags, ...counts.keys()])]
-    .filter((tag) => counts.has(tag) && counts.get(tag) < matches.length);
+  const available = new Set(matches.flatMap((collection) => [...collection.filterTags]));
+  const tags = [...new Set([...popularTags, ...available])].filter((tag) => available.has(tag));
   const shown = tags.slice(0, popularTags.length);
   const extra = tags.slice(popularTags.length);
   if (!tagsExpanded && extra.includes(activeSubtag)) shown.push(activeSubtag);
@@ -174,36 +265,19 @@ function renderGallery() {
   if (!galleryLoaded) return;
   visibleCollections = collections
     .filter(matchesActiveCategory)
-    .filter((collection) => activeSubtag === "全部" || collection.filterTags.has(activeSubtag))
-    .sort(sortCollections);
+    .filter((collection) => activeSubtag === "全部" || collection.filterTags.has(activeSubtag));
 
   gallery.innerHTML = visibleCollections.map(renderCollectionCard).join("");
   updateCollectionDownloadButtons();
   resultCount.textContent = `${visibleCollections.length} 个图集`;
-  galleryMode.textContent =
-    activeCategory === "All" && activeSubtag === "全部"
-      ? "精选图集 · 主题推荐"
-      : `${getCategoryLabel(activeCategory)} · ${activeSubtag === "全部" ? "全部标签" : activeSubtag}`;
+  galleryMode.textContent = activeSubtag === "全部"
+    ? getCategoryLabel(activeCategory)
+    : `${getCategoryLabel(activeCategory)} · ${activeSubtag}`;
   emptyState.hidden = visibleCollections.length > 0;
 }
 
-function getHomeRank(collection) {
-  const pinnedIndex = pinnedCollectionIds.indexOf(collection.id);
-  if (pinnedIndex !== -1) return pinnedIndex - pinnedCollectionIds.length;
-  if (collection.featured) return 0;
-  if (collection.id === "past-gallery-master") return Infinity;
-
-  const index = recommendedCollectionIds.indexOf(collection.id);
-  return index === -1 ? recommendedCollectionIds.length + 1 : index + 1;
-}
-
 function sortCollections(a, b) {
-  if (activeCategory === "All") {
-    const rankDifference = getHomeRank(a) - getHomeRank(b);
-    if (rankDifference) return rankDifference;
-  }
-
-  return new Date(b.updatedAt) - new Date(a.updatedAt);
+  return a.albumOrder - b.albumOrder || new Date(b.updatedAt) - new Date(a.updatedAt);
 }
 
 function renderCollectionCard(collection, index) {
@@ -211,7 +285,7 @@ function renderCollectionCard(collection, index) {
   const coverThumb = getImageThumb(cover);
   if (!cover) console.warn("封面加载失败", collection.id, cover);
   const tags = (collection.tags || [])
-    .map((tag) => `<button type="button" class="tag-chip" data-filter-tag="${escapeAttribute(tag)}" aria-label="查看全部${escapeAttribute(tag)}图集">${escapeHtml(tag)}</button>`)
+    .map((tag) => `<button type="button" class="tag-chip" data-filter-tag="${escapeAttribute(tag)}" aria-label="在当前板块筛选${escapeAttribute(tag)}">${escapeHtml(tag)}</button>`)
     .join("");
 
   return `
@@ -253,16 +327,18 @@ function normalizeCollection(collection) {
   for (const tag of tags) {
     if (parentTags.has(tag)) filterTags.add(parentTags.get(tag));
   }
-  const category = collection.category
-    || categories.find((item) => item.tags?.some((tag) => filterTags.has(tag)))?.id
-    || "Collection";
-  if (formatLabels[category]) filterTags.add(formatLabels[category]);
+  if (formatLabels[collection.category]) filterTags.add(formatLabels[collection.category]);
+
+  // 未手动排序的新图集按原分类或明确的来源标签归入板块。
+  const section = categories.find((item) => item.albums.includes(collection.id));
+  const category = section?.id || inferCategory(collection.category, filterTags);
 
   return {
     ...collection,
     cover,
     images,
     category,
+    albumOrder: section ? section.albums.indexOf(collection.id) : Number.MAX_SAFE_INTEGER,
     tags,
     filterTags,
     count: collection.count || images.length || 0,
@@ -283,11 +359,20 @@ function normalizeImage(image) {
   };
 }
 
-// 按明确的标签交叉归类，避免从文件路径把 Citrus+ 误算进 Citrus。
+function inferCategory(category, tags) {
+  if (categories.some((item) => item.id === category)) return category;
+  if (category === "Colorized" || tags.has("Meteoryu")) return "Meteoryu";
+  if (tags.has("推特原图") || tags.has("三郎太")) return "Saburouta";
+  if (tags.has("宣传图")) return "Promo";
+  if (tags.has("特典小册子") || tags.has("购书特典")) return "Leaflet";
+  if (category === "Daily" || tags.has("后记") || tags.has("番外")) return "Manga";
+  if (tags.has("萌系")) return "Cute";
+  if (tags.has("官方")) return "Official";
+  return "Manga";
+}
+
 function matchesActiveCategory(collection) {
-  if (activeCategory === "All" || collection.category === activeCategory) return true;
-  const category = categories.find((item) => item.id === activeCategory);
-  return category?.tags.some((tag) => collection.filterTags.has(tag)) || false;
+  return collection.category === activeCategory;
 }
 
 function openCollection(index) {
@@ -408,6 +493,7 @@ function updateLightbox() {
   const imageSrc = getImageSrc(image);
   if (!activeCollection || !image) return;
 
+  updateImageSource();
   lightboxImage.src = imageSrc;
   lightboxImage.alt = `${activeCollection.title} ${activeImageIndex + 1}`;
   lightboxTitle.textContent = activeCollection.title;
@@ -416,6 +502,18 @@ function updateLightbox() {
   lightboxTags.innerHTML = (activeCollection.tags || [])
     .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
     .join("");
+}
+
+function updateImageSource() {
+  const entry = postsByImage.get(getImageSrc(activeCollection.images[activeImageIndex]));
+  lightboxSource.hidden = !entry;
+  if (entry) {
+    lightboxSource.href = entry.post;
+    lightboxSource.textContent = `${entry.id} · ${entry.title}　查看 X 原帖 ↗`;
+  } else {
+    lightboxSource.removeAttribute("href");
+    lightboxSource.textContent = "";
+  }
 }
 
 function showRelativeImage(direction) {
@@ -715,7 +813,7 @@ subtagTabs.addEventListener("click", (event) => {
 gallery.addEventListener("click", (event) => {
   const tagButton = event.target.closest("[data-filter-tag]");
   if (tagButton) {
-    selectCategory("All", tagButton.dataset.filterTag);
+    selectCategory(activeCategory, tagButton.dataset.filterTag);
     subtagTabs.querySelector(".is-active")?.focus({ preventScroll: true });
     categoryTabs.scrollIntoView({ block: "start" });
     return;
@@ -776,7 +874,7 @@ document.addEventListener("keydown", (event) => {
     ? lightbox
     : collectionModal.classList.contains("is-open") ? collectionModal : null;
   if (activeModal && event.key === "Tab") {
-    const buttons = [...activeModal.querySelectorAll("button:not(:disabled)")];
+    const buttons = [...activeModal.querySelectorAll("button:not(:disabled), a[href]:not([hidden])")];
     const first = buttons[0];
     const last = buttons[buttons.length - 1];
     if (!activeModal.contains(document.activeElement) ||
@@ -799,3 +897,4 @@ document.addEventListener("keydown", (event) => {
 });
 
 initGallery();
+initPostIndex();
