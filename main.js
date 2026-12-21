@@ -602,11 +602,11 @@ function openImage(index) {
   if (!activeCollection?.images?.[index]) return;
   imageOpener = document.activeElement;
   activeImageIndex = index;
-  updateLightbox();
   lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.classList.add("has-lightbox");
-  downloadSingleButton.focus();
+  updateLightbox();
+  downloadSingleButton.focus({ preventScroll: true });
 }
 
 function closeLightbox() {
@@ -626,6 +626,8 @@ function updateLightbox() {
 
   updateImageSource();
   lightboxImage.src = imageSrc;
+  lightbox.querySelector(".lightbox-panel").scrollTop = 0;
+  lightbox.querySelector(".lightbox-media").scrollTop = 0;
   if (activeCollection.artist) {
     lightboxTitle.innerHTML = escapeHtml(image.title) + englishNote(image.en);
     lightboxImage.alt = withEnglish(image.title, image.en) + " · " + activeCollection.artist;
