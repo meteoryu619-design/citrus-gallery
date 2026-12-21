@@ -756,6 +756,8 @@ h1::after {
   object-position: center top;
 }
 
+.collection-cover[data-cover-id="citrus-plus-1-6"] img,
+.collection-cover[data-cover-id="citrus-duo-covers"] img,
 .collection-cover[data-cover-id="meimei"] img {
   object-position: center top;
 }

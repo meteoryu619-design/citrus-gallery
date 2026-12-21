@@ -82,7 +82,11 @@ const categories = [
   },
   {
     id: "Official", label: "官方画作", english: "Official", icon: "✦",
-    albums: ["official-artbook-wedding", "citrus-1-10", "citrus-plus-1-6", "citrus-anime-backgrounds", ...bookletIds],
+    albums: [
+      "citrus-1-10", "citrus-plus-1-6", "citrus-opening-posters",
+      "citrus-plus-opening-posters", "citrus-duo-covers",
+      "official-artbook-wedding", "citrus-anime-backgrounds", ...bookletIds, "citrus-volume-pages",
+    ],
   },
   {
     id: "Promo", label: "平台宣传", english: "Promo", icon: "⚑",
@@ -107,7 +111,7 @@ const categories = [
 ];
 
 // 保留原有图集类型作为二级筛选。新标签直接取自图集数据。
-const formatLabels = { Cover: "封面", Collage: "拼接图", Wallpaper: "壁纸", Collection: "综合图集" };
+const formatLabels = { Cover: "封面", Poster: "卷首海报", Collage: "拼接图", Wallpaper: "壁纸", Collection: "综合图集" };
 const parentTags = new Map([
   ["官方插图", "官方"], ["Q版", "萌系"], ["购书特典", "特典"], ["Leaflet", "特典"],
   ["特典封面", "特典"], ["限定封面", "封面"], ["单面封面", "封面"],
@@ -115,7 +119,7 @@ const parentTags = new Map([
 const popularTags = ["Citrus", "Citrus+", "封面", "拼接图", "壁纸", "后记", "番外", "生日", "净图版", "综合图集"];
 const tagGroups = {
   来源: ["官方", "官方插图", "同人插画", "推特原图", "Meteoryu", "网络整理", "过往图集", "总合集"],
-  出版与特典: ["单行本", "单面封面", "限定封面", "特典封面", "Leaflet", "内页", "特典", "购书特典", "Blu-ray/DVD"],
+  出版与特典: ["单行本", "单面封面", "双人封面", "卷首海报", "限定封面", "特典封面", "Leaflet", "内页", "特典", "购书特典", "Blu-ray/DVD"],
   图片类型: ["萌系", "Q版", "四格", "插画", "上色版", "扉页", "宣传图", "动画", "竖屏", "横屏", "高清"],
   角色与互动: ["柚子", "芽衣", "宁音", "角色图", "牵手", "拥抱", "约会"],
   主题与节日: ["日常", "婚礼", "周年纪念", "节日", "情人节", "万圣节"],
@@ -123,7 +127,8 @@ const tagGroups = {
 
 let collections = [];
 let visibleCollections = [];
-let activeCategory = location.hash === "#fanart" ? "FanArt" : categories[0].id;
+const categoryAnchors = { Official: "#official", FanArt: "#fanart" };
+let activeCategory = categories.find((item) => categoryAnchors[item.id] === location.hash)?.id || categories[0].id;
 let activeSubtag = "全部";
 let tagsExpanded = false;
 let activeCollection = null;
@@ -148,6 +153,7 @@ async function initGallery() {
     galleryLoaded = true;
     renderSubtags();
     renderGallery();
+    if (location.hash === "#official") categoryTabs.scrollIntoView();
   } catch (error) {
     gallery.innerHTML = `
       <p class="load-error">
@@ -284,7 +290,8 @@ function renderTagGroups(tags) {
 function renderSubtags() {
   const matches = collections.filter(matchesActiveCategory);
   const available = new Set(matches.flatMap((collection) => [...collection.filterTags]));
-  const tags = [...new Set(["特典小册子", ...popularTags, ...available])].filter((tag) => available.has(tag));
+  const priority = activeCategory === "Official" ? ["单行本", "封面", "卷首海报", "双人封面"] : [];
+  const tags = [...new Set([...priority, "特典小册子", ...popularTags, ...available])].filter((tag) => available.has(tag));
   const shown = tags.slice(0, popularTags.length);
   const extra = tags.slice(popularTags.length);
   if (!tagsExpanded && extra.includes(activeSubtag)) shown.push(activeSubtag);
@@ -1021,8 +1028,9 @@ function selectCategory(category, tag = "全部") {
 categoryTabs.addEventListener("click", (event) => {
   const button = event.target.closest("[data-category]");
   if (!button) return;
-  if (button.dataset.category === "FanArt" || location.hash === "#fanart") {
-    history.replaceState(null, "", button.dataset.category === "FanArt" ? "#fanart" : "#categoryTabs");
+  const anchor = categoryAnchors[button.dataset.category];
+  if (anchor || Object.values(categoryAnchors).includes(location.hash)) {
+    history.replaceState(null, "", anchor || "#categoryTabs");
   }
   selectCategory(button.dataset.category);
   categoryTabs.querySelector(".is-active")?.focus({ preventScroll: true });
