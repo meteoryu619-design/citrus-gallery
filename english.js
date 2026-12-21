@@ -148,7 +148,7 @@ window.citrusEnglish = {
     "citrus-1-10": "The new edition alternates white and black backgrounds. Place consecutive pairs side by side to bring Yuzu and Mei together.",
     "citrus-opening-posters": "The opening color spreads from Vols. 1–9 in order. Vol. 10 of this edition has no opening spread.",
     "citrus-plus-opening-posters": "The six opening color spreads follow the story from May 27 to September 24.",
-    "citrus-duo-covers": "Ten covers featuring Yuzu and Mei together, in volume order. The first cover is a restored version.",
+    "citrus-duo-covers": "Ten covers featuring Yuzu and Mei together, in volume order.",
     "citrus-volume-pages": "Color panels, a monochrome page and illustrations from the earlier cover albums. The first nine are from Citrus and the last seven from Citrus+.",
     "citrus-pinjie": "Meteoryu paired the ten manga covers to create five illustrations of Yuzu and Mei together.",
   },
