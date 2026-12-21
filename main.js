@@ -101,7 +101,7 @@ const categories = [
     albums: fanAlbums.map((album) => album.id),
   },
   {
-    id: "Cute", label: "萌系 Q 版", english: "Chibi", icon: "♡",
+    id: "Cute", label: "萌系 Q 版", english: "Cute", icon: "♡",
     albums: ["mei-yuzu-daily"],
   },
 ];
