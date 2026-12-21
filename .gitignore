@@ -3,3 +3,7 @@
 /images/thumbs/meteoryu/
 /images/过往图集总合集/
 /images/thumbs/过往图集总合集/
+
+# 特典目录只发布封面，旧内页与缩略图保留在本机。
+/images/特典小册子日常01/image0[234].png
+/images/thumbs/特典小册子日常01/image0[234].jpg

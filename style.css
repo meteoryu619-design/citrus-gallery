@@ -729,6 +729,11 @@ h1::after {
   object-fit: cover;
 }
 
+.collection-cover[data-cover-id="bonus-booklet-01"] img {
+  object-fit: contain;
+  background: var(--cream);
+}
+
 .collection-cover[data-cover-id="meteoryu-gallery"] {
   overflow: hidden;
 }
@@ -1412,6 +1417,87 @@ body.has-lightbox {
 
 .album-credit {
   margin: 6px 0 12px;
+}
+
+.booklet-index .collection-header {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.booklet-index .collection-header > img {
+  display: none;
+}
+
+.booklet-index .tag-chip {
+  padding: 9px 15px;
+  font-size: 14px;
+}
+
+.booklet-index .tag-chip[aria-pressed="true"] {
+  color: white;
+  background: var(--orange-dark);
+}
+
+.booklet-index .collection-images {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 18px;
+}
+
+.booklet-index .credited-image figcaption {
+  color: var(--ink);
+  font-size: 16px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.booklet-index .credited-image small {
+  color: var(--orange-dark);
+  margin-bottom: 4px;
+}
+
+.booklet-index .credited-image .en-note {
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.booklet-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.9;
+  font-weight: 600;
+  color: var(--orange-dark);
+}
+
+.booklet-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 880px) {
+  .booklet-index .collection-images {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .booklet-index .collection-images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+
+  .booklet-index .tag-chip {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  .booklet-index .credited-image figcaption {
+    font-size: 15px;
+  }
 }
 
 .artist-album .collection-header {

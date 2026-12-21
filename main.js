@@ -65,7 +65,9 @@ const fanArtCredits = new Map([
 ]);
 
 const fanAlbums = window.citrusFanArt || [];
-const bookletIds = ["leaflet-covers", "meimei", "bonus-booklet-01"];
+const bookletIndexId = "bonus-booklet-01";
+const bookletIds = [bookletIndexId, "leaflet-covers", "meimei"];
+const booklets = window.citrusBooklets || {};
 
 // 每套图集只在一个板块展示。albums 同时决定该板块内的排列顺序。
 const categories = [
@@ -128,8 +130,10 @@ const tagGroups = {
 let collections = [];
 let visibleCollections = [];
 const categoryAnchors = { Official: "#official", FanArt: "#fanart" };
-let activeCategory = categories.find((item) => categoryAnchors[item.id] === location.hash)?.id || categories[0].id;
-let activeSubtag = "全部";
+const openBookletsOnLoad = location.hash === "#booklets";
+let activeCategory = openBookletsOnLoad ? "Official" :
+  categories.find((item) => categoryAnchors[item.id] === location.hash)?.id || categories[0].id;
+let activeSubtag = openBookletsOnLoad ? "特典小册子" : "全部";
 let tagsExpanded = false;
 let activeCollection = null;
 let activeImageIndex = 0;
@@ -153,7 +157,11 @@ async function initGallery() {
     galleryLoaded = true;
     renderSubtags();
     renderGallery();
-    if (location.hash === "#official") categoryTabs.scrollIntoView();
+    if (location.hash === "#official" || openBookletsOnLoad) categoryTabs.scrollIntoView();
+    if (openBookletsOnLoad) {
+      const index = visibleCollections.findIndex((item) => item.id === bookletIndexId);
+      if (index >= 0) openCollection(index);
+    }
   } catch (error) {
     gallery.innerHTML = `
       <p class="load-error">
@@ -492,12 +500,35 @@ function matchesActiveCategory(collection) {
   return collection.category === activeCategory;
 }
 
+function bookletLine(book) {
+  return `${book.series} 第 ${book.volume} 卷 · ${book.edition} · ${book.date}`;
+}
+
+function bookletLinks(book) {
+  return `<span class="booklet-links">${Object.entries(book.links)
+    .map(([label, url]) => sourceLink(url, label)).join("")}</span>`;
+}
+
+function filterBooklets(series) {
+  const album = collections.find((item) => item.id === bookletIndexId);
+  const images = album.images.filter((image) => !series || booklets[image.src]?.series === series);
+  activeCollection = { ...album, images, downloads: images.map(getImageSrc), count: images.length };
+  visibleCollectionImageCount = images.length;
+  collectionMeta.textContent = `${series || "Citrus & Citrus+"} · ${images.length} 张封面 / covers`;
+  collectionTags.querySelectorAll("[data-series]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.series === series));
+  });
+  renderCollectionImages();
+}
+
 function openCollection(index) {
   activeCollection = visibleCollections[index];
   if (!activeCollection) return;
   collectionOpener = document.activeElement;
   visibleCollectionImageCount = IMAGE_BATCH_SIZE;
 
+  const isIndex = activeCollection.id === bookletIndexId;
+  collectionModal.classList.toggle("booklet-index", isIndex);
   collectionModal.classList.toggle("artist-album", Boolean(activeCollection.artist));
   collectionTitle.innerHTML = escapeHtml(activeCollection.title) + englishNote(albums[activeCollection.id]);
   collectionDescription.innerHTML = escapeHtml(activeCollection.description || "") + englishNote(descriptions[activeCollection.id])
@@ -506,7 +537,17 @@ function openCollection(index) {
   collectionTags.innerHTML = (activeCollection.artist ? [] : activeCollection.tags || [])
     .map((tag) => `<span class="tag-chip">${escapeHtml(withEnglish(tag, labels[tag]))}</span>`)
     .join("");
-  renderCollectionImages();
+  if (isIndex) {
+    history.replaceState(null, "", "#booklets");
+    const images = activeCollection.images;
+    collectionTags.innerHTML = ["", "Citrus+", "Citrus"].map((series) => {
+      const count = images.filter((image) => !series || booklets[image.src]?.series === series).length;
+      return `<button class="tag-chip" data-series="${series}" type="button">${series || "全部 / All"} · ${count}</button>`;
+    }).join("");
+    filterBooklets("");
+  } else {
+    renderCollectionImages();
+  }
 
   collectionModal.classList.add("is-open");
   collectionModal.setAttribute("aria-hidden", "false");
@@ -527,15 +568,26 @@ function renderCollectionImages(reset = true) {
       (image, offset) => {
         const index = startIndex + offset;
         const credit = fanArtCredits.get(getImageSrc(image));
-        const title = activeCollection.artist ? withEnglish(image.title, image.en) : activeCollection.title;
+        const book = activeCollection.id === bookletIndexId && booklets[image.src];
+        const title = book ? withEnglish(book.title, book.en) :
+          activeCollection.artist ? withEnglish(image.title, image.en) : activeCollection.title;
         const item = `
         <div class="collection-image-item">
-          <button class="collection-image-button" type="button" data-image-index="${index}" aria-label="查看第 ${index + 1} 张图片 / Open image ${index + 1}">
+          <button class="collection-image-button" type="button" data-image-index="${index}" aria-label="查看第 ${index + 1} 张图片 / Open image ${index + 1} · ${escapeAttribute(title)}">
             <img src="${escapeAttribute(getImageThumb(image))}" alt="${escapeAttribute(`${title} ${index + 1}`)}" loading="lazy" decoding="async" fetchpriority="low">
           </button>
-          ${activeCollection.artist ? "" : `<button class="image-download-button" type="button" data-download-image-index="${index}">下载 · Save</button>`}
+          ${activeCollection.artist || book ? "" : `<button class="image-download-button" type="button" data-download-image-index="${index}">下载 · Save</button>`}
         </div>
       `;
+        if (book) {
+          return `<figure class="credited-image">${item}
+            <figcaption>
+              <small>${escapeHtml(bookletLine(book))}</small>
+              <strong>${escapeHtml(book.title)}</strong>${englishNote(book.en)}
+              ${bookletLinks(book)}
+            </figcaption>
+          </figure>`;
+        }
         if (activeCollection.artist) {
           return `<figure class="credited-image">${item}
             <figcaption>
@@ -598,6 +650,7 @@ collectionImages.addEventListener("error", (event) => {
 }, true);
 
 function closeCollection() {
+  if (location.hash === "#booklets") history.replaceState(null, "", "#official");
   if (lightbox.classList.contains("is-open")) closeLightbox();
   collectionModal.classList.remove("is-open");
   collectionModal.setAttribute("aria-hidden", "true");
@@ -635,6 +688,16 @@ function updateLightbox() {
   lightboxImage.src = imageSrc;
   lightbox.querySelector(".lightbox-panel").scrollTop = 0;
   lightbox.querySelector(".lightbox-media").scrollTop = 0;
+  const book = activeCollection.id === bookletIndexId && booklets[imageSrc];
+  if (book) {
+    lightboxTitle.innerHTML = escapeHtml(book.title) + englishNote(book.en);
+    lightboxDate.textContent = `${activeImageIndex + 1} / ${activeCollection.images.length}　${bookletLine(book)}`;
+    lightboxImage.alt = withEnglish(book.title, book.en);
+    const creditLine = book.group === "合绘附册" ? "三郎太等 · Saburouta & guests" : "三郎太 · Saburouta";
+    lightboxDescription.textContent = [creditLine, book.original, book.description, book.descriptionEn].filter(Boolean).join("\n");
+    lightboxTags.innerHTML = bookletLinks(book);
+    return;
+  }
   if (activeCollection.artist) {
     lightboxTitle.innerHTML = escapeHtml(image.title) + englishNote(image.en);
     lightboxImage.alt = withEnglish(image.title, image.en) + " · " + activeCollection.artist;
@@ -1082,6 +1145,11 @@ gallery.addEventListener("click", (event) => {
 });
 
 collectionModal.addEventListener("click", (event) => {
+  const filter = event.target.closest("[data-series]");
+  if (filter) {
+    filterBooklets(filter.dataset.series);
+    return;
+  }
   if (event.target.matches("[data-close-collection]")) closeCollection();
 
   if (event.target.closest("[data-load-more-images]")) {
