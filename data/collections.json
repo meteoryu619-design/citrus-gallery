@@ -1283,7 +1283,7 @@
   {
     "id": "citrus-duo-covers-textless",
     "title": "Citrus 双人封面（去字版）· 1–10 卷",
-    "description": "柚子与芽衣的十张无字封面插画，按卷号排列。",
+    "description": "原画为三郎太绘制的《Citrus》双人封面，由 Meteoryu 去字整理，按第 1–10 卷排列。",
     "category": "Cover",
     "coverImage": "images/citrus双人封面去字版/citrus 双人封面无字插画 第04卷.webp",
     "images": [
@@ -1312,7 +1312,7 @@
     ],
     "tags": [
       "Citrus",
-      "官方",
+      "Meteoryu",
       "单行本",
       "双人封面",
       "净图版"

@@ -46,10 +46,11 @@ const IMAGE_BATCH_SIZE = window.matchMedia("(max-width: 720px)").matches ? 12 : 
 
 // 作品区按实际加工内容署名，原画出处见各图集说明。
 const meteoryuEdits = {
+  "citrus-duo-covers-textless": "封面去字",
+  "citrus-afterword-clean": "去字修图",
   "meteoryu-colorized": "上色",
   "gift-and-hug": "分格修复",
   "citrus-stickers-01": "抠图精修",
-  "citrus-afterword-clean": "去字修图",
   "citrus-pinjie": "封面拼接",
   "vertical-wallpaper-01": "封面排版",
   "vertical-wallpaper-02": "背景修图",
@@ -86,7 +87,7 @@ const categories = [
     id: "Official", label: "官方画作", japanese: "公式イラスト", english: "Official", icon: "✦",
     albums: [
       "citrus-1-10", "citrus-plus-1-6", "citrus-opening-posters",
-      "citrus-plus-opening-posters", "citrus-duo-covers", "citrus-duo-covers-textless",
+      "citrus-plus-opening-posters", "citrus-duo-covers",
       "official-artbook-wedding", "citrus-anime-backgrounds", ...bookletIds, "citrus-volume-pages",
     ],
   },
@@ -301,7 +302,10 @@ function renderTagGroups(tags) {
 function renderSubtags() {
   const matches = collections.filter(matchesActiveCategory);
   const available = new Set(matches.flatMap((collection) => [...collection.filterTags]));
-  const priority = activeCategory === "Official" ? ["单行本", "封面", "卷首海报", "双人封面"] : [];
+  const priority = {
+    Official: ["单行本", "封面", "卷首海报", "双人封面"],
+    Meteoryu: ["净图版"],
+  }[activeCategory] || [];
   const tags = [...new Set([...priority, "特典小册子", ...popularTags, ...available])].filter((tag) => available.has(tag));
   const shown = tags.slice(0, popularTags.length);
   const extra = tags.slice(popularTags.length);
