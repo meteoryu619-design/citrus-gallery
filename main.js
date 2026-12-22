@@ -86,7 +86,7 @@ const categories = [
     id: "Official", label: "官方画作", english: "Official", icon: "✦",
     albums: [
       "citrus-1-10", "citrus-plus-1-6", "citrus-opening-posters",
-      "citrus-plus-opening-posters", "citrus-duo-covers",
+      "citrus-plus-opening-posters", "citrus-duo-covers", "citrus-duo-covers-textless",
       "official-artbook-wedding", "citrus-anime-backgrounds", ...bookletIds, "citrus-volume-pages",
     ],
   },

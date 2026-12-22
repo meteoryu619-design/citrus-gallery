@@ -1281,6 +1281,45 @@
     "date": "2026-12-22"
   },
   {
+    "id": "citrus-duo-covers-textless",
+    "title": "Citrus 双人封面（去字版）· 1–10 卷",
+    "description": "柚子与芽衣的十张无字封面插画，按卷号排列。",
+    "category": "Cover",
+    "coverImage": "images/citrus双人封面去字版/citrus 双人封面无字插画 第04卷.webp",
+    "images": [
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第01卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第02卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第03卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第04卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第05卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第06卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第07卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第08卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第09卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第10卷.webp"
+    ],
+    "downloads": [
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第01卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第02卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第03卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第04卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第05卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第06卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第07卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第08卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第09卷.webp",
+      "images/citrus双人封面去字版/citrus 双人封面无字插画 第10卷.webp"
+    ],
+    "tags": [
+      "Citrus",
+      "官方",
+      "单行本",
+      "双人封面",
+      "净图版"
+    ],
+    "date": "2026-12-22"
+  },
+  {
     "id": "citrus-volume-pages",
     "title": "Citrus 与 Citrus+ · 内页与附图",
     "description": "原封面合集中另收的彩色分镜、黑白单页和插图。前九张来自《Citrus》，后七张来自《Citrus+》。",
