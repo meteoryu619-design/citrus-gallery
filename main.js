@@ -131,7 +131,9 @@ let collections = [];
 let visibleCollections = [];
 const categoryAnchors = { Official: "#official", FanArt: "#fanart" };
 const openBookletsOnLoad = location.hash === "#booklets";
-let activeCategory = openBookletsOnLoad ? "Official" :
+const linkedFanAlbum = fanAlbums.find((album) => album.id === location.hash.slice(1));
+const initialCollectionId = openBookletsOnLoad ? bookletIndexId : linkedFanAlbum?.id;
+let activeCategory = openBookletsOnLoad ? "Official" : linkedFanAlbum ? "FanArt" :
   categories.find((item) => categoryAnchors[item.id] === location.hash)?.id || categories[0].id;
 let activeSubtag = openBookletsOnLoad ? "特典小册子" : "全部";
 let tagsExpanded = false;
@@ -157,9 +159,9 @@ async function initGallery() {
     galleryLoaded = true;
     renderSubtags();
     renderGallery();
-    if (location.hash === "#official" || openBookletsOnLoad) categoryTabs.scrollIntoView();
-    if (openBookletsOnLoad) {
-      const index = visibleCollections.findIndex((item) => item.id === bookletIndexId);
+    if (location.hash === "#official" || initialCollectionId) categoryTabs.scrollIntoView();
+    if (initialCollectionId) {
+      const index = visibleCollections.findIndex((item) => item.id === initialCollectionId);
       if (index >= 0) openCollection(index);
     }
   } catch (error) {
@@ -652,6 +654,9 @@ collectionImages.addEventListener("error", (event) => {
 
 function closeCollection() {
   if (location.hash === "#booklets") history.replaceState(null, "", "#official");
+  if (activeCollection?.artist && location.hash === `#${activeCollection.id}`) {
+    history.replaceState(null, "", categoryAnchors.FanArt);
+  }
   if (lightbox.classList.contains("is-open")) closeLightbox();
   collectionModal.classList.remove("is-open");
   collectionModal.setAttribute("aria-hidden", "true");
