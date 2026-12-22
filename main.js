@@ -72,18 +72,18 @@ const booklets = window.citrusBooklets || {};
 // 每套图集只在一个板块展示。albums 同时决定该板块内的排列顺序。
 const categories = [
   {
-    id: "Saburouta", label: "三郎太推特作品", english: "Saburouta", icon: "✿",
+    id: "Saburouta", label: "三郎太推特作品", japanese: "サブロウタのX投稿", english: "Saburouta", icon: "✿",
     albums: [
       "saburouta-twitter-originals", "citrus-serialization-art", "citrus-birthdays",
       "mei-birthday-0913", "daily-sugar-03", "daily-sugar-04",
     ],
   },
   {
-    id: "Meteoryu", label: "Meteoryu 作品", english: "My work", icon: "✎",
+    id: "Meteoryu", label: "Meteoryu 作品", japanese: "Meteoryuの作品", english: "My work", icon: "✎",
     albums: Object.keys(meteoryuEdits),
   },
   {
-    id: "Official", label: "官方画作", english: "Official", icon: "✦",
+    id: "Official", label: "官方画作", japanese: "公式イラスト", english: "Official", icon: "✦",
     albums: [
       "citrus-1-10", "citrus-plus-1-6", "citrus-opening-posters",
       "citrus-plus-opening-posters", "citrus-duo-covers", "citrus-duo-covers-textless",
@@ -91,11 +91,11 @@ const categories = [
     ],
   },
   {
-    id: "Promo", label: "平台宣传", english: "Promo", icon: "⚑",
+    id: "Promo", label: "平台宣传", japanese: "告知イラスト", english: "Promo", icon: "⚑",
     albums: ["line-manga-promo", "anime-limited-cover-promo"],
   },
   {
-    id: "Manga", label: "原作选页", english: "Manga", icon: "▥",
+    id: "Manga", label: "原作选页", japanese: "原作の抜粋", english: "Manga", icon: "▥",
     albums: [
       "citrus-afterword", "daily-afterword-01", "daily-afterword-02",
       "daily-sugar-01", "daily-sugar-02", "daily-sugar-05",
@@ -103,11 +103,11 @@ const categories = [
     ],
   },
   {
-    id: "FanArt", label: "同人图集", english: "Fan art", icon: "▤",
+    id: "FanArt", label: "同人图集", japanese: "ファンアート", english: "Fan art", icon: "▤",
     albums: fanAlbums.map((album) => album.id),
   },
   {
-    id: "Cute", label: "萌系 Q 版", english: "Cute", icon: "♡",
+    id: "Cute", label: "萌系 Q 版", japanese: "ちびキャラ", english: "Cute", icon: "♡",
     albums: ["mei-yuzu-daily"],
   },
 ];
@@ -261,6 +261,7 @@ function renderCategories() {
           <span class="category-icon" aria-hidden="true">${escapeHtml(category.icon)}</span>
           <span class="category-copy">
             <strong>${escapeHtml(category.label)}</strong>
+            <small lang="ja">${escapeHtml(category.japanese)}</small>
             <small lang="en">${escapeHtml(category.english)}</small>
           </span>
         </button>
