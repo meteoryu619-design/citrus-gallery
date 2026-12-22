@@ -768,6 +768,22 @@ h1::after {
   object-position: center top;
 }
 
+/* 内页与附图只在预览时取左上角的双人分镜。 */
+.collection-cover[data-cover-id="citrus-volume-pages"] {
+  overflow: hidden;
+}
+
+.collection-cover[data-cover-id="citrus-volume-pages"] img,
+.collection-image-button img[src$="/citrus单行本1-10封面_web/cover_07.jpg"] {
+  object-position: left top;
+  transform: scale(1.85);
+  transform-origin: 14% 32%;
+}
+
+.collection-image-button img[src$="/citrus单行本1-10封面_web/cover_07.jpg"] {
+  transform-origin: 14% 20%;
+}
+
 /* 日常糖的封面按各页人物位置取景，原图保留整页。 */
 .collection-cover[data-cover-id^="daily-sugar-"] {
   overflow: hidden;

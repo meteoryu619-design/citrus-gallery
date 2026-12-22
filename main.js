@@ -949,6 +949,9 @@ function getImageThumb(image) {
   const source = typeof image === "string" ? image : image?.thumb || image?.src || "";
   if (!source.startsWith("images/") || source.startsWith("images/thumbs/")) return source;
 
+  // 这页的封面和首张预览只展示左上分镜，使用大图以保留放大后的细节。
+  if (source === "images/citrus单行本1-10封面_web/cover_07.jpg") return source;
+
   const relativePath = source
     .slice("images/".length)
     .replace(/_web\//, "/")
