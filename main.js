@@ -48,6 +48,9 @@ const IMAGE_BATCH_SIZE = window.matchMedia("(max-width: 720px)").matches ? 12 : 
 const meteoryuEdits = {
   "citrus-solo-covers-color": "去字换底",
   "citrus-cover-spreads-color": "拼接与换底",
+  "citrus-cover-spreads-white": "拼接与换底",
+  "citrus-solo-covers-original-bg": "封面去字",
+  "citrus-cover-spreads-original-bg": "去字与拼接",
   "citrus-duo-covers-textless": "封面去字",
   "citrus-afterword-clean": "去字修图",
   "meteoryu-colorized": "上色",
