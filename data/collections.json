@@ -1281,6 +1281,75 @@
     "date": "2026-12-22"
   },
   {
+    "id": "citrus-solo-covers-color",
+    "title": "Citrus 单人封面（去字换底版）· 1–10 卷",
+    "description": "收录《Citrus》第 1–10 卷的单人封面。原画由三郎太绘制，Meteoryu 去掉文字，为每一卷单独选配底色。",
+    "category": "Cover",
+    "coverImage": "images/citrus单人封面去字换底版/citrus 单人封面去字 第01卷｜薄荷蓝底.png",
+    "images": [
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第01卷｜薄荷蓝底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第02卷｜蔷薇粉底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第03卷｜蜜杏底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第04卷｜青瓷底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第05卷｜蜜桃粉底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第06卷｜雨后蓝底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第07卷｜樱花粉底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第08卷｜紫藤底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第09卷｜雨后蓝底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第10卷｜晴空蓝底.png"
+    ],
+    "downloads": [
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第01卷｜薄荷蓝底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第02卷｜蔷薇粉底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第03卷｜蜜杏底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第04卷｜青瓷底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第05卷｜蜜桃粉底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第06卷｜雨后蓝底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第07卷｜樱花粉底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第08卷｜紫藤底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第09卷｜雨后蓝底.png",
+      "images/citrus单人封面去字换底版/citrus 单人封面去字 第10卷｜晴空蓝底.png"
+    ],
+    "tags": [
+      "Citrus",
+      "Meteoryu",
+      "单行本",
+      "单面封面",
+      "净图版"
+    ],
+    "date": "2026-12-23"
+  },
+  {
+    "id": "citrus-cover-spreads-color",
+    "title": "Citrus 拼接封面（去字换底版）· 1–10 卷",
+    "description": "原画为三郎太绘制的《Citrus》单行本封面。Meteoryu 将相邻两卷拼成一幅，去字后为五组画面分别配上渐变底色。",
+    "category": "Collage",
+    "coverImage": "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第07–08卷｜雾藤紫渐白底.png",
+    "images": [
+      "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第01–02卷｜樱花浅粉渐白底.png",
+      "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第03–04卷｜春芽青渐白底.png",
+      "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第05–06卷｜山茶浅粉底.png",
+      "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第07–08卷｜雾藤紫渐白底.png",
+      "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第09–10卷｜朝霞蓝渐白底.png"
+    ],
+    "downloads": [
+      "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第01–02卷｜樱花浅粉渐白底.png",
+      "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第03–04卷｜春芽青渐白底.png",
+      "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第05–06卷｜山茶浅粉底.png",
+      "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第07–08卷｜雾藤紫渐白底.png",
+      "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第09–10卷｜朝霞蓝渐白底.png"
+    ],
+    "tags": [
+      "Citrus",
+      "Meteoryu",
+      "单行本",
+      "封面",
+      "拼接图",
+      "净图版"
+    ],
+    "date": "2026-12-23"
+  },
+  {
     "id": "citrus-duo-covers-textless",
     "title": "Citrus 双人封面（去字版）· 1–10 卷",
     "description": "原画为三郎太绘制的《Citrus》双人封面，由 Meteoryu 去字整理，按第 1–10 卷排列。",

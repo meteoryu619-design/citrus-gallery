@@ -46,6 +46,8 @@ const IMAGE_BATCH_SIZE = window.matchMedia("(max-width: 720px)").matches ? 12 : 
 
 // 作品区按实际加工内容署名，原画出处见各图集说明。
 const meteoryuEdits = {
+  "citrus-solo-covers-color": "去字换底",
+  "citrus-cover-spreads-color": "拼接与换底",
   "citrus-duo-covers-textless": "封面去字",
   "citrus-afterword-clean": "去字修图",
   "meteoryu-colorized": "上色",
