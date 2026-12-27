@@ -71,6 +71,7 @@ const fanArtCredits = new Map([
 ]);
 
 const fanAlbums = window.citrusFanArt || [];
+const dailyAlbums = ["daily-cn-birthday", "daily-cn-romance", "daily-cn-fun", "daily-cn-holidays"];
 const bookletIndexId = "bonus-booklet-01";
 const bookletIds = [bookletIndexId, "leaflet-covers", "meimei"];
 const booklets = window.citrusBooklets || {};
@@ -87,6 +88,10 @@ const categories = [
   {
     id: "Meteoryu", label: "Meteoryu 作品", japanese: "Meteoryuの作品", english: "My work", icon: "✎",
     albums: Object.keys(meteoryuEdits),
+  },
+  {
+    id: "Translations", label: "日常汉化", japanese: "中国語版", english: "Chinese ed.", icon: "✉",
+    albums: dailyAlbums,
   },
   {
     id: "Official", label: "官方画作", japanese: "公式イラスト", english: "Official", icon: "✦",
@@ -135,11 +140,12 @@ const tagGroups = {
 
 let collections = [];
 let visibleCollections = [];
-const categoryAnchors = { Official: "#official", FanArt: "#fanart" };
+const categoryAnchors = { Translations: "#daily-cn", Official: "#official", FanArt: "#fanart" };
 const openBookletsOnLoad = location.hash === "#booklets";
 const linkedFanAlbum = fanAlbums.find((album) => album.id === location.hash.slice(1));
-const initialCollectionId = openBookletsOnLoad ? bookletIndexId : linkedFanAlbum?.id;
-let activeCategory = openBookletsOnLoad ? "Official" : linkedFanAlbum ? "FanArt" :
+const linkedDailyAlbum = dailyAlbums.find((id) => id === location.hash.slice(1));
+const initialCollectionId = openBookletsOnLoad ? bookletIndexId : linkedDailyAlbum || linkedFanAlbum?.id;
+let activeCategory = openBookletsOnLoad ? "Official" : linkedDailyAlbum ? "Translations" : linkedFanAlbum ? "FanArt" :
   categories.find((item) => categoryAnchors[item.id] === location.hash)?.id || categories[0].id;
 let activeSubtag = openBookletsOnLoad ? "特典小册子" : "全部";
 let tagsExpanded = false;
@@ -165,7 +171,7 @@ async function initGallery() {
     galleryLoaded = true;
     renderSubtags();
     renderGallery();
-    if (location.hash === "#official" || initialCollectionId) categoryTabs.scrollIntoView();
+    if (location.hash === "#official" || location.hash === categoryAnchors.Translations || initialCollectionId) categoryTabs.scrollIntoView();
     if (initialCollectionId) {
       const index = visibleCollections.findIndex((item) => item.id === initialCollectionId);
       if (index >= 0) openCollection(index);
@@ -280,10 +286,11 @@ function renderCategories() {
 
 function renderTagButton(tag) {
   const selected = tag === activeSubtag;
-  const allArtists = activeCategory === "FanArt" && tag === "全部";
-  const name = tag === "全部" ? (allArtists ? "全部画师" : "全部标签") : tag;
+  const [name, translation] = tag !== "全部" ? [tag, labels[tag]]
+    : activeCategory === "FanArt" ? ["全部画师", "All artists"]
+    : activeCategory === "Translations" ? ["全部", "All"] : ["全部标签", labels[tag]];
   return `<button class="subtag-button${selected ? " is-active" : ""}" type="button" data-subtag="${escapeAttribute(tag)}" aria-pressed="${selected}">
-    ${escapeHtml(name)}${englishNote(allArtists ? "All artists" : labels[tag])}
+    ${escapeHtml(name)}${englishNote(translation)}
   </button>`;
 }
 
@@ -317,6 +324,7 @@ function renderSubtags() {
   if (!tagsExpanded && extra.includes(activeSubtag)) shown.push(activeSubtag);
 
   subtagTabs.hidden = tags.length === 0;
+  subtagTabs.classList.toggle("daily-filters", activeCategory === "Translations");
   let html = ["全部", ...shown].map(renderTagButton).join("");
   if (extra.length) {
     html += `
@@ -335,6 +343,7 @@ function renderGallery() {
     .filter(matchesActiveCategory)
     .filter((collection) => activeSubtag === "全部" || collection.filterTags.has(activeSubtag));
 
+  gallery.classList.toggle("daily-albums", activeCategory === "Translations");
   gallery.innerHTML = visibleCollections.map(renderCollectionCard).join("");
   updateCollectionDownloadButtons();
   resultCount.textContent = `${visibleCollections.length} 个图集 / ${visibleCollections.length === 1 ? "album" : "albums"}`;
@@ -540,6 +549,10 @@ function openCollection(index) {
   visibleCollectionImageCount = IMAGE_BATCH_SIZE;
 
   const isIndex = activeCollection.id === bookletIndexId;
+  const daily = activeCollection.category === "Translations";
+  collectionModal.classList.toggle("daily-pages", daily);
+  lightbox.classList.toggle("daily-pages", daily);
+  if (daily) history.replaceState(null, "", "#" + activeCollection.id);
   collectionModal.classList.toggle("booklet-index", isIndex);
   collectionModal.classList.toggle("artist-album", Boolean(activeCollection.artist));
   collectionTitle.innerHTML = escapeHtml(activeCollection.title) + englishNote(albums[activeCollection.id]);
@@ -663,8 +676,8 @@ collectionImages.addEventListener("error", (event) => {
 
 function closeCollection() {
   if (location.hash === "#booklets") history.replaceState(null, "", "#official");
-  if (activeCollection?.artist && location.hash === `#${activeCollection.id}`) {
-    history.replaceState(null, "", categoryAnchors.FanArt);
+  if (activeCollection && location.hash === "#" + activeCollection.id && categoryAnchors[activeCollection.category]) {
+    history.replaceState(null, "", categoryAnchors[activeCollection.category]);
   }
   if (lightbox.classList.contains("is-open")) closeLightbox();
   collectionModal.classList.remove("is-open");
@@ -744,11 +757,13 @@ function updateImageSource() {
     lightboxSource.textContent = "查看画师资料 · Artist profile ↗";
     return;
   }
-  const entry = postsByImage.get(src);
+  // 汉化整页沿用原图编号，复用原帖索引。
+  const dailyId = activeCollection.category === "Translations" && src.match(/[/_](C\d{3})_/)?.[1];
+  const entry = dailyId ? postEntries.find((post) => post.id === dailyId && post.post) : postsByImage.get(src);
   lightboxSource.hidden = !entry;
   if (entry) {
     lightboxSource.href = entry.post;
-    lightboxSource.textContent = `${entry.id} · ${withEnglish(entry.title, postTitles[entry.id])}　查看 X 原帖 · View on X ↗`;
+    lightboxSource.textContent = dailyId ? `${entry.id} · 查看 X 原帖 · View on X ↗` : `${entry.id} · ${withEnglish(entry.title, postTitles[entry.id])}　查看 X 原帖 · View on X ↗`;
   } else {
     lightboxSource.removeAttribute("href");
     lightboxSource.textContent = "";
@@ -828,7 +843,8 @@ async function downloadCollection(collection, triggerButton) {
       const downloadSrc = getDownloadSrc(collection, index);
       if (!downloadSrc) throw new Error(`缺少第 ${index + 1} 张图片的下载地址`);
 
-      const fileName = `${safeFileName(collection.title)}-${index + 1}${getFileExtension(downloadSrc)}`;
+      const page = collection.category === "Translations" ? String(index + 1).padStart(2, "0") : index + 1;
+      const fileName = `${safeFileName(collection.title)}-${page}${getFileExtension(downloadSrc)}`;
       zip.file(fileName, await fetchResource(downloadSrc));
 
       if (triggerButton) {

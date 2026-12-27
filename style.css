@@ -329,7 +329,7 @@ h1::after {
 
 .category-tabs {
   display: grid;
-  grid-template-columns: 1.22fr 1.22fr repeat(5, minmax(0, 1fr));
+  grid-template-columns: 1.22fr 1.22fr repeat(6, minmax(0, 1fr));
   overflow: hidden;
   scroll-margin-top: 12px;
   border: 1px solid rgba(242, 204, 169, 0.66);
@@ -728,6 +728,29 @@ h1::after {
   aspect-ratio: 4 / 3;
   display: block;
   object-fit: cover;
+}
+
+.daily-albums .collection-body h3 {
+  font-size: clamp(16px, 1.43vw, 18px);
+  text-wrap: balance;
+}
+
+.daily-albums .collection-cover img {
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: var(--paper);
+}
+
+@media (min-width: 901px) and (max-width: 1099px) {
+  .daily-albums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .daily-albums {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .collection-cover[data-cover-id="bonus-booklet-01"] img {
@@ -1134,6 +1157,39 @@ button.tag-chip:focus-visible {
   aspect-ratio: 1 / 1;
   display: block;
   object-fit: cover;
+}
+
+/* 整页短漫的页脚也有对白，下载按钮单独占一行。 */
+.daily-pages .collection-image-item {
+  background: var(--cream);
+  text-align: center;
+}
+
+.daily-pages .collection-image-button {
+  display: block;
+}
+
+.daily-pages .collection-image-button img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.daily-pages .image-download-button {
+  position: static;
+  margin: 6px 0;
+}
+
+@media (min-width: 901px) {
+  .daily-pages .lightbox-media {
+    display: grid;
+    align-items: center;
+    padding-inline: 54px;
+  }
+}
+
+.daily-pages .lightbox-media img {
+  min-height: 0;
+  max-height: min(780px, calc(100dvh - 48px));
 }
 
 .collection-image-button[data-thumbnail-attempt="failed"] img {
@@ -1954,23 +2010,21 @@ body.has-lightbox {
   }
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1140px) {
   .category-tabs {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .category-button {
-    grid-column: span 3;
     min-height: 72px;
     padding-block: 11px;
   }
 
-  .category-button:nth-child(3) {
+  .category-button:nth-child(4) {
     border-right: 0;
   }
 
-  .category-button:nth-child(-n+3) {
-    grid-column: span 4;
+  .category-button:nth-child(-n+4) {
     border-bottom: 1px solid var(--line);
   }
 }
@@ -2035,6 +2089,33 @@ body.has-lightbox {
     grid-template-columns: 1fr;
     grid-template-rows: max-content max-content;
     overflow: auto;
+  }
+
+  .daily-pages .lightbox-panel {
+    display: block;
+    padding-top: 54px;
+  }
+
+  .daily-pages .lightbox-media {
+    min-height: 0;
+  }
+
+  .daily-pages .lightbox-media img {
+    max-height: calc(100dvh - 108px);
+  }
+
+  .daily-pages .arrow-button {
+    top: 27px;
+    height: 42px;
+  }
+
+  .daily-pages .next-button {
+    left: 68px;
+    right: auto;
+  }
+
+  .daily-pages .close-button {
+    top: 8px;
   }
 
   .lightbox-media {
@@ -2114,6 +2195,15 @@ body.has-lightbox {
     margin-top: -24px;
   }
 
+  .category-tabs {
+    grid-template-columns: 1.2fr 1.2fr 1fr 1fr;
+  }
+
+  .category-copy strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .category-button {
     min-height: 64px;
     grid-template-columns: 1fr;
@@ -2125,6 +2215,7 @@ body.has-lightbox {
   }
 
   .category-copy {
+    text-wrap: balance;
     gap: 2px;
     text-align: center;
   }
@@ -2231,6 +2322,16 @@ body.has-lightbox {
 
   .tag-group strong {
     line-height: 1.5;
+  }
+
+  .daily-filters .subtag-button {
+    flex: 1;
+    padding-inline: 0;
+    font-size: 13px;
+  }
+
+  .daily-filters .en-note {
+    font-size: 11px;
   }
 
   .subtag-button {
