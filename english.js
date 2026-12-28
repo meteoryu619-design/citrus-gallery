@@ -2,6 +2,7 @@
 window.citrusEnglish = {
   labels: {
     "生日篇": "Birthdays",
+    "恋爱篇": "Romance",
     "全部": "All tags",
     "封面": "Covers",
     "拼接图": "Spreads",
@@ -75,6 +76,7 @@ window.citrusEnglish = {
   },
   albums: {
     "daily-cn-birthday": "Birthdays · But you kissed me last year!",
+    "daily-cn-romance": "Romance · From first date to first kiss",
     "fanart-babu": "Babu · Citrus fan art",
     "citrus-stickers-01": "Cute Citrus stickers",
     "gift-and-hug": "Gifts and hugs",
@@ -122,6 +124,7 @@ window.citrusEnglish = {
   },
   descriptions: {
     "daily-cn-birthday": "A belated gift and a birthday song right at midnight. Art by Saburouta. Chinese translation and lettering by Meteoryu.",
+    "daily-cn-romance": "The night before their first date, both girls wonder what to wear. Art by Saburouta. Chinese translation and lettering by Meteoryu.",
     "fanart-babu": "Everyday scenes, wedding illustrations and short comics. Captions by the gallery.",
     "citrus-stickers-01": "Seven transparent 1024 × 1024 PNGs with Japanese dialogue from the Citrus Vol. 9 drama CD bonus.",
     "gift-and-hug": "Four panels and a composite from the Citrus+ Vol. 4 afterword. Meteoryu isolated the panels and restored strands of hair.",
