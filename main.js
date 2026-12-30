@@ -71,7 +71,7 @@ const fanArtCredits = new Map([
 ]);
 
 const fanAlbums = window.citrusFanArt || [];
-const dailyAlbums = ["daily-cn-birthday", "daily-cn-romance", "daily-cn-fun"];
+const dailyAlbums = ["daily-cn-birthday", "daily-cn-romance", "daily-cn-fun", "daily-cn-holidays"];
 const bookletIndexId = "bonus-booklet-01";
 const bookletIds = [bookletIndexId, "leaflet-covers", "meimei"];
 const booklets = window.citrusBooklets || {};
