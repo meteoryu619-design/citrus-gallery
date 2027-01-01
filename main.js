@@ -46,6 +46,7 @@ const IMAGE_BATCH_SIZE = window.matchMedia("(max-width: 720px)").matches ? 12 : 
 
 // 作品区按实际加工内容署名，原画出处见各图集说明。
 const meteoryuEdits = {
+  "new-year-2027": "贺图改编",
   "citrus-solo-covers-color": "去字换底",
   "citrus-cover-spreads-color": "拼接与换底",
   "citrus-cover-spreads-white": "拼接与换底",
@@ -140,12 +141,13 @@ const tagGroups = {
 
 let collections = [];
 let visibleCollections = [];
-const categoryAnchors = { Translations: "#daily-cn", Official: "#official", FanArt: "#fanart" };
+const categoryAnchors = { Meteoryu: "#meteoryu", Translations: "#daily-cn", Official: "#official", FanArt: "#fanart" };
 const openBookletsOnLoad = location.hash === "#booklets";
 const linkedFanAlbum = fanAlbums.find((album) => album.id === location.hash.slice(1));
 const linkedDailyAlbum = dailyAlbums.find((id) => id === location.hash.slice(1));
-const initialCollectionId = openBookletsOnLoad ? bookletIndexId : linkedDailyAlbum || linkedFanAlbum?.id;
-let activeCategory = openBookletsOnLoad ? "Official" : linkedDailyAlbum ? "Translations" : linkedFanAlbum ? "FanArt" :
+const linkedGreeting = location.hash === "#new-year-2027" ? "new-year-2027" : null;
+const initialCollectionId = openBookletsOnLoad ? bookletIndexId : linkedGreeting || linkedDailyAlbum || linkedFanAlbum?.id;
+let activeCategory = openBookletsOnLoad ? "Official" : linkedGreeting ? "Meteoryu" : linkedDailyAlbum ? "Translations" : linkedFanAlbum ? "FanArt" :
   categories.find((item) => categoryAnchors[item.id] === location.hash)?.id || categories[0].id;
 let activeSubtag = openBookletsOnLoad ? "特典小册子" : "全部";
 let tagsExpanded = false;
@@ -542,6 +544,10 @@ function filterBooklets(series) {
   renderCollectionImages();
 }
 
+function isFullPage(collection) {
+  return collection.category === "Translations" || collection.id === "new-year-2027";
+}
+
 function openCollection(index) {
   activeCollection = visibleCollections[index];
   if (!activeCollection) return;
@@ -549,10 +555,10 @@ function openCollection(index) {
   visibleCollectionImageCount = IMAGE_BATCH_SIZE;
 
   const isIndex = activeCollection.id === bookletIndexId;
-  const daily = activeCollection.category === "Translations";
-  collectionModal.classList.toggle("daily-pages", daily);
-  lightbox.classList.toggle("daily-pages", daily);
-  if (daily) history.replaceState(null, "", "#" + activeCollection.id);
+  const fullPage = isFullPage(activeCollection);
+  collectionModal.classList.toggle("daily-pages", fullPage);
+  lightbox.classList.toggle("daily-pages", fullPage);
+  if (fullPage) history.replaceState(null, "", "#" + activeCollection.id);
   collectionModal.classList.toggle("booklet-index", isIndex);
   collectionModal.classList.toggle("artist-album", Boolean(activeCollection.artist));
   collectionTitle.innerHTML = escapeHtml(activeCollection.title) + englishNote(albums[activeCollection.id]);
@@ -757,13 +763,13 @@ function updateImageSource() {
     lightboxSource.textContent = "查看画师资料 · Artist profile ↗";
     return;
   }
-  // 汉化整页沿用原图编号，复用原帖索引。
-  const dailyId = activeCollection.category === "Translations" && src.match(/[/_](C\d{3})_/)?.[1];
-  const entry = dailyId ? postEntries.find((post) => post.id === dailyId && post.post) : postsByImage.get(src);
+  // 汉化整页和贺图改编沿用原图编号，复用原帖索引。
+  const sourceId = isFullPage(activeCollection) && src.match(/[/_](C\d{3})_/)?.[1];
+  const entry = sourceId ? postEntries.find((post) => post.id === sourceId && post.post) : postsByImage.get(src);
   lightboxSource.hidden = !entry;
   if (entry) {
     lightboxSource.href = entry.post;
-    lightboxSource.textContent = dailyId ? `${entry.id} · 查看 X 原帖 · View on X ↗` : `${entry.id} · ${withEnglish(entry.title, postTitles[entry.id])}　查看 X 原帖 · View on X ↗`;
+    lightboxSource.textContent = sourceId ? `${entry.id} · 查看 X 原帖 · View on X ↗` : `${entry.id} · ${withEnglish(entry.title, postTitles[entry.id])}　查看 X 原帖 · View on X ↗`;
   } else {
     lightboxSource.removeAttribute("href");
     lightboxSource.textContent = "";

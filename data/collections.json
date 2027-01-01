@@ -2,7 +2,7 @@
   {
     "id": "daily-cn-birthday",
     "title": "生日篇 · 去年明明有亲我呀",
-    "description": "从迟到的生日礼物，到零点准时响起的生日歌。原作三郎太，Meteoryu 汉化。",
+    "description": "取自三郎太在推特发布的生日贺图和短漫。",
     "category": "Translations",
     "coverImage": "images/日常汉化/生日篇/20_C022_柚子的生日贺卡_汉化.png",
     "images": [
@@ -41,7 +41,7 @@
   {
     "id": "daily-cn-romance",
     "title": "恋爱篇 · 从第一次约会到初吻",
-    "description": "约会前一晚，两个人都在想明天穿什么。原作三郎太，Meteoryu 汉化。",
+    "description": "取自三郎太在推特发布的恋爱短漫和插画。",
     "category": "Translations",
     "coverImage": "images/日常汉化/恋爱篇/03-2_C103_心跳加速的归途_汉化.png",
     "images": [
@@ -76,7 +76,7 @@
   {
     "id": "daily-cn-fun",
     "title": "趣事篇 · 我嘴上又没戴眼镜",
-    "description": "柚子只是想帮芽衣摘眼镜，芽衣却会错了意。原作三郎太，Meteoryu 汉化。",
+    "description": "取自三郎太在推特发布的日常短漫和宣传图。",
     "category": "Translations",
     "coverImage": "images/日常汉化/趣事篇/04_C052_读着读着睡着了_汉化.png",
     "images": [
@@ -109,7 +109,7 @@
   {
     "id": "daily-cn-holidays",
     "title": "节日篇 · 从巧克力到圣诞夜",
-    "description": "情人节的巧克力，万圣节的糖，还有圣诞夜的惊喜。原作三郎太，Meteoryu 汉化。",
+    "description": "取自三郎太在推特发布的节日贺图和短漫。",
     "category": "Translations",
     "coverImage": "images/日常汉化/节日篇/12-2_C003_这次轮到芽衣_汉化.png",
     "images": [
@@ -140,9 +140,27 @@
     "date": "2026-12-30"
   },
   {
+    "id": "new-year-2027",
+    "title": "2027 新春贺图",
+    "description": "将三郎太 2016 年的《Citrus》贺图改成了 2027 年版。",
+    "category": "Collection",
+    "coverImage": "images/新春贺图/2027_C085_新年快乐.png",
+    "images": [
+      "images/新春贺图/2027_C085_新年快乐.png"
+    ],
+    "downloads": [
+      "images/新春贺图/2027_C085_新年快乐.png"
+    ],
+    "tags": [
+      "Citrus",
+      "节日"
+    ],
+    "date": "2027-01-01"
+  },
+  {
     "id": "citrus-stickers-01",
     "title": "Citrus Q 版表情包",
-    "description": "七张表情取自《Citrus》第 9 卷广播剧特典，保留日文台词，均为 1024 × 1024 透明 PNG。",
+    "description": "取自《Citrus》第 9 卷广播剧 CD 特典。",
     "category": "Cute",
     "coverImage": "images/Q版表情包/表情02.png",
     "images": [
@@ -175,7 +193,7 @@
   {
     "id": "gift-and-hug",
     "title": "礼物与拥抱",
-    "description": "取自三郎太《Citrus+》第 4 卷后记。Meteoryu 逐格抠图、补全发丝，做成四张单格和一张合图。",
+    "description": "取自《Citrus+》第 4 卷后记。",
     "category": "Cute",
     "coverImage": "images/礼物与拥抱/11_礼物与拥抱_四格.png",
     "images": [
@@ -739,7 +757,7 @@
   {
     "id": "citrus-afterword-clean",
     "title": "抠图纯净版 01 · 后记插画",
-    "description": "收录《Citrus》第 1 至 9 卷后记的黑白插画，由 Meteoryu 去字整理。第 9 卷含横、竖两版。",
+    "description": "取自《Citrus》第 1 至 9 卷后记。",
     "category": "Daily",
     "coverImage": "images/后记净图版/Citrus_Vol.04_校服牵手_原画发顶.png",
     "images": [
@@ -779,7 +797,7 @@
   {
     "id": "meteoryu-colorized",
     "title": "meteoryu 上色 01",
-    "description": "由 Meteoryu 上色的《Citrus》与《Citrus+》单行本插图、章节扉页和后记插画。",
+    "description": "取自《Citrus》和《Citrus+》的单行本插图、章节扉页和后记。",
     "category": "Colorized",
     "coverImage": "images/上色版/Citrus_拉镜篇_芽衣与柚子_松绿条纹与黑帽_手指修正.png",
     "images": [
@@ -868,7 +886,7 @@
   {
     "id": "mei-birthday-0913",
     "title": "芽衣生日图0913",
-    "description": "收录芽衣生日主题图片，方便集中预览与单张保存。",
+    "description": "取自三郎太在推特发布的生日插画和短漫。",
     "category": "Collection",
     "coverImage": "images/芽衣生日图0913/2025-09-13 222155.png",
     "images": [
@@ -903,7 +921,7 @@
   {
     "id": "nene-gallery",
     "title": "宁音图集",
-    "description": "整理宁音相关角色图与 citrus 插图，方便集中预览与单张保存。",
+    "description": "《Citrus》中的野村宁音。",
     "category": "Collection",
     "coverImage": "images/宁音/Citrus-Christmas-2020.webp",
     "images": [
@@ -934,7 +952,7 @@
   {
     "id": "line-manga-promo",
     "title": "LINE Manga 平台宣传图",
-    "description": "整理 LINE Manga 平台发布的 citrus 角色与节日宣传图，方便预览与单张保存。",
+    "description": "取自三郎太为 LINE Manga 绘制的《Citrus》宣传图。",
     "category": "Collection",
     "coverImage": "images/LINE Manga 平台宣传图/Yuzu_x_Mei_X-mas.webp",
     "images": [
@@ -1012,7 +1030,7 @@
   {
     "id": "mei-yuzu-daily",
     "title": "小芽柚",
-    "description": "整理芽衣与柚子的日常主题图片，方便预览与单张保存。",
+    "description": "柚子和芽衣的日常插画与特典。",
     "category": "Daily",
     "coverImage": "images/小芽柚/Citrus_Plus_vol.1_Toranoana.webp",
     "images": [
@@ -1043,7 +1061,7 @@
   {
     "id": "meimei",
     "title": "MEIMEI",
-    "description": "整理 citrus+ 芽衣主题特典图，方便预览与单张保存。",
+    "description": "取自《Citrus+》第 2 至 4 卷的 Animate 购书特典。",
     "category": "Cover",
     "coverImage": "images/MEIMEI/Citrus_Plus_vol.2_Animate_extra-2.webp",
     "images": [
@@ -1133,7 +1151,7 @@
   {
     "id": "vertical-wallpaper-02",
     "title": "银杏大道 · 柚子与芽衣",
-    "description": "《Citrus》官方插画。Meteoryu 移除了背景中的其他人物，留下走在金色银杏树下的柚子和芽衣。",
+    "description": "取自《Citrus》官方插画。",
     "category": "Wallpaper",
     "coverImage": "images/竖屏壁纸02/image.png",
     "images": [
@@ -1153,7 +1171,7 @@
   {
     "id": "daily-afterword-02",
     "title": "日常后记02",
-    "description": "整理 citrus 日常后记图，方便预览与单张保存。",
+    "description": "取自三郎太为《Citrus》第 22 话绘制的宣传短漫。",
     "category": "Daily",
     "coverImage": "images/日常后记02/citrus_22_clear.png",
     "images": [
@@ -1174,7 +1192,7 @@
   {
     "id": "anime-limited-cover-promo",
     "title": "动画限定封面宣传",
-    "description": "整理 citrus 动画 Blu-ray & DVD 限定封面宣传图，方便预览与单张保存。",
+    "description": "取自《Citrus》动画 Blu-ray 和 DVD 限定版封面宣传图。",
     "category": "Cover",
     "coverImage": "images/动画限定封面宣传/blu-ray-dvd-volume-01.webp",
     "images": [
@@ -1202,7 +1220,7 @@
   {
     "id": "daily-afterword-01",
     "title": "日常后记01",
-    "description": "整理 citrus+ 后记与情人节相关日常图，方便预览与单张保存。",
+    "description": "取自《Citrus+》第 4 卷后记和三郎太的情人节短漫。",
     "category": "Daily",
     "coverImage": "images/日常后记01/citrus_valentine_part1_hd.png",
     "images": [
@@ -1228,7 +1246,7 @@
   {
     "id": "vertical-wallpaper-01",
     "title": "Love Letter · 夏日情书",
-    "description": "柚子和芽衣躲进同一件毛衣里。先看《Love Letter》竖屏封面，再看未排版的同人原图。",
+    "description": "取自 ばぶ（Babu）的《Citrus》同人插画。",
     "category": "Wallpaper",
     "coverImage": "images/竖屏壁纸01/image01.png",
     "images": [
@@ -1423,7 +1441,7 @@
   {
     "id": "citrus-solo-covers-color",
     "title": "Citrus 单人封面（去字换底版）· 1–10 卷",
-    "description": "收录《Citrus》第 1–10 卷的单人封面。原画由三郎太绘制，Meteoryu 去掉文字，为每一卷单独选配底色。",
+    "description": "取自三郎太绘制的《Citrus》第 1 至 10 卷单人封面。",
     "category": "Cover",
     "coverImage": "images/citrus单人封面去字换底版/citrus 单人封面去字 第01卷｜薄荷蓝底.png",
     "images": [
@@ -1462,7 +1480,7 @@
   {
     "id": "citrus-cover-spreads-color",
     "title": "Citrus 拼接封面（去字换底版）· 1–10 卷",
-    "description": "原画为三郎太绘制的《Citrus》单行本封面。Meteoryu 将相邻两卷拼成一幅，去字后为五组画面分别配上渐变底色。",
+    "description": "取自三郎太绘制的《Citrus》第 1 至 10 卷单人封面。",
     "category": "Collage",
     "coverImage": "images/citrus拼接封面去字换底版/citrus 拼接封面去字 第07–08卷｜雾藤紫渐白底.png",
     "images": [
@@ -1492,7 +1510,7 @@
   {
     "id": "citrus-cover-spreads-white",
     "title": "Citrus 拼接封面（纯白底版）· 1–10 卷",
-    "description": "三郎太原画，Meteoryu 去字、拼接并统一为纯白底。五幅跨页按卷号排列，可下载原尺寸 PNG 自行配色。",
+    "description": "取自三郎太绘制的《Citrus》第 1 至 10 卷单人封面。",
     "category": "Collage",
     "coverImage": "images/citrus拼接封面去字纯白底版/citrus 拼接封面去字 第03–04卷.png",
     "images": [
@@ -1522,7 +1540,7 @@
   {
     "id": "citrus-solo-covers-original-bg",
     "title": "Citrus 单人封面（去字原底版）· 1–10 卷",
-    "description": "三郎太原画，Meteoryu 去字。保留奇数卷白底、偶数卷黑底。带书名原图见「官方画作 → Citrus 单行本封面」。",
+    "description": "取自三郎太绘制的《Citrus》第 1 至 10 卷单人封面。",
     "category": "Cover",
     "coverImage": "images/citrus单人封面去字原底版/citrus 单人封面去字 第07卷.png",
     "images": [
@@ -1561,7 +1579,7 @@
   {
     "id": "citrus-cover-spreads-original-bg",
     "title": "Citrus 拼接封面（去字原底版）· 1–10 卷",
-    "description": "三郎太原画，Meteoryu 去字并将相邻两卷拼成一幅。五张都保留左白右黑的原底，方便分别调整两侧的背景。",
+    "description": "取自三郎太绘制的《Citrus》第 1 至 10 卷单人封面。",
     "category": "Collage",
     "coverImage": "images/citrus拼接封面去字原底版/citrus 拼接封面去字 第09–10卷.png",
     "images": [
@@ -1591,7 +1609,7 @@
   {
     "id": "citrus-duo-covers-textless",
     "title": "Citrus 双人封面（去字版）· 1–10 卷",
-    "description": "原画为三郎太绘制的《Citrus》双人封面，由 Meteoryu 去字整理，按第 1–10 卷排列。",
+    "description": "取自三郎太绘制的《Citrus》第 1 至 10 卷双人封面。",
     "category": "Cover",
     "coverImage": "images/citrus双人封面去字版/citrus 双人封面无字插画 第04卷.webp",
     "images": [
@@ -1680,7 +1698,7 @@
   {
     "id": "citrus-pinjie",
     "title": "citrus单行本拼接封面",
-    "description": "Meteoryu 将《Citrus》单行本封面两两拼接，组成五张柚子与芽衣的双人插画。",
+    "description": "取自三郎太绘制的《Citrus》第 1 至 10 卷单人封面。",
     "category": "Collage",
     "coverImage": "images/citrus单行本拼接封面_web/merged_01.jpg",
     "images": [

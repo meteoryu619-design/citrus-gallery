@@ -735,6 +735,11 @@ h1::after {
   text-wrap: balance;
 }
 
+.collection-cover[data-cover-id="new-year-2027"] img {
+  object-fit: contain;
+  background: var(--cream);
+}
+
 .daily-albums .collection-cover img {
   aspect-ratio: 4 / 5;
   object-fit: contain;
@@ -1163,6 +1168,12 @@ button.tag-chip:focus-visible {
 .daily-pages .collection-image-item {
   background: var(--cream);
   text-align: center;
+}
+
+.daily-pages .collection-image-item:only-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 320px);
 }
 
 .daily-pages .collection-image-button {
