@@ -466,6 +466,13 @@ function renderCollectionCard(collection, index) {
 
 function normalizeCollection(collection) {
   const images = (collection.images || []).map(normalizeImage);
+  if (collection.id === "new-year-2027") {
+    for (const image of images) {
+      image.edition = image.src === "images/LINE Manga 平台宣传图/Citrus_new_year.webp"
+        ? { title: "2016 原图", en: "Original" }
+        : { title: "2027 改编版", en: "Edit" };
+    }
+  }
   const cover = collection.cover || collection.coverImage || images[0]?.thumb || images[0]?.src || "";
   const isBooklet = bookletIds.includes(collection.id) || collection.category === "Leaflet";
   const tags = [...new Set([...(isBooklet ? ["特典小册子"] : []), ...(collection.tags || [])])];
@@ -557,6 +564,7 @@ function openCollection(index) {
   const isIndex = activeCollection.id === bookletIndexId;
   const fullPage = isFullPage(activeCollection);
   collectionModal.classList.toggle("daily-pages", fullPage);
+  collectionImages.classList.toggle("new-year-pair", activeCollection.id === "new-year-2027");
   lightbox.classList.toggle("daily-pages", fullPage);
   if (fullPage) history.replaceState(null, "", "#" + activeCollection.id);
   collectionModal.classList.toggle("booklet-index", isIndex);
@@ -600,10 +608,12 @@ function renderCollectionImages(reset = true) {
         const index = startIndex + offset;
         const credit = fanArtCredits.get(getImageSrc(image));
         const book = activeCollection.id === bookletIndexId && booklets[image.src];
-        const title = book ? withEnglish(book.title, book.en) :
+        const title = image.edition ? withEnglish(image.edition.title, image.edition.en) :
+          book ? withEnglish(book.title, book.en) :
           activeCollection.artist ? withEnglish(image.title, image.en) : activeCollection.title;
         const item = `
         <div class="collection-image-item">
+          ${image.edition ? `<strong class="edition-label">${escapeHtml(title)}</strong>` : ""}
           <button class="collection-image-button" type="button" data-image-index="${index}" aria-label="查看第 ${index + 1} 张图片 / Open image ${index + 1} · ${escapeAttribute(title)}">
             <img src="${escapeAttribute(getImageThumb(image))}" alt="${escapeAttribute(`${title} ${index + 1}`)}" loading="lazy" decoding="async" fetchpriority="low">
           </button>
@@ -741,10 +751,12 @@ function updateLightbox() {
     return;
   }
   const credit = fanArtCredits.get(imageSrc);
+  const title = image.edition?.title || activeCollection.title;
+  const en = image.edition?.en || albums[activeCollection.id];
   lightboxTitle.innerHTML = credit
     ? "同人原画" + englishNote("Fan art")
-    : escapeHtml(activeCollection.title) + englishNote(albums[activeCollection.id]);
-  lightboxImage.alt = `${credit ? "同人原画 · Fan art" : withEnglish(activeCollection.title, albums[activeCollection.id])} ${activeImageIndex + 1}`;
+    : escapeHtml(title) + englishNote(en);
+  lightboxImage.alt = `${credit ? "同人原画 · Fan art" : withEnglish(title, en)} ${activeImageIndex + 1}`;
   lightboxDate.textContent = `${activeImageIndex + 1} / ${activeCollection.images.length}`;
   lightboxDescription.textContent = credit
     ? `画师署名 / Artist · ${credit.artist}\n${credit.source}（原帖暂不可见 / Original unavailable）`
@@ -789,7 +801,7 @@ async function downloadSingle() {
   const downloadSrc = getDownloadSrc(activeCollection, activeImageIndex);
   if (!downloadSrc) return;
 
-  const fileName = `${safeFileName(activeCollection.title)}-${activeImageIndex + 1}${getFileExtension(downloadSrc)}`;
+  const fileName = imageFileName(activeCollection, activeImageIndex, downloadSrc);
   const originalText = downloadSingleButton.textContent;
   downloadSingleButton.disabled = true;
   downloadSingleButton.textContent = "下载中 · Saving";
@@ -816,7 +828,7 @@ async function downloadCollectionImage(index, triggerButton) {
   }
 
   try {
-    const fileName = `${safeFileName(activeCollection.title)}-${index + 1}${getFileExtension(downloadSrc)}`;
+    const fileName = imageFileName(activeCollection, index, downloadSrc);
     await downloadUrlAsFile(downloadSrc, fileName);
   } catch (error) {
     alert("下载失败，请右键或长按图片保存。 Download failed. Right-click or hold to save.");
@@ -850,7 +862,7 @@ async function downloadCollection(collection, triggerButton) {
       if (!downloadSrc) throw new Error(`缺少第 ${index + 1} 张图片的下载地址`);
 
       const page = collection.category === "Translations" ? String(index + 1).padStart(2, "0") : index + 1;
-      const fileName = `${safeFileName(collection.title)}-${page}${getFileExtension(downloadSrc)}`;
+      const fileName = imageFileName(collection, index, downloadSrc, page);
       zip.file(fileName, await fetchResource(downloadSrc));
 
       if (triggerButton) {
@@ -1097,6 +1109,12 @@ function getFileExtension(path) {
   const cleanPath = path.split("?")[0];
   const match = cleanPath.match(/\.[a-zA-Z0-9]+$/);
   return match ? match[0] : ".jpg";
+}
+
+function imageFileName(collection, index, src, page = index + 1) {
+  const edition = collection.images[index]?.edition;
+  const name = edition ? safeFileName(`Citrus-新春贺图-${edition.title}`) : `${safeFileName(collection.title)}-${page}`;
+  return name + getFileExtension(src);
 }
 
 function safeFileName(value) {

@@ -1170,10 +1170,16 @@ button.tag-chip:focus-visible {
   text-align: center;
 }
 
-.daily-pages .collection-image-item:only-child {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: min(100%, 320px);
+.daily-pages .new-year-pair {
+  grid-template-columns: repeat(2, minmax(0, min(320px, 34dvh)));
+  justify-content: center;
+  gap: clamp(8px, 2vw, 20px);
+}
+
+.new-year-pair .edition-label {
+  display: block;
+  padding: 8px 0;
+  font-size: clamp(12px, 2vw, 14px);
 }
 
 .daily-pages .collection-image-button {
